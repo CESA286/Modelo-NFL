@@ -4223,7 +4223,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_BUF_DEN": {
@@ -4263,7 +4263,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_CAR_PIT": {
@@ -4303,7 +4303,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_CIN_IND": {
@@ -4352,7 +4352,7 @@
 }
 ],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_CLE_BAL": {
@@ -4392,7 +4392,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_GB_CHI": {
@@ -4404,10 +4404,10 @@
 "fecha": "2026-12-25",
 "ml": {
 "pick": "CHI",
-"p": 0.673,
+"p": 0.6733,
 "fav_mercado": "CHI",
 "local": true,
-"momio": -240.0
+"momio": -241.0
 },
 "qb": {
 "local": NaN,
@@ -4432,7 +4432,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_HOU_PHI": {
@@ -4472,7 +4472,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_JAX_DAL": {
@@ -4512,7 +4512,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_LAC_MIA": {
@@ -4524,10 +4524,10 @@
 "fecha": "2026-12-27",
 "ml": {
 "pick": "LAC",
-"p": 0.613,
+"p": 0.6187,
 "fav_mercado": "LAC",
 "local": false,
-"momio": -176.0
+"momio": -180.0
 },
 "qb": {
 "local": NaN,
@@ -4547,12 +4547,12 @@
 "linea": 41.5,
 "p": 0.5011,
 "push": 0.0,
-"momio": -109.0,
+"momio": -110.0,
 "dif": 0.54
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_LA_SEA": {
@@ -4592,7 +4592,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_NE_NYJ": {
@@ -4632,7 +4632,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_NYG_DET": {
@@ -4672,7 +4672,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_SF_KC": {
@@ -4712,7 +4712,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_TB_ATL": {
@@ -4752,7 +4752,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_TEN_LV": {
@@ -4792,7 +4792,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 },
 "2026_16_WAS_MIN": {
@@ -4832,7 +4832,7 @@
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-16T21:52Z",
+"registrado": "2026-12-16T22:28Z",
 "preliminar": true
 }
 }
