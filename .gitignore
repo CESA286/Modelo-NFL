@@ -1,0 +1,5 @@
+config/odds_api.json
+config/cfbd.json
+__pycache__/
+*.pyc
+sitio/

@@ -1,0 +1,71 @@
+name: Actualizar modelo NFL
+
+on:
+  schedule:
+    - cron: "0 15 * * 2"   # martes 9:00 a.m. (hora CDMX): resultados de la semana y nueva semana
+    - cron: "0 22 * * 4"   # jueves 4:00 p.m. (CDMX): antes del Thursday Night Football
+    - cron: "0 21 * * 6"   # sábado 3:00 p.m. (CDMX): reporte final de lesiones y momios
+  workflow_dispatch: {}    # botón "Run workflow" para actualizar cuando quieras
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: modelo-nfl
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      TEMPORADA: "2026"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Clave de The Odds API (desde los Secrets del repositorio)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          python -c "import json,os; json.dump({'odds_api_key': os.environ['ODDS_API_KEY']}, open('config/odds_api.json','w'))"
+
+      - name: Descargar datos de nflverse
+        run: |
+          mkdir -p ../raw_pbp ../raw_players
+          python actualizar_sandbox.py "$TEMPORADA"
+
+      - name: Generar la página
+        run: python generar_pagina.py
+
+      - name: Guardar datos y registro en el repositorio
+        run: |
+          rm -f config/odds_api.json
+          git config user.name "modelo-nfl-bot"
+          git config user.email "modelo-nfl-bot@users.noreply.github.com"
+          git add -A data web salidas
+          git commit -m "Actualización automática $(date -u +'%Y-%m-%d %H:%M') UTC" || echo "Sin cambios"
+          git push
+
+      - name: Preparar sitio
+        run: |
+          mkdir -p sitio
+          cp web/modelo_nfl.html sitio/index.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,329 @@
+{
+"id": "fanduel_2026-11-12_WAS_NYG",
+"props": {
+"2026_10_WAS_NYG|00-0039923|passing_yards": {
+"L": 201.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039910|passing_yards": {
+"L": 202.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039910|passing_tds": {
+"L": 1.5,
+"oo": 162,
+"ou": -213,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039923|passing_tds": {
+"L": 1.5,
+"oo": 148,
+"ou": -196,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039923|completions": {
+"L": 17.5,
+"oo": -118,
+"ou": -112,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039910|completions": {
+"L": 19.5,
+"oo": -118,
+"ou": -112,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039910|attempts": {
+"L": 30.5,
+"oo": -135,
+"ou": 102,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039923|attempts": {
+"L": 30.5,
+"oo": 102,
+"ou": -135,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039910|passing_interceptions": {
+"L": 0.5,
+"oo": 114,
+"ou": -147,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039923|passing_interceptions": {
+"L": 0.5,
+"oo": -139,
+"ou": 104,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039337|receiving_yards": {
+"L": 66.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037838|receiving_yards": {
+"L": 46.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0036309|receiving_yards": {
+"L": 14.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0041040|receiving_yards": {
+"L": 37.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0031588|receiving_yards": {
+"L": 36.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037809|receiving_yards": {
+"L": 35.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0041042|receiving_yards": {
+"L": 25.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037256|receiving_yards": {
+"L": 12.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037742|receiving_yards": {
+"L": 26.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0040715|receiving_yards": {
+"L": 7.5,
+"oo": -120,
+"ou": -106,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0035250|receiving_yards": {
+"L": 9.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039337|receptions": {
+"L": 5.5,
+"oo": -120,
+"ou": -110,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037838|receptions": {
+"L": 4.5,
+"oo": 102,
+"ou": -135,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037809|receptions": {
+"L": 3.5,
+"oo": -147,
+"ou": 112,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0041040|receptions": {
+"L": 3.5,
+"oo": -130,
+"ou": -102,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037256|receptions": {
+"L": 2.5,
+"oo": 132,
+"ou": -179,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037742|receptions": {
+"L": 1.5,
+"oo": -189,
+"ou": 140,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0031588|receptions": {
+"L": 3.5,
+"oo": -172,
+"ou": 128,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0036309|receptions": {
+"L": 1.5,
+"oo": 100,
+"ou": -132,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0041042|receptions": {
+"L": 2.5,
+"oo": 134,
+"ou": -179,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0033699|receptions": {
+"L": 1.5,
+"oo": -130,
+"ou": -102,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0035250|receptions": {
+"L": 1.5,
+"oo": -108,
+"ou": -122,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0040715|receptions": {
+"L": 1.5,
+"oo": 106,
+"ou": -141,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037256|rushing_yards": {
+"L": 38.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039910|rushing_yards": {
+"L": 37.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0040715|rushing_yards": {
+"L": 63.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0033699|rushing_yards": {
+"L": 29.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0035250|rushing_yards": {
+"L": 23.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039923|rushing_yards": {
+"L": 15.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0033699|carries": {
+"L": 8.5,
+"oo": -118,
+"ou": -112,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0040715|carries": {
+"L": 16.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037256|carries": {
+"L": 10.5,
+"oo": -122,
+"ou": -108,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0035250|carries": {
+"L": 6.5,
+"oo": -114,
+"ou": -114,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0040715|anytd": {
+"L": null,
+"oo": 130,
+"ou": null,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037256|anytd": {
+"L": null,
+"oo": 175,
+"ou": null,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0039337|anytd": {
+"L": null,
+"oo": 170,
+"ou": null,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037838|anytd": {
+"L": null,
+"oo": 195,
+"ou": null,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0031588|anytd": {
+"L": null,
+"oo": 240,
+"ou": null,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0035250|anytd": {
+"L": null,
+"oo": 270,
+"ou": null,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0033699|anytd": {
+"L": null,
+"oo": 330,
+"ou": null,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037742|anytd": {
+"L": null,
+"oo": 340,
+"ou": null,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0037809|anytd": {
+"L": null,
+"oo": 380,
+"ou": null,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0041040|anytd": {
+"L": null,
+"oo": 410,
+"ou": null,
+"edit": true
+},
+"2026_10_WAS_NYG|00-0041042|anytd": {
+"L": null,
+"oo": 460,
+"ou": null,
+"edit": true
+}
+}
+}
