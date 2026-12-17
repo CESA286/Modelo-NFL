@@ -199,6 +199,70 @@ def sit_stats(games, team, season, before):
     return out
 
 
+_STD = {}
+def standings(games, season, before):
+    """Clasificación de la temporada regular con los partidos jugados antes de `before`.
+    Lugar en la conferencia aproximado como la NFL (líderes de división 1-4, luego los mejores récords),
+    desempatando solo por % de victorias y diferencia de puntos (no por los desempates oficiales)."""
+    key = (season, str(before)[:10])
+    if key in _STD:
+        return _STD[key]
+    if not os.path.exists("data/teams_logos.csv"):
+        _STD[key] = None
+        return None
+    tl = pd.read_csv("data/teams_logos.csv").set_index("team_abbr")
+    sg = games[(games.season == season) & (games.game_type == "REG")]
+    teams = sorted(set(sg.home_team) | set(sg.away_team))
+    if not teams or any(t not in tl.index for t in teams):
+        _STD[key] = None
+        return None
+    div = {t: tl.loc[t, "team_division"] for t in teams}
+    played = sg[sg.home_score.notna() & (sg.gameday < before)].sort_values("gameday")
+    R = {t: dict(team=t, w=0, l=0, t=0, pf=0, pa=0, dw=0, dl=0, dt=0, res=[]) for t in teams}
+    for g in played.itertuples():
+        for tm, op, f, a in ((g.home_team, g.away_team, g.home_score, g.away_score), (g.away_team, g.home_team, g.away_score, g.home_score)):
+            r = R[tm]; r["pf"] += int(f); r["pa"] += int(a)
+            k = "w" if f > a else "l" if f < a else "t"
+            r[k] += 1; r["res"].append("G" if k == "w" else "P" if k == "l" else "E")
+            if div[op] == div[tm]:
+                r["d" + k] += 1
+    for r in R.values():
+        n = r["w"] + r["l"] + r["t"]
+        r["pct"] = round((r["w"] + r["t"] / 2) / n, 3) if n else 0.0
+        st = ""
+        if r["res"]:
+            last = r["res"][-1]; c = 0
+            for x in reversed(r["res"]):
+                if x != last: break
+                c += 1
+            st = f"{last}{c}"
+        r["racha"] = st; del r["res"]
+        r["div"] = div[r["team"]]; r["conf"] = r["div"].split()[0]
+    orden = lambda r: (-r["pct"], -(r["pf"] - r["pa"]), -r["pf"])
+    for conf in ("AFC", "NFC"):
+        C = [r for r in R.values() if r["conf"] == conf]
+        lideres = []
+        for d in sorted({r["div"] for r in C}):
+            D = sorted([r for r in C if r["div"] == d], key=orden)
+            lideres.append(D[0]["team"])
+        sem = sorted([R[t] for t in lideres], key=orden) + sorted([r for r in C if r["team"] not in lideres], key=orden)
+        for i, r in enumerate(sem, 1):
+            r["seed"] = i
+    _STD[key] = R
+    return R
+
+
+def clasif_for(games, season, before, teams):
+    R = standings(games, season, before)
+    if not R:
+        return None
+    out = []
+    for d in dict.fromkeys(R[t]["div"] for t in teams if t in R):
+        filas = sorted([r for r in R.values() if r["div"] == d], key=lambda r: (-r["pct"], -(r["pf"] - r["pa"]), -r["pf"]))
+        out.append({"nombre": d, "filas": [{k: r[k] for k in ("team", "w", "l", "t", "pct", "pf", "pa", "dw", "dl", "dt", "racha", "seed")} for r in filas]})
+    return out
+
+
 def h2h(games, a, b, before, n=10):
     g = games[games.home_score.notna() & (games.gameday < before) &
               (((games.home_team == a) & (games.away_team == b)) | ((games.home_team == b) & (games.away_team == a)))]
@@ -407,6 +471,7 @@ def main():
                 if st["n"] >= 5 and st["ats_w"] / st["n"] <= 0.3:
                     notas.append(f"{nick(team)} solo ha cubierto en {st['ats_w']} de {st['n']} partidos esta temporada.")
             datos["h2h"] = h2h(games, h.team, v.team, gm.gameday)
+            datos["clasif"] = clasif_for(games, s, gm.gameday, [v.team, h.team])
             partidos.append({
                 "datos": datos, "notas": notas,
                 "id": gid, "temporada": int(s), "semana": int(w),

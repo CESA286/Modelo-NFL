@@ -229,7 +229,7 @@ details.help[open] > .lead, details.help[open] > .sub { background: var(--card);
 .game .stripe { display: flex; height: 4px; }
 .game .stripe i { flex: 1; }
 .ghead { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px 0; flex-wrap: wrap; }
-.ghead h3 { font-size: 22px; text-transform: uppercase; letter-spacing: .02em; display: flex; align-items: center; gap: 6px; }
+.ghead h3 { font-size: 22px; text-transform: uppercase; letter-spacing: .02em; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
 .ghead .when { color: var(--muted); font-size: 12px; font-family: var(--font-mono); }
 .score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 16px 18px 8px; margin: 12px 14px 0; border-radius: 14px;
   background: radial-gradient(120% 140% at 50% 0%, var(--card2), var(--soft)); border: 1px solid var(--line); }
@@ -285,8 +285,29 @@ details.help[open] > .lead, details.help[open] > .sub { background: var(--card);
 .gbody { display: grid; grid-template-columns: minmax(0, 1fr); }
 .gbody > .datos { border-top: 1px solid var(--line); }
 .gbody > .gmk { border-top: 1px solid var(--line); }
+.datos { grid-template-columns: minmax(0, 1fr); }
+.datos > *, .datos .dside > * { min-width: 0; }
 .datos .dside { display: contents; }
-.datos .mvm { order: 0; } .datos .dk { order: 1; } .datos .dh { order: 2; } .datos .dn { order: 3; }
+.datos .mvm { order: 0; } .datos .dk { order: 1; } .datos .dh { order: 2; } .datos .dn { order: 3; } .datos .dst { order: 4; }
+.std { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
+.std caption { text-align: left; font: 700 13px var(--font-display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 2px 0 6px; }
+.std th { color: var(--dim); font-size: 12px; font-weight: 600; text-align: right; padding: 5px 6px; white-space: nowrap; }
+.std td { padding: 6px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.std th:first-child, .std td:first-child { text-align: left; }
+.std .tm { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 560px) {
+  .tape { table-layout: fixed; }
+  .tape td.l, .tape td.r { width: 30%; white-space: normal; overflow-wrap: anywhere; }
+  .tape td.c { width: 40%; white-space: normal; }
+  .tape td.c .cmp { min-width: 0; }
+  .tape td .val { white-space: normal; }
+}
+@media (max-width: 520px) { .std th:nth-child(4), .std td:nth-child(4), .std th:nth-child(5), .std td:nth-child(5) { display: none; } .std th, .std td { padding: 6px 4px; } }
+.std tr.mine td { font-weight: 700; background: color-mix(in srgb, var(--tc) 14%, transparent); }
+.std tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--tc); }
+.std .rch.G { color: var(--good); } .std .rch.P { color: var(--bad); }
+.std .seed { display: inline-block; min-width: 30px; padding: 1px 5px; border-radius: 5px; text-align: center; color: var(--muted); }
+.std .seed.po { background: var(--good-bg); color: var(--good); font-weight: 700; }
 @media (min-width: 900px) {
   .datos { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 28px; padding: 18px 22px 20px; }
   .datos .dk { grid-column: 1; grid-row: 1; }
@@ -1460,6 +1481,20 @@ function sitRows(sv, sh, row) {
   return out;
 }
 
+// Clasificación de la división de cada equipo (temporada regular, antes de este partido)
+function clasifHTML(g) {
+  const C = g.datos && g.datos.clasif; if (!C || !C.length) return "";
+  const rec = (w, l, t) => `${w}-${l}${t ? "-" + t : ""}`;
+  const tabla = d => `<table class="std"><caption>${d.nombre}</caption>
+    <thead><tr><th>Equipo</th><th title="Ganados-perdidos">G-P</th><th title="Récord contra su división">Div</th><th title="Puntos a favor">PF</th><th title="Puntos en contra">PC</th><th title="Diferencia de puntos">Dif</th><th title="Racha: G = ganados seguidos, P = perdidos seguidos">Racha</th><th title="Lugar en su conferencia (1-4 líderes de división, 5-7 comodines)">Conf</th></tr></thead>
+    <tbody>${d.filas.map(r => { const mine = r.team === g.local || r.team === g.visita, dif = r.pf - r.pa;
+      return `<tr class="${mine ? "mine" : ""}" style="--tc:${color(r.team)}"><td><span class="tm">${badge(r.team)} ${nick(r.team)}</span></td><td class="mono">${rec(r.w, r.l, r.t)}</td><td class="mono">${rec(r.dw, r.dl, r.dt)}</td><td class="mono">${r.pf}</td><td class="mono">${r.pa}</td>
+        <td class="mono ${dif > 0 ? "rk-good" : dif < 0 ? "rk-bad" : ""}">${dif > 0 ? "+" : dif < 0 ? "−" : ""}${Math.abs(dif)}</td><td class="mono rch ${(r.racha || "")[0] || ""}">${r.racha || "—"}</td>
+        <td class="mono"><span class="seed${r.seed <= 7 ? " po" : ""}" title="${r.seed <= 4 ? "Líder de división" : r.seed <= 7 ? "Comodín: en zona de playoffs" : "Fuera de playoffs por ahora"}">#${r.seed}</span></td></tr>`; }).join("")}</tbody></table>`;
+  return `<div class="dst"><h4>Clasificación</h4><div class="tblwrap" style="border-top:0">${C.map(tabla).join("")}</div>
+    <p class="sub" style="margin:6px 0 0;font-size:12px">Antes de este partido. Conf = lugar en la conferencia: 1-4 líderes de división, 5-7 comodines (en verde, zona de playoffs). Aproximado: desempata por % de victorias y diferencia de puntos, no con todos los criterios oficiales de la NFL.</p></div>`;
+}
+
 function datosHTML(g, R) {
   const D = g.datos; if (!D) return "";
   const v = D.visita, h = D.local, a = g.visita, l = g.local;
@@ -1496,6 +1531,7 @@ function datosHTML(g, R) {
     <div class="mvm">${mvm}</div>
     <div class="dh"><h4>Historial</h4><div class="histp" id="hist-${g.id}">${histHTML(g)}</div></div>
     ${g.notas && g.notas.length ? `<div class="dn"><h4>A tener en cuenta</h4><ul class="notas">${g.notas.map(n => `<li>${n}</li>`).join("")}</ul></div>` : ""}
+    ${clasifHTML(g)}
     </div>
     <div class="dk"><h4>Datos clave · temporada ${g.temporada}</h4>
     <p class="sub" style="margin:0 0 6px;font-size:12px">Récord, ATS, O/U, puntos y situacionales: solo esta temporada (en situacionales, #1 = el mejor de la liga; pasa el cursor sobre cada dato para ver qué mide). Rankings (#): ratings del modelo, ajustados por rival, con más peso a lo reciente y algo de la temporada pasada. Por eso pueden diferir de sitios que usan promedios simples.</p>
