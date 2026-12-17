@@ -70,6 +70,7 @@ jobs:
           mkdir -p sitio
           cp web/modelo_nfl.html sitio/index.html
           cp web/equipos.json sitio/equipos.json
+          cp web/jugadores_*.json sitio/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

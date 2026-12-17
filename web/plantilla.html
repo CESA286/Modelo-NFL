@@ -644,6 +644,237 @@ footer { color: var(--dim); font-size: 12px; padding: 28px 0 40px; border-top: 1
   .manual input, .manual select, .controls input[type=number], .controls select { min-height: 44px; font-size: 16px; }
   details.help > summary { min-height: 44px; }
 }
+/* ---------- Analizador de props ---------- */
+:root { --pill-ink: #1a0b00; }
+html.claro { --pill-ink: #ffffff; }
+body.az-open { overflow: hidden; }
+.az { position: fixed; inset: 0; z-index: 90; overflow-y: auto; overscroll-behavior: contain; background: rgba(3,5,8,.62); opacity: 0; transition: opacity .2s ease-out; scrollbar-gutter: stable; }
+html.claro .az { background: rgba(20,26,36,.38); }
+.az.in { opacity: 1; }
+.azin { position: relative; max-width: 1240px; margin: 28px auto 40px; background: var(--bg); border: 1px solid var(--line2); border-radius: 20px; padding-bottom: 22px;
+  transform: translateY(18px) scale(.985); transition: transform .38s cubic-bezier(.16,1,.3,1); box-shadow: 0 24px 60px -20px rgba(0,0,0,.55); }
+.az.in .azin { transform: none; }
+.azhead { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 22px 14px; border-radius: 20px 20px 0 0;
+  background-color: var(--card); border-bottom: 1px solid var(--line);
+  background-image: radial-gradient(520px 150px at 0 0, color-mix(in srgb, var(--tc) 30%, transparent), transparent 72%); }
+.azwho { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.azwho h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1; text-transform: uppercase; letter-spacing: .01em; }
+.azmeta { display: block; margin-top: 5px; color: var(--text2); font-size: 13.5px; }
+.azmeta b { color: var(--ink); }
+.azx { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 10px; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); color: var(--ink); font: 600 13px var(--font-body); cursor: pointer; flex: none; }
+.azx:hover { border-color: var(--muted); }
+.az :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* chips de estadística */
+.azchips { display: flex; gap: 8px; overflow-x: auto; padding: 14px 22px 4px; scrollbar-width: thin; scroll-snap-type: x proximity; }
+.azchip { flex: none; min-width: 148px; scroll-snap-align: start; display: grid; gap: 2px; text-align: left; padding: 10px 12px 9px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; font: inherit; transition: border-color .15s, background-color .15s; }
+.azchip:hover { border-color: var(--line2); }
+.azchip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-bg); }
+.azchip .n { font-size: 12.5px; color: var(--text2); font-weight: 600; }
+.azchip .l { font-size: 12px; color: var(--muted); }
+.azchip .h { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.azchip .h b { font-size: 22px; font-weight: 600; line-height: 1.1; }
+.azchip .h b.hi { color: var(--good); } .azchip .h b.lo { color: var(--bad); }
+.azchip .h small { color: var(--dim); font-size: 12px; }
+.azchip .h i { font-style: normal; font-size: 12px; color: var(--accent-tx); width: 100%; }
+
+/* cuerpo */
+.azgrid { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 16px; padding: 12px 22px 0; align-items: start; }
+.azmain, .azside > .azv { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.azmain { padding: 14px 14px 8px; min-width: 0; }
+.azside { position: sticky; top: 92px; display: grid; gap: 12px; }
+.azfil { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 6px; }
+.azfil > .azrow { min-width: 0; }
+.azrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.azlab { font-size: 12px; color: var(--muted); font-weight: 600; min-width: 66px; }
+.azseg { flex-wrap: wrap; }
+.aztgs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
+.aztgs .dv { width: 1px; height: 20px; background: var(--line2); margin: 0 2px; }
+.tg { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--text2); font: 600 12.5px var(--font-body); cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.tg:hover { color: var(--ink); border-color: var(--muted); }
+.tg[aria-pressed="true"] { background: var(--accent-bg); border-color: var(--accent); color: var(--accent-tx); }
+#az-comp { height: 32px; border-radius: 999px; padding: 0 30px 0 12px; font: 600 12.5px var(--font-body); min-width: 210px; max-width: 280px; }
+.azclear { height: 32px; padding: 0 10px; border: 0; background: none; color: var(--accent-tx); font: 600 12.5px var(--font-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* gráfica */
+.azch { overflow-x: auto; margin: 4px -4px 0; padding: 0 4px; scrollbar-width: thin; }
+.azsvg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; cursor: ns-resize; }
+.azsvg text { font: 500 11px var(--font-mono); }
+.azsvg .grid { stroke: var(--line); }
+.azsvg .ax { fill: var(--dim); }
+.azsvg .sep { stroke: var(--line2); stroke-dasharray: 4 4; }
+.azsvg .bar rect { transition: fill .15s; }
+.azsvg .bar.o rect { fill: var(--good); }
+.azsvg .bar.u rect { fill: var(--bad); }
+.azsvg .bar.p rect { fill: var(--dim); }
+.azsvg .bar.ghost rect { opacity: .17; }
+.azsvg .bar.ghost .bv, .azsvg .bar.ghost .opp { opacity: .4; }
+.azsvg .bv { fill: var(--text2); font-size: 11px; }
+.azsvg .opp { fill: var(--ink); font: 600 11px var(--font-mono); }
+.azsvg .wk { fill: var(--dim); font-size: 10px; }
+.azsvg .zone-o { fill: var(--good); opacity: .045; pointer-events: none; }
+.azsvg .avg { stroke: var(--muted); stroke-dasharray: 2 4; stroke-width: 1.5; }
+.azsvg .avgt { fill: var(--muted); }
+.azsvg .bv, .azsvg .avgt { paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+.azsvg .den.o { fill: var(--good); opacity: .42; }
+.azsvg .den.u { fill: var(--bad); opacity: .34; }
+.azsvg .med { stroke: var(--ink); stroke-width: 1.5; }
+.azsvg .ln { stroke: var(--accent); stroke-width: 2.5; }
+.azsvg .lnhit { stroke: transparent; stroke-width: 30; }
+.azsvg .lineg { touch-action: none; cursor: grab; }
+.azch.dragging .azsvg, .azch.dragging .lineg { cursor: grabbing; }
+.azsvg .pill { fill: var(--accent); }
+.azsvg .pillt { fill: var(--pill-ink); font: 700 12.5px var(--font-mono); }
+.azsvg.fresh .bar rect { transform-box: fill-box; transform-origin: 50% 100%; animation: azgrow .55s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 16ms); }
+@keyframes azgrow { from { transform: scaleY(0); } }
+
+.azline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 2px 2px; border-top: 1px solid var(--line); margin-top: 6px; }
+.azline > label { font-size: 12px; color: var(--muted); font-weight: 600; min-width: 66px; }
+.azline input[type=range] { flex: 1 1 180px; min-width: 140px; accent-color: var(--accent); height: 28px; }
+.azstep { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line2); background: var(--card2); color: var(--ink); cursor: pointer; }
+.azstep:hover { border-color: var(--muted); }
+#az-lnum { width: 86px; font-family: var(--font-mono); }
+.azpre { display: flex; gap: 6px; flex-wrap: wrap; width: 100%; padding-left: 76px; }
+.azpre button { height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text2); font: 500 12px var(--font-body); cursor: pointer; }
+.azpre button b { color: var(--ink); font-weight: 600; margin-left: 2px; }
+.azpre button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-tx); }
+.azbinnote { margin: 8px 2px 4px; font-size: 13px; color: var(--muted); }
+.azcount { margin: 6px 2px 4px !important; font-size: 12px !important; }
+
+/* decisión */
+.azv { padding: 14px 16px 16px; }
+.azlado { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+.azlado button { height: 36px; font-size: 14px; }
+.azpick { margin: 12px 0 2px; font-size: 14px; color: var(--text2); }
+.azpick b { color: var(--ink); font-family: var(--font-mono); font-weight: 600; }
+.aznums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 10px 0 4px; }
+.aznums > div { display: grid; gap: 1px; }
+.aznums .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+.aznums .v { font: 600 26px/1.1 var(--font-mono); letter-spacing: -.02em; }
+.aznums > div:nth-child(1) .v { color: var(--ink); }
+.aznums > div:nth-child(2) .v { color: var(--accent-tx); }
+.aznums > div:nth-child(3) .v { color: var(--warn); }
+.aznums .c { font-size: 12px; color: var(--dim); }
+.azmeter { margin: 30px 0 4px; }
+.azmeter .trk { position: relative; height: 16px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line2); }
+.azmeter .nov { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px 0 0 999px; background: repeating-linear-gradient(-45deg, var(--bad-bg) 0 5px, transparent 5px 10px); }
+.azmeter .need { position: absolute; top: -8px; bottom: -8px; width: 0; border-left: 2px solid var(--warn); }
+.azmeter .need span { position: absolute; bottom: calc(100% + 2px); left: 0; transform: translateX(-50%); white-space: nowrap; font: 600 11px var(--font-mono); color: var(--warn); }
+.azmeter .ci { position: absolute; top: 3px; bottom: 3px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 18%, transparent); }
+.azmeter .dot { position: absolute; top: 50%; transform: translate(-50%, -50%); transition: left .25s cubic-bezier(.16,1,.3,1); }
+.azmeter .dot.hist { width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--ink); }
+.azmeter .dot.mod { width: 14px; height: 14px; background: var(--accent); transform: translate(-50%, -50%) rotate(45deg); border-radius: 2px; box-shadow: 0 0 0 2px var(--card); }
+.azmeter .scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); margin-top: 5px; }
+.azleg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.azleg > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.azleg .lg { display: inline-block; width: 11px; height: 11px; }
+.azleg .lg.hist { border-radius: 50%; border: 2.5px solid var(--ink); }
+.azleg .lg.mod { background: var(--accent); transform: rotate(45deg) scale(.82); border-radius: 2px; }
+.azleg .lg.need { width: 2px; background: var(--warn); height: 13px; }
+.azverd { margin: 14px 0 10px; padding: 10px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; border: 1px solid var(--line2); background: var(--soft); }
+.azverd.good { background: var(--good-bg); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+.azverd.lean { background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+.azverd .mono { display: block; margin-top: 3px; font-size: 12.5px; color: var(--text2); }
+.azodds { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.azodd { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.azodd input { width: 84px; font-family: var(--font-mono); }
+.azodds .sub { font-size: 12px; width: 100%; margin: 0; }
+.azapply { margin-top: 12px; width: 100%; }
+.azreg { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; }
+.aznote { margin: 10px 0 0; font-size: 12px; color: var(--warn); line-height: 1.45; }
+.azsig { list-style: none; margin: 0; padding: 4px 0; display: grid; gap: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.azsig li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; padding: 9px 14px; font-size: 13px; line-height: 1.45; color: var(--text2); }
+.azsig li + li { border-top: 1px solid var(--line); }
+.azsig b { color: var(--ink); font-weight: 600; }
+.azsig .ic { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; margin-top: -1px; }
+.azsig li.o .ic { background: var(--good-bg); color: var(--good); }
+.azsig li.u .ic { background: var(--bad-bg); color: var(--bad); }
+.azsig li.n .ic { background: var(--soft); color: var(--dim); }
+
+/* secciones de abajo */
+.azsec { margin: 14px 22px 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 0 16px; box-shadow: var(--shadow); }
+.azsec[open] { padding-bottom: 14px; }
+.azsec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 50px; }
+.azsec > summary::-webkit-details-marker { display: none; }
+.azsec > summary h3 { font-size: 19px; text-transform: uppercase; letter-spacing: .03em; }
+.azsec > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: -4px 4px 0; transition: transform .2s; }
+.azsec[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.az2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin: 0 22px; }
+.az2 .azsec { margin: 14px 0 0; min-width: 0; }
+.azlead { margin: 0 0 10px; font-size: 14px; color: var(--text2); line-height: 1.5; max-width: 80ch; }
+.azlead b { color: var(--ink); }
+.azhit { display: inline-block; min-width: 46px; text-align: center; padding: 2px 7px; border-radius: 7px; font: 600 12px var(--font-mono); }
+.azhit.o { background: var(--good-bg); color: var(--good); }
+.azhit.u { background: var(--bad-bg); color: var(--bad); }
+.azhit.p { background: var(--soft); color: var(--muted); }
+.azuse { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.azu { min-width: 0; }
+.azuh { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 12.5px; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+.azuh b { color: var(--ink); font-size: 15px; }
+.azuh small { color: var(--dim); font-weight: 500; }
+.azmini { display: block; width: 100%; height: auto; margin-top: 4px; }
+.azmini rect { fill: var(--line2); }
+.azmini rect.l3 { fill: var(--accent); }
+.azmini text { fill: var(--dim); font: 500 10px var(--font-mono); }
+.azmini .avg { stroke: var(--ink); stroke-dasharray: 2 3; opacity: .55; }
+.azfoot { font-size: 12px !important; margin: 8px 0 0 !important; line-height: 1.45; }
+.azdisc { margin: 16px 22px 0 !important; }
+tr.les td { background: var(--warn-bg); }
+.azlog tr.off td { opacity: .42; }
+.azlog .azcur { background: var(--accent-bg); }
+.lnk { border: 0; background: none; color: var(--accent-tx); font: 600 12.5px var(--font-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; white-space: nowrap; }
+
+/* botones para abrirlo */
+.azbtn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); background: var(--accent-bg); color: var(--accent-tx); font: 600 12.5px var(--font-body); cursor: pointer; white-space: nowrap; }
+.azbtn:hover { border-color: var(--accent); }
+.azname { border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+.azname:hover { text-decoration-color: var(--accent); color: var(--accent-tx); }
+.vbet .azq { font-size: 12px; margin-left: 6px; }
+
+@media (max-width: 1060px) {
+  .azgrid { grid-template-columns: 1fr; }
+  .azside { position: static; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .azin { margin: 0; border-radius: 0; border: 0; min-height: 100%; }
+  .azhead { border-radius: 0; padding: 12px 14px; }
+  .azwho .tbadge.lg, .azwho .tlogo.lg { width: 40px; height: 40px; }
+  .azx span { display: none; }
+  .azx { width: 44px; padding: 0; justify-content: center; }
+  .azchips { padding: 12px 14px 4px; }
+  .azgrid { padding: 10px 14px 0; gap: 12px; }
+  .azside { grid-template-columns: 1fr; }
+  .azmain { padding: 12px 10px 6px; }
+  .azlab { width: 100%; min-width: 0; }
+  .azline > label { width: 100%; }
+  .azpre { padding-left: 0; }
+  .azsec { margin: 12px 14px 0; padding: 0 12px; }
+  .az2 { grid-template-columns: 1fr; margin: 0 14px; }
+  .az2 .azsec { margin: 12px 0 0; }
+  .azuse { grid-template-columns: 1fr; }
+  .azdisc { margin: 14px 14px 0 !important; }
+  .aznums .v { font-size: 23px; }
+  #az-comp { max-width: 100%; flex: 1 1 100%; }
+  .azrow { flex-wrap: nowrap; }
+  .azlab { display: none; }
+  .azseg, .aztgs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -10px; padding: 0 10px; }
+  .azseg::-webkit-scrollbar, .aztgs::-webkit-scrollbar { display: none; }
+  .azseg, .aztgs { min-width: 0; flex: 1 1 auto; }
+  .azseg button, .tg { flex: none; }
+  .aztgs .dv { flex: none; }
+  .azfil { gap: 8px; }
+  .azfil .azrow:last-child { flex-wrap: wrap; }
+  .azfil .azrow:last-child .aztgs { flex-wrap: wrap; overflow: visible; }
+}
+@media (pointer: coarse) {
+  .tg, #az-comp, .azpre button, .azclear { height: 40px; }
+  .azstep { width: 44px; height: 44px; }
+  .azbtn { height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .az, .azin, .azmeter .dot { transition: none; }
+  .azsvg.fresh .bar rect { animation: none; }
+}
 </style>
 <script>
 window.TEMA = (() => {
@@ -1721,7 +1952,7 @@ function renderValues() {
     return `<div class="vbet" style="--hot:${hot}">
       <div class="vtop"><span class="meta"><a href="#partidos" data-goto="${b.g.id}" title="Ir al partido">${nick(b.g.visita)} @ ${nick(b.g.local)}</a>${b.g.div ? ' <span class="divtag">DIV</span>' : ""}<br>${b.market} · ${shortTime(b.g)}</span>
         <span class="ev">${sgn(100 * b.ev)}%<small>Valor esperado</small></span></div>
-      <div class="pick">${b.pick}${line} <span class="mono">${odd(b.odds)}</span>${casa}</div>${largo}
+      <div class="pick">${b.pick}${line} <span class="mono">${odd(b.odds)}</span>${casa}${b.prop ? `<button type="button" class="lnk azq" data-az="${b.pid}|${b.stat}">Analizar</button>` : ""}</div>${largo}
       <div class="vfoot"><span class="vk">Prob.<b>${pct(b.pw)}</b></span>${b.pp > 0.001 ? `<span class="vk">Push<b>${pct(b.pp)}</b></span>` : ""}<span class="vk stake">Apostar<b>$${(b.k * S.bank).toFixed(2)}</b></span>
         <button class="btn${done ? " done" : ""}" type="button" ${b.prop ? `data-padd="${b.gid}|${b.key}"` : b.book ? `data-addb="${b.g.id}|${b.key}|${b.book}"` : `data-add="${b.g.id}|${b.key}"`}>${done ? "✓ Registrada" : "+ Registrar"}</button></div></div>`;
   };
@@ -1909,6 +2140,7 @@ function noFD(gid, pid, stat) {
   const k = `${gid}|${pid}|${stat}`;
   return !sd.keys.has(k) && !(PSTATE[k] && PSTATE[k].edit);
 }
+const AZICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M3 8.5h18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2.5"/></svg>';
 const NOFD = `<span class="nofd" title="No venía en tus capturas de FanDuel: tiene el momio por defecto y no cuenta para el valor">*</span>`;
 function playerHTML(gid, pl, team) {
   const bets = Object.fromEntries(propBets(gid).filter(b => b.pid === pl.id).map(b => [b.stat + "|" + b.side, b]));
@@ -1917,16 +2149,17 @@ function playerHTML(gid, pl, team) {
     const ul = `<div class="ul">${e.ult.map(u => { const c = !ok(u.v) ? "" : e.tipo === "bin" ? (u.v ? "o" : "u") : u.v > st.L ? "o" : u.v < st.L ? "u" : ""; return `<span class="${c}" title="vs ${u.rival}">${ok(u.v) ? (e.tipo === "bin" ? (u.v ? "Sí" : "No") : u.v) : "—"}</span>`; }).join("")}</div>`;
     const inpP = (f, v, step, lab) => `<input type="number" id="${id}-${f}" data-pg="${gid}" data-pp="${pl.id}" data-ps="${e.stat}" data-pf="${f}" step="${isOddField(f) ? oddStep(step) : step}" value="${isOddField(f) ? oddIn(v) : (ok(v) ? v : "")}" aria-label="${lab}">`;
     const mark = noFD(gid, pl.id, e.stat) ? NOFD : "";
-    if (e.tipo === "bin") return `<tr><td>${e.nombre}${mark}${matchupChip(e, pl.rival)}</td><td class="proj">${pct(e.p, 0)}</td><td>—</td>
+    const nm = `<button type="button" class="azname" data-az="${pl.id}|${e.stat}" title="Abrir en el analizador">${e.nombre}</button>`;
+    if (e.tipo === "bin") return `<tr><td>${nm}${mark}${matchupChip(e, pl.rival)}</td><td class="proj">${pct(e.p, 0)}</td><td>—</td>
       <td colspan="2"><div class="side"><span class="lbl">Sí</span>${inpP("oo", st.oo, 5, "Momio anota TD")}<span class="p">${pct(pr.po)}</span>${propChip(bets[e.stat + "|o"])}<span class="fair">justo ${odd(fairOdds(pr.po))}</span></div></td><td>${ul}</td></tr>`;
-    return `<tr><td>${e.nombre}${mark}${matchupChip(e, pl.rival)}</td><td class="proj">${e.media.toFixed(1)}</td><td>${inpP("L", st.L, e.tipo === "yards" ? 0.5 : 0.5, "Línea " + e.nombre)}</td>
+    return `<tr><td>${nm}${mark}${matchupChip(e, pl.rival)}</td><td class="proj">${e.media.toFixed(1)}</td><td>${inpP("L", st.L, e.tipo === "yards" ? 0.5 : 0.5, "Línea " + e.nombre)}</td>
       <td><div class="side"><span class="lbl">Over</span>${inpP("oo", st.oo, 1, "Momio over")}<span class="p">${pct(pr.po)}</span>${propChip(bets[e.stat + "|o"])}</div></td>
       <td><div class="side"><span class="lbl">Under</span>${inpP("ou", st.ou, 1, "Momio under")}<span class="p">${pct(pr.pu)}</span>${propChip(bets[e.stat + "|u"])}</div></td>
       <td>${ul}</td></tr>`;
   }).join("");
   const inj = pl.estado ? `<span class="inj">${INJ[pl.estado] || pl.estado}${pl.lesion ? " · " + pl.lesion : ""}</span>` : "";
   const allNo = SEEDED[gid] && pl.props.every(e => noFD(gid, pl.id, e.stat));
-  return `<div class="player" style="--tc:${color(team)}" id="pl-${gid}-${pl.id}"><div class="ph"><strong>${pl.nombre}</strong>${allNo ? `<span class="nofd-p" title="Ninguna de sus props venía en tus capturas de FanDuel">* sin momios de FanDuel</span>` : ""}${pl.rol_nuevo ? `<span class="rolnuevo" title="El modelo lo proyecta con su uso anterior; no cuenta para las apuestas con valor">⚠ Rol nuevo: ${pl.rol_nuevo}. Proyección no confiable</span>` : ""}<span class="pos">${pl.pos}</span>${inj}${matchupLine(pl)}</div>
+  return `<div class="player" style="--tc:${color(team)}" id="pl-${gid}-${pl.id}"><div class="ph"><strong>${pl.nombre}</strong><button type="button" class="azbtn" data-az="${pl.id}|${MAIN[pl.grp] || ""}" title="Historial con línea movible, filtros, rival y uso">${AZICON}Analizar</button>${allNo ? `<span class="nofd-p" title="Ninguna de sus props venía en tus capturas de FanDuel">* sin momios de FanDuel</span>` : ""}${pl.rol_nuevo ? `<span class="rolnuevo" title="El modelo lo proyecta con su uso anterior; no cuenta para las apuestas con valor">⚠ Rol nuevo: ${pl.rol_nuevo}. Proyección no confiable</span>` : ""}<span class="pos">${pl.pos}</span>${inj}${matchupLine(pl)}</div>
     <div class="tblwrap"><table class="mk pt"><thead><tr><th>Prop</th><th title="Promedio esperado. La mediana (50/50) suele ser menor porque los partidos grandes jalan el promedio hacia arriba.">Media</th><th>Línea</th><th>Over · momio · prob · EV</th><th>Under · momio · prob · EV</th><th>Últimos 5</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 function renderProps() {
@@ -2304,12 +2537,13 @@ const PRAC = { "Did Not Participate In Practice": "No entrenó", "Limited Partic
 const ESTADO = { Out: "Fuera", Doubtful: "Improbable", Questionable: "Duda" };
 const ORD = n => `${n}º`;
 
-function eqLoad() {
-  if (EQ.data || EQ.loading) return;
-  EQ.loading = true; renderEquipos();
-  fetch("equipos.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+function eqLoad() {   // devuelve una promesa: la usan la pestaña Equipos y el Analizador de props
+  if (EQ.data) return Promise.resolve();
+  if (EQ.promise) return EQ.promise;
+  EQ.loading = true; EQ.error = null; renderEquipos();
+  return EQ.promise = fetch("equipos.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(d => { EQ.data = d; EQ.loading = false; renderEquipos(); })
-    .catch(e => { EQ.loading = false; EQ.error = String(e); renderEquipos(); });
+    .catch(e => { EQ.loading = false; EQ.error = String(e); EQ.promise = null; renderEquipos(); });
 }
 
 // columnas visibles por grupo: [título, función(totales) -> texto, valor para ordenar, ayuda]
@@ -2427,7 +2661,7 @@ function eqPlayerHTML(team, pl) {
   const vis = cols.filter(k => !Object.values(pairs).includes(k) || (k === "att" && false));
   const cell = (x, k) => { const i = cols.indexOf(k) + 2, v = x[i]; if (pairs[k]) { const j = cols.indexOf(pairs[k]) + 2; return `${v ?? 0}/${x[j] ?? 0}`; } return k === "tsh" ? (ok(v) ? Math.round(100 * v) + "%" : "—") : (ok(v) ? v : "—"); };
   const rows = pl.log.slice().reverse().map(x => `<tr><td class="mono">${x[0]}</td><td class="l"><span class="eqr">${badge(x[1])} ${esc(nick(x[1]))}</span></td>${vis.map(k => `<td class="mono">${cell(x, k)}</td>`).join("")}<td class="mono">${ok(x[cols.length + 2]) ? x[cols.length + 2] + "%" : "—"}</td></tr>`).join("");
-  return `<div class="eqpl" id="eqpl"><div class="eqplh"><div><strong>${esc(pl.n)}</strong> <span class="pos">${esc(pl.pos)}</span></div><button type="button" class="btn" data-eqplayer="">Cerrar</button></div>
+  return `<div class="eqpl" id="eqpl"><div class="eqplh"><div><strong>${esc(pl.n)}</strong> <span class="pos">${esc(pl.pos)}</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">${["QB", "RB", "WR"].includes(g) ? `<button type="button" class="azbtn" data-az="${esc(pl.id)}|">${AZICON}Abrir en el analizador</button>` : ""}<button type="button" class="btn" data-eqplayer="">Cerrar</button></div></div>
     ${eqPlayerChart(pl, cols, EQMAIN[g]) ? `<h4>${EQMAINLAB[g]} por partido</h4>${eqPlayerChart(pl, cols, EQMAIN[g])}` : ""}
     ${eqPlayerProps(pl, team)}
     <h4>Partido a partido</h4><div class="tblwrap" style="border-top:0"><table class="eqt"><thead><tr><th>Sem</th><th class="l">Rival</th>${vis.map(k => `<th>${LAB[k] || k}</th>`).join("")}<th>Snaps</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
@@ -2557,6 +2791,588 @@ setTimeout(() => { if (document.body.dataset.tab === "equipos") eqLoad(); }, 0);
 
 </script>
 <script>
+// ---------- Analizador de props: historial con línea movible, filtros, rival, uso, compañeros y modelo ----------
+const AZ = { pid: null, team: null, g: null, gid: null, stat: null, L: null, side: "o", rango: "u10",
+  sit: { casa: null, res: null, fav: null, div: false }, comp: null, prev: null, prevLoading: false, prevErr: null, odds: {}, open: false };
+const AZI = { // íconos SVG de trazo uniforme
+  x: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M3 8.5h18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2.5"/></svg>',
+  up: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  down: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  flat: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  minus: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  plus: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+};
+const AZSTATS = {
+  QB: [["passing_yards", "Yardas de pase", "yards", r => r.v.pyds], ["completions", "Pases completos", "count", r => r.v.cmp], ["attempts", "Pases intentados", "count", r => r.v.att],
+    ["passing_tds", "TD de pase", "count", r => r.v.ptd], ["passing_interceptions", "Intercepciones", "count", r => r.v.int], ["rushing_yards", "Yardas por tierra", "yards", r => r.v.ryds],
+    ["carries", "Acarreos", "count", r => r.v.car], ["pass_rush", "Yardas pase + tierra", "yards", r => ok(r.v.pyds) ? r.v.pyds + (r.v.ryds || 0) : null]],
+  RB: [["rushing_yards", "Yardas por tierra", "yards", r => r.v.ryds], ["carries", "Acarreos", "count", r => r.v.car], ["receptions", "Recepciones", "count", r => r.v.rec],
+    ["receiving_yards", "Yardas por recepción", "yards", r => r.v.yds], ["rush_rec", "Yardas tierra + recepción", "yards", r => (r.v.ryds || 0) + (r.v.yds || 0)],
+    ["targets", "Targets", "count", r => r.v.tgt], ["anytd", "Anota TD", "bin", r => ((r.v.rtd || 0) + (r.v.td || 0)) > 0 ? 1 : 0]],
+  WR: [["receiving_yards", "Yardas por recepción", "yards", r => r.v.yds], ["receptions", "Recepciones", "count", r => r.v.rec], ["targets", "Targets", "count", r => r.v.tgt],
+    ["anytd", "Anota TD", "bin", r => ((r.v.td || 0) + (r.v.rtd || 0)) > 0 ? 1 : 0]],
+};
+const azDef = () => AZSTATS[AZ.g].find(s => s[0] === AZ.stat) || AZSTATS[AZ.g][0];
+const azMean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const azMed = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const azHalf = v => Math.floor(v) + 0.5;     // líneas siempre en .5 para que no haya push
+function wilson(k, n, z = 1.2816) {          // intervalo del 80%: con 10 partidos el % histórico se mueve mucho
+  if (!n) return [0, 1];
+  const p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [Math.max(0, c - h), Math.min(1, c + h)];
+}
+const beProb = o => ok(o) ? 1 / dec(o) : null;   // probabilidad que necesitas con ese momio
+
+// ---------- datos ----------
+function eqReady() { return eqLoad(); }
+function azEntries(pid) {   // un jugador puede aparecer en dos equipos si lo cambiaron
+  const out = [];
+  for (const [t, E] of Object.entries(EQ.data.equipos)) for (const g of ["QB", "RB", "WR"]) for (const pl of (E.jugadores[g] || [])) if (pl.id === pid) out.push({ t, g, pl });
+  return out;
+}
+function azRows26(pid) {
+  const rows = [];
+  for (const { t, g, pl } of azEntries(pid)) {
+    const cols = EQ.data.cols[g], E = EQ.data.equipos[t];
+    for (const x of pl.log) {
+      const p = E.partidos.find(q => q.sem === x[0] && q.rival === x[1]) || {};
+      const v = {}; cols.forEach((k, i) => v[k] = x[i + 2]);
+      rows.push({ temp: EQ.data.temporada, sem: x[0], team: t, opp: x[1], casa: !!p.casa, pf: p.pf, pa: p.pa, linea: p.linea, total: p.total, div: !!p.div, v, snap: x[cols.length + 2] });
+    }
+  }
+  return rows.sort((a, b) => a.sem - b.sem);
+}
+function azRows25(pid) {
+  const P = AZ.prev && AZ.prev.jugadores[pid]; if (!P) return [];
+  const cols = AZ.prev.cols[P.g];
+  return P.log.map(x => { const v = {}; cols.forEach((k, i) => v[k] = x[i + 9]);
+    return { temp: AZ.prev.temporada, sem: x[0], team: x[1], opp: x[2], casa: !!x[3], pf: x[4], pa: x[5], linea: x[6], total: x[7], div: !!x[8], v, snap: x[cols.length + 9] }; });
+}
+function azLoadPrev() {
+  if (AZ.prev || AZ.prevLoading) return;
+  AZ.prevLoading = true;
+  fetch(`jugadores_${EQ.data.temporada - 1}.json`, { cache: "force-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { AZ.prev = d; AZ.prevLoading = false; if (AZ.open) azRender(); })
+    .catch(e => { AZ.prevLoading = false; AZ.prevErr = String(e); if (AZ.open) azRender(); });
+}
+const TWK = {};   // equipo -> semana -> {car, tgt, att}: para % de acarreos y de targets
+function azTeamWeek(t) {
+  if (TWK[t]) return TWK[t];
+  const o = {}, E = EQ.data.equipos[t];
+  for (const g of ["QB", "RB", "WR"]) { const cols = EQ.data.cols[g], ic = cols.indexOf("car"), it = cols.indexOf("tgt"), ia = cols.indexOf("att");
+    for (const pl of (E.jugadores[g] || [])) for (const x of pl.log) { const w = o[x[0]] = o[x[0]] || { car: 0, tgt: 0, att: 0 };
+      if (ic >= 0) w.car += x[ic + 2] || 0; if (it >= 0) w.tgt += x[it + 2] || 0; if (ia >= 0) w.att += x[ia + 2] || 0; } }
+  return TWK[t] = o;
+}
+// compañeros clave: QB titular, 2 RB y 3 receptores con más uso; semanas en que jugaron (25%+ de snaps)
+function azMates() {
+  const E = EQ.data.equipos[AZ.team], out = [];
+  const use = (g, x, cols) => { const i = k => cols.indexOf(k) + 2; return g === "QB" ? x[i("att")] || 0 : g === "RB" ? (x[i("car")] || 0) + (x[i("tgt")] || 0) : x[i("tgt")] || 0; };
+  for (const [g, n] of [["QB", 1], ["RB", 2], ["WR", 3]]) {
+    if (g === "QB" && AZ.g === "QB") continue;   // su suplente no cambia su producción
+    const cols = EQ.data.cols[g];
+    const L = (E.jugadores[g] || []).filter(p => p.id !== AZ.pid).map(p => ({ p, u: p.log.reduce((a, x) => a + use(g, x, cols), 0) })).sort((a, b) => b.u - a.u).slice(0, n);
+    for (const { p } of L) {
+      const si = cols.length + 2, jug = new Set(p.log.filter(x => !ok(x[si]) || x[si] >= 25).map(x => x[0]));
+      const desde = Math.min(...p.log.map(x => x[0]));
+      const les = E.lesiones.find(x => norm(x.n) === norm(p.n));
+      out.push({ id: p.id, n: p.n, pos: p.pos, jug, desde, les: les && les.est ? les.est : null });
+    }
+  }
+  return out;
+}
+const norm = s => String(s || "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "").replace(/[^a-z]/g, "");
+function azNext() {   // próximo partido del equipo (o el de la prop de la semana)
+  const E = EQ.data.equipos[AZ.team]; if (!E) return null;
+  const p = E.partidos.find(q => !ok(q.pf)); if (!p) return null;
+  return p;
+}
+function azProp() {   // la prop del modelo para esta semana, si existe
+  for (const [gid, T] of Object.entries(DATA.props || {})) {
+    const g = DATA.partidos.find(x => x.id === gid); if (!g || g.semana !== S.week) continue;
+    for (const L of Object.values(T)) for (const p of L) if (p.id === AZ.pid) return { gid, p, g };
+  }
+  return null;
+}
+
+// ---------- abrir / cerrar ----------
+function azOpen(pid, stat) {
+  eqReady().then(() => {
+    if (!EQ.data) { toast("No se pudieron cargar los datos de jugadores."); return; }
+    const ent = azEntries(pid); if (!ent.length) { toast("No hay partido a partido de este jugador esta temporada."); return; }
+    const cur = ent.sort((a, b) => Math.max(...b.pl.log.map(x => x[0])) - Math.max(...a.pl.log.map(x => x[0])))[0];
+    Object.assign(AZ, { pid, team: cur.t, g: cur.g, name: cur.pl.n, pos: cur.pl.pos, comp: null, side: "o", sit: { casa: null, res: null, fav: null, div: false }, odds: {} });
+    AZ.stat = AZSTATS[AZ.g].some(s => s[0] === stat) ? stat : AZSTATS[AZ.g][0][0];
+    AZ.L = azDefaultLine();
+    const el = document.getElementById("az");
+    if (!AZ.open) { AZ.open = true; try { history.pushState({ az: 1 }, ""); } catch (e) {} AZ.ret = document.activeElement; }
+    document.body.classList.add("az-open"); el.hidden = false;
+    azRender(); el.scrollTop = 0;
+    requestAnimationFrame(() => { el.classList.add("in"); const c = document.getElementById("az-close"); if (c) c.focus({ preventScroll: true }); });
+  });
+}
+function azClose(fromPop) {
+  if (!AZ.open) return;
+  AZ.open = false;
+  const el = document.getElementById("az"); el.classList.remove("in");
+  document.body.classList.remove("az-open");
+  setTimeout(() => { if (!AZ.open) { el.hidden = true; el.innerHTML = ""; } }, 220);
+  if (!fromPop && history.state && history.state.az) history.back();
+  if (AZ.ret && AZ.ret.focus) AZ.ret.focus({ preventScroll: true });
+}
+window.addEventListener("popstate", () => { if (AZ.open) azClose(true); });
+
+// ---------- línea, modelo y momios ----------
+function azModel() {
+  const P = azProp(); if (!P) return null;
+  const e = P.p.props.find(x => x.stat === AZ.stat); if (!e) return null;
+  return { gid: P.gid, pl: P.p, e, g: P.g, st: pstate(P.gid, AZ.pid, e) };
+}
+function azDefaultLine(stat) {
+  const s = stat ? AZSTATS[AZ.g].find(x => x[0] === stat) : azDef();
+  if (s[2] === "bin") return 0.5;
+  const sv = AZ.stat; AZ.stat = s[0]; const m = azModel(); AZ.stat = sv;
+  if (m && ok(m.st.L)) return m.st.L;
+  const v = azRows26(AZ.pid).map(s[3]).filter(ok);
+  return v.length ? azHalf(azMed(v)) : 0.5;
+}
+function azOdds() {   // momios over/under: los de Props si el modelo tiene esta prop; si no, los del analizador
+  const m = azModel(), o = m ? { oo: m.st.oo, ou: m.st.ou } : (AZ.odds[AZ.stat] || { oo: -114, ou: -114 });
+  if (azDef()[2] === "bin") o.ou = null;
+  return o;
+}
+function azModelProb(L) {
+  const m = azModel(); if (!m) return null;
+  return propProbs(m.e, m.e.tipo === "bin" ? null : L);
+}
+function azProjection() {
+  const m = azModel(); if (!m) return null; const e = m.e;
+  if (e.tipo === "bin") return { mean: e.p, med: null };
+  if (e.tipo === "yards") return { mean: e.media, med: e.q[24] };
+  let c = 0, med = 0; for (let k = 0; k < e.pmf.length; k++) { c += e.pmf[k]; if (c >= 0.5) { med = k; break; } }
+  return { mean: e.media, med };
+}
+
+// ---------- filtros ----------
+function azAllRows() {
+  const r26 = azRows26(AZ.pid), r25 = (AZ.rango === "prev" || AZ.rango === "ambas" || AZ.rango === "rival") ? azRows25(AZ.pid) : [];
+  return [...r25, ...r26];
+}
+function azRival() { const P = azProp(); if (P) return P.p.rival; const n = azNext(); return n ? n.rival : null; }
+function azWindow(all) {   // rango: define qué partidos se ven
+  const T = EQ.data.temporada;
+  switch (AZ.rango) {
+    case "u5": return all.filter(r => r.temp === T).slice(-5);
+    case "u10": return all.filter(r => r.temp === T).slice(-10);
+    case "temp": return all.filter(r => r.temp === T);
+    case "prev": return all.filter(r => r.temp === T - 1);
+    case "ambas": return all;
+    case "rival": { const rv = azRival(); return all.filter(r => r.opp === rv); }
+  }
+  return all;
+}
+function azMatch(r) {   // filtros de situación: lo que no cumple se ve en gris y no cuenta
+  const s = AZ.sit;
+  if (s.casa !== null && r.casa !== s.casa) return false;
+  if (s.res !== null) { if (!ok(r.pf)) return false; const d = r.pf - r.pa; if (s.res === "G" ? d <= 0 : d >= 0) return false; }
+  if (s.fav !== null) { if (!ok(r.linea) || r.linea === 0) return false; if (s.fav ? r.linea > 0 : r.linea < 0) return false; }
+  if (s.div && !r.div) return false;
+  if (AZ.comp) {
+    if (r.temp !== EQ.data.temporada || r.team !== AZ.team) return false;
+    const m = AZ.mates.find(x => x.id === AZ.comp.id); if (!m) return true;
+    const jugo = m.jug.has(r.sem); if (r.sem < m.desde) return false;
+    if (AZ.comp.con ? !jugo : jugo) return false;
+  }
+  return true;
+}
+function azHits(vals, L, bin) {
+  let o = 0, u = 0, p = 0;
+  for (const v of vals) { if (bin ? v > 0 : v > L) o++; else if (!bin && v === L) p++; else u++; }
+  return { o, u, p, n: vals.length };
+}
+
+// ---------- gráfica principal con línea arrastrable y distribución del modelo ----------
+function azChartSVG(win, L, fresh) {
+  const def = azDef(), f = def[3], bin = def[2] === "bin", T = EQ.data.temporada;
+  const n = win.length, narrow = window.innerWidth < 640;
+  const ch = document.getElementById("az-ch"), cw = ch && ch.clientWidth ? ch.clientWidth : Math.min(1240, window.innerWidth) - (narrow ? 48 : 470);
+  const left = narrow ? 34 : 40, gut = bin ? 18 : narrow ? 56 : 74, bwMin = narrow ? 24 : 30;
+  const W = Math.max(cw, left + gut + n * bwMin), H = narrow ? 250 : 290, top = 26, bot = 40, right = W - gut;
+  const vals = win.map(f), proj = azProjection(), m = azModel();
+  const mx = bin ? 1.25 : azScaleMax(win);
+  const y = v => top + (H - top - bot) * (1 - v / mx), bw = (right - left) / Math.max(1, n);
+  let s = `<svg class="azsvg${fresh ? " fresh" : ""}" id="az-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="min-width:${W}px" role="img" aria-label="${esc(def[1])} por partido con la línea en ${bin ? "Sí" : L}" data-mx="${mx}" data-top="${top}" data-bot="${bot}">`;
+  s += `<defs><pattern id="azhatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--line2)" stroke-width="2"/></pattern></defs>`;
+  // cuadrícula
+  const step = bin ? 1 : niceStep(mx / 4);
+  if (!bin) for (let v = 0; v <= mx; v += step) s += `<line x1="${left}" x2="${right}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="grid"/><text x="${left - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" class="ax">${fmtN(v)}</text>`;
+  else s += `<text x="${left - 8}" y="${(y(1) + 4).toFixed(1)}" text-anchor="end" class="ax">Sí</text><text x="${left - 8}" y="${(y(0) + 4).toFixed(1)}" text-anchor="end" class="ax">No</text><line x1="${left}" x2="${right}" y1="${y(0)}" y2="${y(0)}" class="grid"/>`;
+  // separador de temporadas
+  const k25 = win.findIndex(r => r.temp === T);
+  if (k25 > 0 && win[0].temp !== T) { const X = left + k25 * bw; s += `<line x1="${X}" x2="${X}" y1="${top - 14}" y2="${H - bot + 4}" class="sep"/><text x="${X - 6}" y="${top - 6}" text-anchor="end" class="ax">${T - 1}</text><text x="${X + 6}" y="${top - 6}" class="ax">${T}</text>`; }
+  // barras
+  win.forEach((r, i) => {
+    const v = f(r), inF = azMatch(r), X = left + i * bw + bw * 0.16, w = bw * 0.68;
+    const hit = !ok(v) ? null : bin ? v > 0 : v > L ? true : v < L ? false : null;
+    const cls = `bar ${hit === true ? "o" : hit === false ? "u" : "p"}${inF ? "" : " ghost"}`;
+    const vv = ok(v) ? v : 0, yt = bin ? (vv ? y(1) : y(0.08)) : y(vv), h = Math.max(2, y(0) - yt);
+    const res = ok(r.pf) ? `${r.pf > r.pa ? "G" : r.pf < r.pa ? "P" : "E"} ${r.pf}-${r.pa}` : "";
+    s += `<g class="${cls}" style="--i:${i}"><rect x="${X.toFixed(1)}" y="${yt.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="3"/>` +
+      (w >= 18 && ok(v) ? `<text x="${(X + w / 2).toFixed(1)}" y="${(yt - 5).toFixed(1)}" text-anchor="middle" class="bv">${bin ? (v ? "Sí" : "No") : fmtN(v)}</text>` : "") +
+      `<text x="${(X + w / 2).toFixed(1)}" y="${H - bot + 15}" text-anchor="middle" class="opp">${r.opp}</text><text x="${(X + w / 2).toFixed(1)}" y="${H - bot + 29}" text-anchor="middle" class="wk">${r.casa ? "vs" : "@"}${r.sem}</text>` +
+      `<title>${r.temp} · Sem ${r.sem} ${r.casa ? "vs" : "@"} ${r.opp}${res ? " · " + res : ""}${ok(r.linea) ? " · línea " + hcap(r.linea) : ""}: ${ok(v) ? (bin ? (v ? "anotó" : "no anotó") : v) : "—"}${inF ? "" : " (no cumple el filtro)"}</title></g>`;
+  });
+  // distribución del modelo a la derecha, en la misma escala
+  if (m && !bin) {
+    const x0 = right + 14, wd = gut - 22, e = m.e;
+    s += `<text x="${x0 + wd / 2}" y="${top - 8}" text-anchor="middle" class="ax">Modelo</text>`;
+    if (e.tipo === "yards") {
+      const q = e.q, pts = [];
+      for (let i = 1; i < q.length; i++) { const d = q[i] - q[i - 1]; pts.push({ v: (q[i] + q[i - 1]) / 2, d: d > 0 ? 0.02 / d : 0 }); }
+      const sm = pts.map((p, i) => ({ v: p.v, d: (pts[Math.max(0, i - 1)].d + 2 * p.d + pts[Math.min(pts.length - 1, i + 1)].d) / 4 }));
+      const dm = Math.max(...sm.map(p => p.d)) || 1;
+      const path = (lo, hi) => { const P = sm.filter(p => p.v >= lo && p.v <= hi && p.v <= mx); if (P.length < 2) return "";
+        return `M${x0},${y(P[0].v).toFixed(1)} ` + P.map(p => `L${(x0 + wd * p.d / dm).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ") + ` L${x0},${y(P[P.length - 1].v).toFixed(1)} Z`; };
+      s += `<path d="${path(-1e9, L)}" class="den u"/><path d="${path(L, 1e9)}" class="den o"/>`;
+    } else {
+      const pm = e.pmf, dm = Math.max(...pm) || 1, hh = Math.max(3, (y(0) - y(1)) * 0.7);
+      pm.forEach((p, k) => { if (k > mx) return; s += `<rect x="${x0}" y="${(y(k) - hh / 2).toFixed(1)}" width="${Math.max(1, wd * p / dm).toFixed(1)}" height="${hh.toFixed(1)}" rx="1.5" class="den ${k > L ? "o" : "u"}"/>`; });
+    }
+    if (proj && ok(proj.med) && proj.med <= mx) s += `<line x1="${x0 - 4}" x2="${x0 + wd}" y1="${y(proj.med).toFixed(1)}" y2="${y(proj.med).toFixed(1)}" class="med"/><text x="${x0 + wd}" y="${(y(proj.med) - 4).toFixed(1)}" text-anchor="end" class="ax">${fmtN(proj.med)}</text>`;
+  }
+  // promedio de los partidos que cuentan
+  const vin = win.filter(azMatch).map(f).filter(ok);
+  if (!bin && vin.length) { const a = azMean(vin); s += `<line x1="${left}" x2="${right}" y1="${y(a).toFixed(1)}" y2="${y(a).toFixed(1)}" class="avg"/><text x="${left + 4}" y="${(y(a) - 5).toFixed(1)}" class="ax avgt">prom. ${fmtN(a, 1)}</text>`; }
+  // la línea
+  if (!bin) {
+    const yl = y(L);
+    s += `<rect x="${left}" y="${top - 10}" width="${right - left}" height="${(yl - top + 10).toFixed(1)}" class="zone-o"/>`;
+    s += `<g class="lineg" id="az-line"><line x1="${left}" x2="${right}" y1="${yl.toFixed(1)}" y2="${yl.toFixed(1)}" class="lnhit"/><line x1="${left}" x2="${right}" y1="${yl.toFixed(1)}" y2="${yl.toFixed(1)}" class="ln"/>` +
+      `<g transform="translate(${right - 2},${yl.toFixed(1)})"><rect x="-50" y="-12" width="50" height="24" rx="12" class="pill"/><text x="-25" y="4.5" text-anchor="middle" class="pillt">${fmtN(L, 1)}</text></g></g>`;
+  }
+  return s + `</svg>`;
+}
+function azScaleMax(win) {   // la escala no depende de la línea: así arrastrarla no mueve la gráfica
+  const def = azDef(), vals = win.map(def[3]).filter(ok), m = azModel(), proj = azProjection();
+  let mx = Math.max(def[2] === "yards" ? 10 : 3, ...vals);
+  if (m && m.e.tipo === "yards") mx = Math.max(mx, m.e.q[44]);
+  if (m && m.e.tipo !== "yards" && m.e.tipo !== "bin") mx = Math.max(mx, Math.min(m.e.pmf.length - 1, 1.15 * (proj ? proj.mean : 0) + 2));
+  if (m && ok(m.st.L)) mx = Math.max(mx, m.st.L);
+  return mx * 1.12;
+}
+function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(x, 1e-9)))), r = x / p; return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 5 ? 5 : 10) * p; }
+const fmtN = (v, d) => !ok(v) ? "—" : (d === 0 || Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : v.toFixed(d || 1)).toLocaleString("es-MX");
+
+// ---------- secciones ----------
+function azChipsHTML(all26) {
+  const T = EQ.data.temporada, base = all26.filter(r => r.temp === T).slice(-10);
+  return AZSTATS[AZ.g].map(s => {
+    const vals = base.map(s[3]).filter(ok); if (!all26.map(s[3]).some(v => ok(v) && v > 0) && s[0] !== AZ.stat) return "";
+    const bin = s[2] === "bin", L = s[0] === AZ.stat ? AZ.L : azDefaultLine(s[0]), h = azHits(vals, L, bin);
+    const sv = AZ.stat; AZ.stat = s[0]; const mp = azModelProb(L); AZ.stat = sv;
+    const hp = h.n ? h.o / h.n : null;
+    return `<button type="button" class="azchip" data-azstat="${s[0]}" aria-pressed="${s[0] === AZ.stat}"><span class="n">${s[1]}</span>` +
+      `<span class="l mono">${bin ? "Sí / No" : "Línea " + fmtN(L, 1)}</span>` +
+      `<span class="h"><b class="mono ${hp === null ? "" : hp >= 0.6 ? "hi" : hp <= 0.4 ? "lo" : ""}">${hp === null ? "—" : Math.round(100 * hp) + "%"}</b> <small>últ. ${h.n}</small>${mp ? `<i class="mono">modelo ${Math.round(100 * mp.po)}%</i>` : ""}</span></button>`;
+  }).join("");
+}
+function azFiltersHTML() {
+  const rv = azRival(), T = EQ.data.temporada;
+  const seg = (k, lab) => `<button type="button" data-azr="${k}" aria-pressed="${AZ.rango === k}">${lab}</button>`;
+  const tg = (grp, val, lab) => `<button type="button" class="tg" data-azs="${grp}|${val}" aria-pressed="${AZ.sit[grp] === val}">${lab}</button>`;
+  const mates = AZ.mates.map(m => `<option value="sin|${m.id}"${AZ.comp && AZ.comp.id === m.id && !AZ.comp.con ? " selected" : ""}>Sin ${esc(m.n)} (${m.pos})${m.les ? " · " + (ESTADO[m.les] || m.les) : ""}</option><option value="con|${m.id}"${AZ.comp && AZ.comp.id === m.id && AZ.comp.con ? " selected" : ""}>Con ${esc(m.n)}</option>`).join("");
+  const any = AZ.sit.casa !== null || AZ.sit.res !== null || AZ.sit.fav !== null || AZ.sit.div || AZ.comp;
+  return `<div class="azrow"><span class="azlab">Partidos</span><div class="seg azseg" role="group" aria-label="Rango de partidos">${seg("u5", "Últ. 5")}${seg("u10", "Últ. 10")}${seg("temp", String(T))}${seg("prev", String(T - 1))}${seg("ambas", `${T - 1}–${String(T).slice(2)}`)}${rv ? seg("rival", `vs ${rv}`) : ""}</div></div>
+    <div class="azrow"><span class="azlab">Situación</span><div class="aztgs">${tg("casa", true, "De local")}${tg("casa", false, "De visitante")}<i class="dv"></i>${tg("res", "G", "Su equipo ganó")}${tg("res", "P", "Perdió")}<i class="dv"></i>${tg("fav", true, "Favorito")}${tg("fav", false, "Underdog")}<i class="dv"></i>${tg("div", true, "Divisional")}
+    <select id="az-comp" aria-label="Con o sin un compañero"><option value="">Con o sin un compañero…</option>${mates}</select>${any ? `<button type="button" class="azclear" data-azclear>Quitar filtros</button>` : ""}</div></div>`;
+}
+function azLineBarHTML(win, bin) {
+  if (bin) return `<p class="azbinnote">Prop de sí o no: cada barra es un partido en que ${esc(AZ.name)} anotó (verde) o no (rojo).</p>`;
+  const f = azDef()[3], v = win.map(f).filter(ok), mx = azScaleMax(win) / 1.04, m = azModel(), pj = azProjection();
+  const prom = v.length ? azHalf(azMean(v)) : null;
+  const pres = [m && ok(m.st.L) ? [m.st.L, "Tu línea"] : null, pj && ok(pj.med) ? [azHalf(pj.med), "Mediana del modelo"] : null, prom !== null ? [prom, "Promedio"] : null].filter(Boolean);
+  return `<div class="azline"><label for="az-range">Mueve la línea</label>
+    <button type="button" class="azstep" data-azstep="-1" aria-label="Bajar la línea">${AZI.minus}</button>
+    <input type="range" id="az-range" min="0.5" max="${azHalf(mx)}" step="${azDef()[2] === "yards" && mx > 60 ? 1 : 0.5}" value="${AZ.L}" aria-valuetext="${AZ.L}">
+    <button type="button" class="azstep" data-azstep="1" aria-label="Subir la línea">${AZI.plus}</button>
+    <input type="number" id="az-lnum" step="0.5" min="0" value="${AZ.L}" aria-label="Línea exacta">
+    <span class="azpre">${pres.map(([x, lab]) => `<button type="button" data-azset="${x}" aria-pressed="${x === AZ.L}">${lab} <b class="mono">${fmtN(x, 1)}</b></button>`).join("")}</span></div>`;
+}
+function azVerdictHTML(win) {
+  const def = azDef(), bin = def[2] === "bin", f = def[3], L = AZ.L, side = bin ? "o" : AZ.side;
+  const rows = win.filter(azMatch), vals = rows.map(f).filter(ok), h = azHits(vals, L, bin);
+  const k = side === "o" ? h.o : h.u, n = h.n, hp = n ? k / n : null, [lo, hi] = wilson(k, n);
+  const od = azOdds(), o = side === "o" ? od.oo : od.ou, need = beProb(o), mp = azModelProb(L), m = azModel();
+  const pm = mp ? (side === "o" ? mp.po : mp.pu) : null, pp = mp ? mp.pp : 0;
+  const evv = pm !== null && ok(o) ? ev(pm, pp, o) : null;
+  const X = p => (100 * Math.min(1, Math.max(0, p))).toFixed(1) + "%";
+  const sideLab = bin ? "Sí anota" : side === "o" ? `Over ${fmtN(L, 1)}` : `Under ${fmtN(L, 1)}`;
+  const meter = `<div class="azmeter" aria-hidden="true"><div class="trk">${need ? `<div class="nov" style="width:${X(need)}"></div><div class="need" style="left:${X(need)}"><span>necesitas ${pct(need, 1)}</span></div>` : ""}
+      ${n ? `<div class="ci" style="left:${X(lo)};width:${X(hi - lo)}"></div><div class="dot hist" style="left:${X(hp)}"></div>` : ""}
+      ${pm !== null ? `<div class="dot mod" style="left:${X(pm)}"></div>` : ""}</div>
+      <div class="scale mono"><span>0%</span><span>50%</span><span>100%</span></div></div>`;
+  const oddInp = bin ? `<label class="azodd">Momio Sí <input type="number" id="az-oo" step="${oddStep(5)}" value="${oddIn(od.oo)}"></label>` :
+    `<label class="azodd">Over <input type="number" id="az-oo" step="${oddStep(1)}" value="${oddIn(od.oo)}"></label><label class="azodd">Under <input type="number" id="az-ou" step="${oddStep(1)}" value="${oddIn(od.ou)}"></label>`;
+  let verdict, vcls;
+  const hipo = m && !bin && ok(m.st.L) && Math.abs(m.st.L - L) > 1e-9;   // la línea que pruebas no es la de tus momios
+  if (pm !== null && evv !== null && hipo) { vcls = "none";
+    verdict = `Línea de prueba: con ${fmtN(L, 1)} el modelo da ${pct(pm, 1)}. Tus momios son para ${fmtN(m.st.L, 1)}; en otra línea la casa paga distinto, así que este EV es solo una referencia.`; }
+  else if (pm !== null && evv !== null) { vcls = evv >= S.minEv ? "good" : evv > 0 ? "lean" : "none";
+    verdict = evv >= S.minEv ? `Hay valor: el modelo da ${pct(pm, 1)} y con ${odd(o)} necesitas ${pct(need, 1)}.` : evv > 0 ? `Valor pequeño (EV ${sgn(100 * evv, 1)}%), por debajo de tu mínimo de ${Math.round(100 * S.minEv)}%.` : `Sin valor: el modelo da ${pct(pm, 1)} y necesitas ${pct(need, 1)}.`; }
+  else { vcls = "none"; verdict = `El modelo no proyecta esta prop esta semana; decide con el historial, el rival y el uso.`; }
+  const regB = m && pm !== null ? (() => { const b = propBets(m.gid).find(x => x.pid === AZ.pid && x.stat === AZ.stat && x.side === side); return b && Math.abs((m.st.L ?? 0) - L) < 1e-9 ? `<div class="azreg">${propChip(b)}<span class="sub">registrar en Mis apuestas</span></div>` : ""; })() : "";
+  const apply = m && !bin && Math.abs((m.st.L ?? -1) - L) > 1e-9 ? `<button type="button" class="btn azapply" data-azapply>Usar ${fmtN(L, 1)} como mi línea en Props</button>` : "";
+  return `<div class="azv">
+    ${bin ? "" : `<div class="seg azlado" role="group" aria-label="Lado"><button type="button" data-azside="o" aria-pressed="${side === "o"}">Over</button><button type="button" data-azside="u" aria-pressed="${side === "u"}">Under</button></div>`}
+    <div class="azpick">${esc(AZ.name)} · <b>${sideLab}</b> <span class="sub">${esc(def[1].toLowerCase())}</span></div>
+    <div class="aznums">
+      <div><span class="k">Historial</span><span class="v mono">${hp === null ? "—" : Math.round(100 * hp) + "%"}</span><span class="c">${n ? `${k} de ${n}${h.p ? ` · ${h.p} push` : ""}` : "sin partidos"}</span></div>
+      <div><span class="k">Modelo</span><span class="v mono">${pm === null ? "—" : pct(pm, 1)}</span><span class="c">${m ? (bin ? "calibrado" : `media ${fmtN(m.e.media, 1)}`) : "sin proyección"}</span></div>
+      <div><span class="k">Necesitas</span><span class="v mono">${need ? pct(need, 1) : "—"}</span><span class="c">momio ${odd(o)}</span></div>
+    </div>
+    ${meter}
+    <p class="azleg"><span><i class="lg hist"></i>historial y rango probable (80%)</span><span><i class="lg mod"></i>modelo</span><span><i class="lg need"></i>punto de equilibrio</span></p>
+    <p class="azverd ${vcls}">${verdict}${evv !== null ? ` <span class="mono">EV ${sgn(100 * evv, 1)}% · justo ${odd(fairOdds(pm))}</span>` : ""}</p>
+    <div class="azodds">${oddInp}<span class="sub">${m ? "Son los mismos momios de la pestaña Props." : "Escribe los momios de tu casa."}</span></div>
+    ${apply}${regB}
+    ${n && n < 8 ? `<p class="aznote">Con ${n} partidos el historial es poco confiable: el rango probable va de ${Math.round(100 * lo)}% a ${Math.round(100 * hi)}%. El modelo ya toma en cuenta todo su historial.</p>` : ""}
+  </div>`;
+}
+// lecturas rápidas: cada una dice hacia qué lado empuja
+function azSignals(win) {
+  const def = azDef(), f = def[3], bin = def[2] === "bin", L = AZ.L, T = EQ.data.temporada, out = [];
+  const r26 = azRows26(AZ.pid).filter(r => r.temp === T), all = r26.map(f).filter(ok);
+  const m0 = azModel(), Lm = m0 && !bin && ok(m0.st.L) ? m0.st.L : L, mp = azModelProb(Lm), od = azOdds();
+  if (mp) { const eo = ok(od.oo) ? ev(mp.po, mp.pp, od.oo) : null, eu = !bin && ok(od.ou) && mp.pu !== null ? ev(mp.pu, mp.pp, od.ou) : null;
+    const best = eu !== null && eu > (eo ?? -9) ? ["Under", eu, -1] : ["Over", eo, 1];
+    out.push(best[1] !== null && best[1] > 0 ? { d: best[2], t: `El modelo prefiere el <b>${bin ? "Sí" : best[0] + " " + fmtN(Lm, 1)}</b>: EV ${sgn(100 * best[1], 1)}% con tus momios.` } : { d: 0, t: `En ${bin ? "esta prop" : "tu línea de " + fmtN(Lm, 1)} el modelo no ve valor en ningún lado con estos momios.` }); }
+  const l5 = r26.slice(-5).map(f).filter(ok), h5 = azHits(l5, L, bin);
+  if (h5.n >= 3) out.push({ d: h5.o / h5.n >= 0.6 ? 1 : h5.o / h5.n <= 0.4 ? -1 : 0, t: `Superó ${bin ? "(anotó)" : fmtN(L, 1)} en <b>${h5.o} de sus últimos ${h5.n}</b>${all.length > h5.n ? ` (${azHits(all, L, bin).o} de ${all.length} en la temporada)` : ""}.` });
+  // rival
+  const C = azComps();
+  if (C && C.rows.length >= 3 && !bin) { const r = C.ratio; out.push({ d: r > 1.1 ? 1 : r < 0.9 ? -1 : 0, t: `Los ${C.lab} que enfrentaron a <b>${nick(C.rival)}</b> hicieron ${r >= 1 ? "<b>" + Math.round(100 * (r - 1)) + "% más</b>" : "<b>" + Math.round(100 * (1 - r)) + "% menos</b>"} que su promedio (${C.rows.length} partidos).` }); }
+  // uso
+  const U = azUsage(); if (U && U.trend) out.push(U.trend);
+  // compañeros fuera
+  for (const mt of AZ.mates.filter(x => x.les === "Out" || x.les === "Doubtful")) {
+    const own = r26.filter(r => r.team === AZ.team && r.sem >= mt.desde), sin = own.filter(r => !mt.jug.has(r.sem)).map(f).filter(ok), con = own.filter(r => mt.jug.has(r.sem)).map(f).filter(ok);
+    if (sin.length && con.length && !bin) { const a = azMean(sin), b = azMean(con); out.push({ d: a > b * 1.1 ? 1 : a < b * 0.9 ? -1 : 0, t: `<b>${esc(mt.n)}</b> está ${ESTADO[mt.les].toLowerCase()}: sin él promedia <b>${fmtN(a, 1)}</b> (${sin.length} ${sin.length === 1 ? "partido" : "partidos"}) contra ${fmtN(b, 1)} con él.` }); }
+    else out.push({ d: 0, t: `<b>${esc(mt.n)}</b> está ${ESTADO[mt.les].toLowerCase()} y no hay partidos sin él para comparar: su ausencia puede cambiar el reparto.` });
+  }
+  const E = EQ.data.equipos[AZ.team], yo = E && E.lesiones.find(x => norm(x.n) === norm(AZ.name));
+  if (yo && yo.est) out.push({ d: -1, t: `${esc(AZ.name)} aparece como <b>${ESTADO[yo.est] || yo.est}</b>${yo.les ? ` (${esc(yo.les)})` : ""} en el reporte de lesiones.` });
+  return out;
+}
+function azSignalsHTML(win) {
+  const S2 = azSignals(win); if (!S2.length) return "";
+  return `<ul class="azsig">${S2.map(x => `<li class="${x.d > 0 ? "o" : x.d < 0 ? "u" : "n"}"><span class="ic" title="${x.d > 0 ? "Empuja al Over" : x.d < 0 ? "Empuja al Under" : "Neutral"}">${x.d > 0 ? AZI.up : x.d < 0 ? AZI.down : AZI.flat}</span><span>${x.t}</span></li>`).join("")}</ul>`;
+}
+// jugadores comparables contra el rival (esta temporada)
+function azComps() {
+  const rival = azRival(); if (!rival) return null;
+  const def = azDef(), f = def[3], g = AZ.g, posTE = AZ.pos === "TE", out = [];
+  const min = { QB: r => (r.v.att || 0) >= 15, RB: r => (r.v.car || 0) + (r.v.tgt || 0) >= 8, WR: r => (r.v.tgt || 0) >= 4 }[g];
+  for (const [t, E] of Object.entries(EQ.data.equipos)) {
+    if (t === rival) continue;
+    const cols = EQ.data.cols[g];
+    for (const pl of (E.jugadores[g] || [])) {
+      if (g === "WR" && (pl.pos === "TE") !== posTE) continue;
+      const rows = pl.log.map(x => { const v = {}; cols.forEach((k, i) => v[k] = x[i + 2]); return { sem: x[0], opp: x[1], v }; });
+      const vsr = rows.filter(r => r.opp === rival && min(r)); if (!vsr.length) continue;
+      const av = azMean(rows.filter(min).map(f).filter(ok));
+      for (const r of vsr) out.push({ n: pl.n, id: pl.id, t, sem: r.sem, val: f(r), avg: av });
+    }
+  }
+  out.sort((a, b) => b.sem - a.sem);
+  const vv = out.filter(r => ok(r.val) && r.avg > 0);
+  const ratio = vv.length ? vv.reduce((a, r) => a + r.val, 0) / vv.reduce((a, r) => a + r.avg, 0) : 1;
+  return { rival, rows: out, ratio, lab: g === "QB" ? "QB" : g === "RB" ? "RB" : posTE ? "TE" : "WR" };
+}
+function azCompsHTML() {
+  const C = azComps(), def = azDef(), bin = def[2] === "bin", L = AZ.L;
+  if (!C) return `<p class="sub">No hay próximo rival.</p>`;
+  if (!C.rows.length) return `<p class="sub">Todavía no hay ${C.lab} con suficiente uso contra ${esc(nick(C.rival))}.</p>`;
+  const m = azModel(), d = m && m.e.def;
+  const over = C.rows.filter(r => ok(r.val) && (bin ? r.val > 0 : r.val > L)).length;
+  const head = `<p class="azlead">Contra <b>${esc(nick(C.rival))}</b>, ${bin ? `${over} de ${C.rows.length} ${C.lab} anotaron` : `<b>${over} de ${C.rows.length}</b> ${C.lab} superaron ${fmtN(L, 1)} y en promedio hicieron <b>${C.ratio >= 1 ? "+" : "−"}${Math.abs(Math.round(100 * (C.ratio - 1)))}%</b> respecto a su promedio de temporada`}.${d ? ` ${esc(nick(C.rival))} permite ${d.val.toFixed(def[2] === "yards" ? 0 : 1)} ${esc(d.lab)} (#${d.rank} de ${d.n}; #1 = la que menos permite).` : ""}</p>`;
+  const rows = C.rows.slice(0, 14).map(r => { const dif = ok(r.val) && r.avg ? r.val / r.avg - 1 : null, hit = ok(r.val) && (bin ? r.val > 0 : r.val > L);
+    return `<tr><td class="mono">${r.sem}</td><td class="l"><span class="eqr">${badge(r.t)} ${esc(r.n)}</span></td><td class="mono"><b>${bin ? (r.val ? "Sí" : "No") : fmtN(r.val)}</b></td>${bin ? "" : `<td class="mono">${fmtN(r.avg, 1)}</td><td class="mono"><span class="${dif === null ? "" : dif > 0.1 ? "rk-good" : dif < -0.1 ? "rk-bad" : ""}">${dif === null ? "—" : sgn(100 * dif, 0) + "%"}</span></td>`}<td><span class="azhit ${hit ? "o" : "u"}">${hit ? (bin ? "Anotó" : "Over") : (bin ? "No" : "Under")}</span></td></tr>`; }).join("");
+  return head + `<div class="tblwrap" style="border-top:0"><table class="eqt"><thead><tr><th>Sem</th><th class="l">Jugador</th><th>${esc(def[1])}</th>${bin ? "" : "<th>Su promedio</th><th>vs promedio</th>"}<th>vs ${bin ? "Sí" : fmtN(L, 1)}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+// uso: % de snaps y reparto del balón por semana (temporada actual)
+function azUsage() {
+  const T = EQ.data.temporada, r = azRows26(AZ.pid).filter(x => x.temp === T); if (r.length < 2) return null;
+  const tw = azTeamWeek(AZ.team);
+  const ser = [["Snaps", "% de jugadas ofensivas en el campo", x => x.snap]];
+  if (AZ.g !== "QB") ser.push(["% de targets", "Pases del equipo dirigidos a él", x => { const w = tw[x.sem]; return x.team === AZ.team && w && w.tgt ? 100 * (x.v.tgt || 0) / w.tgt : null; }]);
+  if (AZ.g !== "WR") ser.push([AZ.g === "QB" ? "% de acarreos" : "% de acarreos", "Acarreos del equipo que fueron suyos", x => { const w = tw[x.sem]; return x.team === AZ.team && w && w.car ? 100 * (x.v.car || 0) / w.car : null; }]);
+  if (AZ.g === "QB") ser.push(["Pases intentados", "Intentos de pase por partido", x => x.v.att, true]);
+  if (AZ.g === "WR") ser.push(["Air yards", "Yardas en el aire de los pases dirigidos a él", x => x.v.air, true]);
+  const S2 = ser.map(([lab, help, fn, abs]) => { const v = r.map(fn); const ok3 = v.slice(-3).filter(ok), all = v.filter(ok);
+    return { lab, help, abs, v, l3: azMean(ok3), all: azMean(all) }; });
+  let trend = null;
+  const key = S2.find(s => s.lab === (AZ.g === "WR" ? "% de targets" : AZ.g === "RB" ? "% de acarreos" : "Snaps")) || S2[0];
+  if (ok(key.l3) && ok(key.all) && key.all > 0) { const d = key.l3 / key.all - 1;
+    if (Math.abs(d) >= 0.12) trend = { d: d > 0 ? 1 : -1, t: `Su <b>${key.lab.toLowerCase()}</b> ${d > 0 ? "subió" : "bajó"} a <b>${fmtN(key.l3, 0)}${key.abs ? "" : "%"}</b> en las últimas 3 semanas (temporada: ${fmtN(key.all, 0)}${key.abs ? "" : "%"}).` }; }
+  return { r, S: S2, trend };
+}
+function azUsageHTML() {
+  const U = azUsage(); if (!U) return `<p class="sub">Necesita al menos 2 partidos esta temporada.</p>`;
+  const W = 300, H = 92, pad = 6, n = U.r.length;
+  const mini = s => { const vals = s.v.filter(ok); if (!vals.length) return "";
+    const mx = Math.max(s.abs ? 1 : 10, ...vals) * 1.1, bw = (W - pad * 2) / n, y = v => H - 16 - (H - 30) * v / mx;
+    let g = `<svg viewBox="0 0 ${W} ${H}" class="azmini" role="img" aria-label="${esc(s.lab)} por semana">`;
+    s.v.forEach((v, i) => { if (!ok(v)) return; const X = pad + i * bw + bw * .2, w = bw * .6, l3 = i >= n - 3;
+      g += `<rect x="${X.toFixed(1)}" y="${y(v).toFixed(1)}" width="${w.toFixed(1)}" height="${(H - 16 - y(v)).toFixed(1)}" rx="2" class="${l3 ? "l3" : ""}"><title>Sem ${U.r[i].sem} vs ${U.r[i].opp}: ${fmtN(v, 0)}${s.abs ? "" : "%"}</title></rect>`;
+      if (n <= 12 || i % 2 === n % 2 || l3) g += `<text x="${(X + w / 2).toFixed(1)}" y="${H - 3}" text-anchor="middle">${U.r[i].sem}</text>`; });
+    if (ok(s.all)) g += `<line x1="${pad}" x2="${W - pad}" y1="${y(s.all).toFixed(1)}" y2="${y(s.all).toFixed(1)}" class="avg"/>`;
+    return g + `</svg>`; };
+  return `<div class="azuse">${U.S.map(s => `<div class="azu"><div class="azuh"><span title="${esc(s.help)}">${esc(s.lab)}</span><span class="mono"><b>${fmtN(s.l3, 0)}${s.abs ? "" : "%"}</b> <small>últ. 3 · temp. ${fmtN(s.all, 0)}${s.abs ? "" : "%"}</small></span></div>${mini(s)}</div>`).join("")}</div>
+    <p class="sub azfoot">Barras naranjas: últimas 3 semanas. Línea punteada: promedio de la temporada. Si el uso viene bajando, su promedio de temporada sobrestima lo que hará.</p>`;
+}
+function azMatesHTML() {
+  const def = azDef(), f = def[3], bin = def[2] === "bin", T = EQ.data.temporada;
+  const r26 = azRows26(AZ.pid).filter(r => r.temp === T && r.team === AZ.team);
+  const rows = AZ.mates.map(mt => {
+    const own = r26.filter(r => r.sem >= mt.desde), sin = own.filter(r => !mt.jug.has(r.sem)).map(f).filter(ok), con = own.filter(r => mt.jug.has(r.sem)).map(f).filter(ok);
+    const a = azMean(sin), b = azMean(con), d = ok(a) && ok(b) && b > 0 ? a / b - 1 : null;
+    const st = (v, arr) => !arr.length ? `<span class="sub">—</span>` : bin ? `${Math.round(100 * v)}% <small>(${arr.length})</small>` : `${fmtN(v, 1)} <small>(${arr.length})</small>`;
+    return `<tr${mt.les ? ' class="les"' : ""}><td class="l">${esc(mt.n)} <span class="pos">${esc(mt.pos)}</span>${mt.les ? ` <span class="inj">${ESTADO[mt.les] || mt.les}</span>` : ""}</td><td class="mono">${st(b, con)}</td><td class="mono">${st(a, sin)}</td><td class="mono">${d === null ? "" : `<span class="${d > 0.1 ? "rk-good" : d < -0.1 ? "rk-bad" : ""}">${sgn(100 * d, 0)}%</span>`}</td><td>${sin.length ? `<button type="button" class="lnk" data-azcomp="sin|${mt.id}">ver sin él</button>` : ""}</td></tr>`;
+  }).join("");
+  return `<div class="tblwrap" style="border-top:0"><table class="eqt"><thead><tr><th class="l">Compañero</th><th>Con él</th><th>Sin él</th><th>Diferencia</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="sub azfoot">${esc(def[1])} de ${esc(AZ.name)} esta temporada, según si el compañero jugó (25% o más de los snaps) o no. Entre paréntesis, los partidos. Con 1 o 2 partidos sin él, tómalo como pista, no como prueba.</p>`;
+}
+function azLogHTML(win) {
+  const def = azDef(), f = def[3], bin = def[2] === "bin", L = AZ.L, g = AZ.g;
+  const COLS = { QB: [["cmp", "Comp"], ["att", "Int"], ["pyds", "Yds"], ["ptd", "TD"], ["int", "INT"], ["sk", "Sacks"], ["car", "Acarr"], ["ryds", "Yds car"], ["rtd", "TD car"]],
+    RB: [["car", "Acarr"], ["ryds", "Yds"], ["rtd", "TD"], ["tgt", "Tgt"], ["rec", "Rec"], ["yds", "Yds rec"], ["td", "TD rec"], ["fl", "Bal. perd."]],
+    WR: [["tgt", "Tgt"], ["rec", "Rec"], ["yds", "Yds"], ["td", "TD"], ["air", "Air"], ["yac", "YAC"], ["car", "Acarr"], ["ryds", "Yds car"]] }[g];
+  const rows = win.slice().reverse().map(r => { const v = f(r), hit = ok(v) && (bin ? v > 0 : v > L), push = !bin && v === L, inF = azMatch(r);
+    const res = ok(r.pf) ? `<i class="res ${r.pf > r.pa ? "G" : r.pf < r.pa ? "P" : "E"}">${r.pf > r.pa ? "G" : r.pf < r.pa ? "P" : "E"}</i> ${r.pf}-${r.pa}` : "";
+    return `<tr class="${inF ? "" : "off"}"><td class="mono">${r.temp === EQ.data.temporada ? "" : `<small>${r.temp}</small> `}${r.sem}</td><td class="l"><span class="eqr">${r.casa ? "vs" : "@"} ${badge(r.opp)} ${r.opp}</span>${r.div ? ' <span class="divtag">DIV</span>' : ""}</td><td class="mono">${res}</td><td class="mono">${ok(r.linea) ? hcap(r.linea) : "—"}</td>` +
+      `<td class="mono azcur"><span class="azhit ${push ? "p" : hit ? "o" : "u"}">${bin ? (v ? "Sí" : "No") : fmtN(v)}</span></td>` + COLS.map(([k]) => `<td class="mono">${ok(r.v[k]) ? fmtN(r.v[k]) : "—"}</td>`).join("") + `<td class="mono">${ok(r.snap) ? r.snap + "%" : "—"}</td></tr>`; }).join("");
+  return `<div class="tblwrap" style="border-top:0"><table class="eqt azlog"><thead><tr><th>Sem</th><th class="l">Rival</th><th>Resultado</th><th title="Línea de su equipo al cierre (negativa = favorito)">Línea</th><th class="azcur">${esc(def[1])}</th>${COLS.map(c => `<th>${c[1]}</th>`).join("")}<th>Snaps</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="sub azfoot">Los partidos en gris no cumplen los filtros de situación. La columna resaltada marca Over (verde), Under (rojo) o push contra tu línea.</p>`;
+}
+
+// ---------- pintar ----------
+function azRender() {
+  const el = document.getElementById("az"); if (!el || !AZ.open) return;
+  AZ.mates = azMates();
+  const def = azDef(), bin = def[2] === "bin";
+  if ((AZ.rango === "prev" || AZ.rango === "ambas" || AZ.rango === "rival") && !AZ.prev) azLoadPrev();
+  const all = azAllRows(), win = azWindow(all), T = EQ.data.temporada;
+  const P = azProp(), nx = azNext(), rival = azRival(), E = EQ.data.equipos[AZ.team];
+  const yo = E.lesiones.find(x => norm(x.n) === norm(AZ.name));
+  const when = P ? `${P.g.visita === AZ.team ? "@" : "vs"} ${nick(rival)} · Sem ${P.g.semana} · ${shortTime(P.g)}` : nx ? `${nx.casa ? "vs" : "@"} ${nick(nx.rival)} · Sem ${nx.sem}` : "Sin próximo partido";
+  const loadingPrev = AZ.prevLoading && (AZ.rango === "prev" || AZ.rango === "ambas" || AZ.rango === "rival");
+  const empty = !win.length ? `<div class="empty">${loadingPrev ? `Cargando la temporada ${T - 1}…` : AZ.prevErr && AZ.rango !== "u5" ? "No se pudo cargar la temporada pasada." : AZ.rango === "rival" ? `No ha jugado contra ${esc(nick(rival))} en ${T - 1} ni ${T}.` : "Sin partidos en este rango."}</div>` : "";
+  const nIn = win.filter(azMatch).length;
+  const sec = (id, t, body, open) => `<details class="azsec" id="azs-${id}"${open ? " open" : ""}><summary><h3>${t}</h3></summary><div class="azsb">${body}</div></details>`;
+  el.innerHTML = `<div class="azin" style="--tc:${color(AZ.team)}">
+    <header class="azhead">
+      <div class="azwho">${badge(AZ.team, true)}<div><h2 id="az-t">${esc(AZ.name)}</h2><span class="azmeta"><b>${esc(AZ.pos)}</b> · ${esc(nick(AZ.team))} · ${when}${yo && yo.est ? ` <span class="inj">${ESTADO[yo.est] || yo.est}</span>` : ""}</span></div></div>
+      <button type="button" class="azx" id="az-close" data-azclose aria-label="Cerrar el analizador">${AZI.x}<span>Cerrar</span></button>
+    </header>
+    <nav class="azchips" aria-label="Estadística">${azChipsHTML(azRows26(AZ.pid))}</nav>
+    <div class="azgrid">
+      <section class="azmain" aria-label="Historial">
+        <div class="azfil">${azFiltersHTML()}</div>
+        <div class="azch" id="az-ch">${empty || azChartSVG(win, AZ.L, true)}</div>
+        <div id="az-lb">${azLineBarHTML(win, bin)}</div>
+        <p class="sub azcount">${win.length ? `${nIn} de ${win.length} partidos cuentan${nIn < win.length ? " (los grises no cumplen los filtros)" : ""}.` : ""}${AZ.comp ? ` Filtro de compañero: solo partidos de ${T} con ${esc(nick(AZ.team))}.` : ""}</p>
+      </section>
+      <aside class="azside" id="az-v" aria-label="Decisión">${azVerdictHTML(win)}<div id="az-sig">${azSignalsHTML(win)}</div></aside>
+    </div>
+    ${sec("rival", rival ? `Contra ${esc(nick(rival))}: lo que hicieron otros ${AZ.pos === "TE" ? "TE" : AZ.g}` : "Contra el rival", azCompsHTML(), true)}
+    <div class="az2">${sec("uso", "Tendencia de uso", azUsageHTML(), true)}${sec("mates", "Con y sin sus compañeros", azMatesHTML(), true)}</div>
+    ${sec("log", `Partido a partido · ${win.length} partidos`, win.length ? azLogHTML(win) : empty, false)}
+    <p class="sub azfoot azdisc">El historial muestra lo que pasó, no lo que pasará: el modelo ya lo pondera junto con el rival, el clima y el uso. Úsalo para detectar lo que el modelo no ve (cambios de rol, lesiones de compañeros).</p>
+  </div>`;
+  const ch = document.getElementById("az-ch"); if (ch && win.length) ch.innerHTML = azChartSVG(win, AZ.L, true);   // ya con el ancho real
+  azBindDrag();
+}
+// actualización rápida al mover la línea: solo gráfica, chips, veredicto, lecturas y rival
+function azUpdateLine() {
+  const win = azWindow(azAllRows());
+  const ch = document.getElementById("az-ch"); if (ch && win.length) { const sl = ch.scrollLeft; ch.innerHTML = azChartSVG(win, AZ.L); ch.scrollLeft = sl; }
+  const v = document.getElementById("az-v"); if (v) { v.innerHTML = azVerdictHTML(win) + `<div id="az-sig">${azSignalsHTML(win)}</div>`; }
+  const r = document.getElementById("az-range"), nm = document.getElementById("az-lnum");
+  if (r && +r.value !== AZ.L) r.value = AZ.L; if (r) r.setAttribute("aria-valuetext", AZ.L);
+  if (nm && document.activeElement !== nm) nm.value = AZ.L;
+  document.querySelectorAll("[data-azset]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.azset === AZ.L));
+  const c = document.querySelector(`.azchip[data-azstat="${AZ.stat}"] .l`); if (c) c.textContent = "Línea " + fmtN(AZ.L, 1);
+  const cs = document.querySelector("#azs-rival .azsb"); if (cs) cs.innerHTML = azCompsHTML();
+  const lg = document.querySelector("#azs-log .azsb"); if (lg && document.getElementById("azs-log").open) lg.innerHTML = azLogHTML(win);
+}
+function azSetL(v) {
+  const win = azWindow(azAllRows()), hi = azHalf(azScaleMax(win) / 1.04);
+  v = Math.min(hi, Math.max(0.5, Math.round(v * 2) / 2));
+  if (v === AZ.L) return; AZ.L = v; azUpdateLine();
+}
+function azBindDrag() {   // los eventos van en el contenedor: la gráfica se vuelve a pintar en cada movimiento
+  const ch = document.getElementById("az-ch"); if (!ch || ch.dataset.bound) return; ch.dataset.bound = "1";
+  const toVal = ev => { const svg = document.getElementById("az-svg"); if (!svg) return AZ.L;
+    const H = svg.viewBox.baseVal.height, mx = +svg.dataset.mx, top = +svg.dataset.top, bot = +svg.dataset.bot;
+    const r = svg.getBoundingClientRect(), yy = (ev.clientY - r.top) * H / r.height;
+    return mx * (1 - (yy - top) / (H - top - bot)); };
+  let drag = false;
+  ch.addEventListener("pointerdown", ev => { if (ev.button || azDef()[2] === "bin" || !ev.target.closest("#az-svg")) return;
+    if (ev.pointerType !== "mouse" && !ev.target.closest("#az-line")) return;   // en pantallas táctiles se arrastra desde la línea; el resto desplaza
+    drag = true; ch.setPointerCapture(ev.pointerId); ch.classList.add("dragging"); azSetL(toVal(ev)); ev.preventDefault(); });
+  ch.addEventListener("pointermove", ev => { if (drag) azSetL(toVal(ev)); });
+  const end = () => { drag = false; ch.classList.remove("dragging"); };
+  ch.addEventListener("pointerup", end); ch.addEventListener("pointercancel", end);
+}
+
+// ---------- eventos ----------
+document.addEventListener("click", e => {
+  const op = e.target.closest("[data-az]");
+  if (op) { e.preventDefault(); const [pid, stat] = op.dataset.az.split("|"); azOpen(pid, stat); return; }
+  if (!AZ.open || !e.target.closest("#az")) return;
+  if (e.target.closest("[data-azclose]")) { azClose(); return; }
+  const st = e.target.closest("[data-azstat]");
+  if (st) { AZ.stat = st.dataset.azstat; AZ.L = azDefaultLine(); azRender(); return; }
+  const rg = e.target.closest("[data-azr]");
+  if (rg) { AZ.rango = rg.dataset.azr; azRender(); return; }
+  const sb = e.target.closest("[data-azs]");
+  if (sb) { const [k, v] = sb.dataset.azs.split("|"); const val = v === "true" ? true : v === "false" ? false : v;
+    AZ.sit[k] = k === "div" ? !AZ.sit.div : (AZ.sit[k] === val ? null : val); azRender(); return; }
+  if (e.target.closest("[data-azclear]")) { AZ.sit = { casa: null, res: null, fav: null, div: false }; AZ.comp = null; azRender(); return; }
+  const cp = e.target.closest("[data-azcomp]");
+  if (cp) { const [m, id] = cp.dataset.azcomp.split("|"); AZ.comp = { id, con: m === "con" }; AZ.rango = AZ.rango === "u5" || AZ.rango === "u10" ? "temp" : AZ.rango; azRender(); document.getElementById("az").scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const sd = e.target.closest("[data-azside]");
+  if (sd) { AZ.side = sd.dataset.azside; azUpdateLine(); return; }
+  const sp = e.target.closest("[data-azstep]");
+  if (sp) { const r = document.getElementById("az-range"); azSetL(AZ.L + (+sp.dataset.azstep) * (r ? +r.step : 0.5)); return; }
+  const se = e.target.closest("[data-azset]");
+  if (se) { azSetL(+se.dataset.azset); return; }
+  if (e.target.closest("[data-azapply]")) {
+    const m = azModel(); if (!m) return;
+    m.st.L = AZ.L; m.st.edit = true; EDITS.props[`${m.gid}|${AZ.pid}|${AZ.stat}`] = { ...m.st }; persistEdits();
+    if (typeof renderProps === "function") renderProps(); renderValues(); azRender(); toast(`Línea de ${AZ.name} guardada en Props: ${AZ.L}.`); return;
+  }
+});
+document.addEventListener("input", e => {
+  if (!AZ.open) return;
+  if (e.target.id === "az-range") azSetL(+e.target.value);
+});
+document.addEventListener("change", e => {
+  if (!AZ.open || !e.target.closest("#az")) return;
+  const t = e.target;
+  if (t.id === "az-lnum" && t.value !== "") { azSetL(+t.value); return; }
+  if (t.id === "az-comp") { if (!t.value) AZ.comp = null; else { const [m, id] = t.value.split("|"); AZ.comp = { id, con: m === "con" }; if (AZ.rango === "u5" || AZ.rango === "u10") AZ.rango = "temp"; } azRender(); return; }
+  if (t.id === "az-oo" || t.id === "az-ou") {
+    const f = t.id === "az-oo" ? "oo" : "ou", v = oddParse(t.value), m = azModel();
+    if (m) { m.st[f] = v; m.st.edit = true; EDITS.props[`${m.gid}|${AZ.pid}|${AZ.stat}`] = { ...m.st }; persistEdits(); if (typeof renderProps === "function") renderProps(); renderValues(); }
+    else { const o = AZ.odds[AZ.stat] = AZ.odds[AZ.stat] || { oo: -114, ou: -114 }; o[f] = v; }
+    azUpdateLine();
+  }
+});
+document.addEventListener("keydown", e => { if (AZ.open && e.key === "Escape") { e.preventDefault(); azClose(); } });
+</script>
+<script>
 // ---------- rediseño: pestañas, panel de ajustes y resumen (no toca los cálculos) ----------
 (() => {
   const TABS = ["valor", "partidos", "props", "bitacora", "equipos", "modelo"];
@@ -2633,5 +3449,6 @@ setTimeout(() => { if (document.body.dataset.tab === "equipos") eqLoad(); }, 0);
   new MutationObserver(count).observe(vals, { childList: true, subtree: true }); count();
 })();
 </script>
+<div id="az" class="az" hidden role="dialog" aria-modal="true" aria-labelledby="az-t"></div>
 </body>
 </html>

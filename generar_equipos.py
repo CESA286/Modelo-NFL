@@ -101,7 +101,7 @@ def main():
     def valor(r, k, g):
         if k == "sk" and g == "DEF":
             return num(r["sk_def"], 1)
-        col = FUENTE.get(k, k)
+        col = "receiving_air_yards" if (k == "air" and g in ("WR", "RB")) else FUENTE.get(k, k)
         v = r[col] if col in r else None
         return num(v, DEC.get(k, 0)) if k not in ("sk",) else num(v)
 
