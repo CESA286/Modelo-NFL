@@ -291,6 +291,10 @@ details.help[open] > .lead, details.help[open] > .sub { background: var(--card);
 .tape td { padding: 5px 4px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .tape td.c { text-align: center; color: var(--muted); font-family: var(--font-body); font-size: 12px; white-space: nowrap; }
 .tape td.l { text-align: left; } .tape td.r { text-align: right; }
+.tape tr.sep td { border-top: 0; padding: 14px 4px 4px; text-align: center; font: 700 12px var(--font-display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.tape td .srk { font: 500 12px var(--font-mono); color: var(--muted); }
+.tape td .val.win .srk { color: inherit; opacity: .8; }
+.tape td .sdet { display: block; font: 400 12px var(--font-body); color: var(--muted); }
 .tape tr:first-child td { border-top: 0; font-family: var(--font-display); font-weight: 700; font-size: 15px; }
 .tape td.c .cmp { display: flex; height: 5px; border-radius: 3px; overflow: hidden; background: var(--line); margin-top: 4px; min-width: 110px; }
 .tape td.c .cmp i { display: block; height: 100%; }
@@ -1419,6 +1423,33 @@ document.addEventListener("change", e => {
   const nc = document.querySelector(`[data-hchk="${gid}|${k}"]`); if (nc) nc.focus({ preventScroll: true });
 });
 
+// Zona roja, 3a oportunidad, primeros downs, yardas por jugada, sacks y balones: valor y lugar en la liga (#1 = mejor)
+function sitRows(sv, sh, row) {
+  if (!sv || !sh) return "";
+  const P = x => ok(x) ? Math.round(100 * x) + "%" : "—", F1 = x => ok(x) ? x.toFixed(1) : "—", F2 = x => ok(x) ? x.toFixed(2) : "—";
+  const S = n => ok(n) ? 33 - n : null;
+  const cel = (t, k, rk) => `${t} <small class="srk">${rk(k)}</small>`;
+  const L = [
+    ["Zona roja: TD del ataque", "zr_of", P, "De las series que llegan a la 20 rival, % que termina en touchdown"],
+    ["Zona roja: TD permitidos", "zr_de", P, "De las series del rival que llegan a la 20, % que termina en touchdown (menos es mejor)"],
+    ["3ª oportunidad", "ter_of", P, "% de terceras oportunidades convertidas"],
+    ["3ª oportunidad permitida", "ter_de", P, "% de terceras oportunidades que convierte el rival (menos es mejor)"],
+    ["Primeros downs / pj", "pd_of", F1, "Primeros downs logrados por partido"],
+    ["Primeros downs permitidos / pj", "pd_de", F1, "Primeros downs del rival por partido (menos es mejor)"],
+    ["Yardas por jugada", "ypj_of", F2, "Yardas por jugada de pase o carrera (incluye sacks)"],
+    ["Yardas por jugada permitidas", "ypj_de", F2, "Yardas por jugada del rival (menos es mejor)"],
+    ["Sacks / pj", "sk_de", F1, "Sacks hechos por la defensa, por partido"],
+    ["Sacks recibidos / pj", "sk_of", F1, "Sacks que recibe su QB por partido (menos es mejor)"],
+  ];
+  const rk2 = n => ok(n) ? `#${n}` : "";
+  const lab = (t, tip) => `<span title="${tip}">${t}</span>`;
+  let out = `<tr class="sep"><td colspan="3">Situacionales · temporada</td></tr>`;
+  for (const [t, k, f, tip] of L) out += row(lab(t, tip), cel(f(sv[k]), sv["rk_" + k], rk2), cel(f(sh[k]), sh["rk_" + k], rk2), S(sv["rk_" + k]), S(sh["rk_" + k]));
+  const bal = x => ok(x.dif) ? `${sgn(x.dif, 0) || "0"} <small class="srk">${rk2(x.rk_dif)}</small><small class="sdet">${x.rec} rec · ${x.perd} perd</small>` : "—";
+  out += row(lab("Balones (recuperados − perdidos)", "Diferencial de balones: intercepciones y fumbles recuperados menos los perdidos"), bal(sv), bal(sh), S(sv.rk_dif), S(sh.rk_dif));
+  return out;
+}
+
 function datosHTML(g, R) {
   const D = g.datos; if (!D) return "";
   const v = D.visita, h = D.local, a = g.visita, l = g.local;
@@ -1454,7 +1485,7 @@ function datosHTML(g, R) {
   return `<div class="datos">
     <div class="mvm">${mvm}</div>
     <div><h4>Datos clave · temporada ${g.temporada}</h4>
-    <p class="sub" style="margin:0 0 6px;font-size:12px">Récord, ATS, O/U y puntos: solo esta temporada. Rankings (#): ratings del modelo, ajustados por rival, con más peso a lo reciente y algo de la temporada pasada. Por eso pueden diferir de sitios que usan promedios simples.</p>
+    <p class="sub" style="margin:0 0 6px;font-size:12px">Récord, ATS, O/U, puntos y situacionales: solo esta temporada (en situacionales, #1 = el mejor de la liga; pasa el cursor sobre cada dato para ver qué mide). Rankings (#): ratings del modelo, ajustados por rival, con más peso a lo reciente y algo de la temporada pasada. Por eso pueden diferir de sitios que usan promedios simples.</p>
     <table class="tape">
       <tr><td class="l">${badge(a)}</td><td class="c"></td><td class="r">${badge(l)}</td></tr>
       ${row("Récord", v.rec, h.rec, recPct(v.rec), recPct(h.rec))}
@@ -1473,6 +1504,7 @@ function datosHTML(g, R) {
       ${row("Defensa vs carrera", rk(R1.de_rush), rk(R2.de_rush), rkS(R1.de_rush), rkS(R2.de_rush))}
       ${row("QB (EPA/dropback)", qb(v), qb(h), rkS(v.qb_rank), rkS(h.qb_rank))}
       ${row("Días de descanso", v.descanso ?? "—", h.descanso ?? "—", v.descanso, h.descanso)}
+      ${sitRows(v.sit, h.sit, row)}
     </table></div>
     <div><h4>Historial</h4><div class="histp" id="hist-${g.id}">${histHTML(g)}</div></div>
     ${g.notas && g.notas.length ? `<div><h4>A tener en cuenta</h4><ul class="notas">${g.notas.map(n => `<li>${n}</li>`).join("")}</ul></div>` : ""}

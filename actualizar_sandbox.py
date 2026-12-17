@@ -13,7 +13,7 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, ".")
 import pandas as pd
 
-from nflmodel.data import build_qb_games, build_team_epa, load_games
+from nflmodel.data import build_qb_games, build_team_epa, load_games, build_team_sit
 from nflmodel.features import build_features
 from nflmodel.props import build_extras, load_player_weeks, load_trimmed, save_trimmed
 
@@ -49,6 +49,7 @@ def merge(fn, new):
 # 2) cachés de la temporada
 merge("data/team_epa.csv", build_team_epa("../raw_pbp", years=[YR]))
 merge("data/qb_games.csv", build_qb_games("../raw_pbp", years=[YR]))
+merge("data/team_sit.csv", build_team_sit("../raw_pbp", years=[YR]))
 os.makedirs("/tmp/jug", exist_ok=True)
 shutil.copy(f"../raw_players/stats_player_week_{YR}.csv", "/tmp/jug/")
 nuevo = load_player_weeks("/tmp/jug")

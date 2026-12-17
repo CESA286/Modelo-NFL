@@ -148,6 +148,57 @@ def recent(games, team, before, n, venue=None):
     return out
 
 
+_SIT = {}
+def sit_table(games, season, before):
+    """Datos de situación de la temporada para los 32 equipos con los partidos jugados antes de `before`,
+    con el lugar de cada uno (#1 = el mejor). Ataque = lo que hace el equipo; defensa = lo que permite."""
+    key = (season, str(before)[:10])
+    if key in _SIT:
+        return _SIT[key]
+    if not os.path.exists("data/team_sit.csv"):
+        _SIT[key] = None
+        return None
+    d = pd.read_csv("data/team_sit.csv")
+    ids = set(games[(games.season == season) & (games.gameday < before) & games.home_score.notna()].game_id)
+    d = d[d.game_id.isin(ids)]
+    if d.empty:
+        _SIT[key] = None
+        return None
+    o = d.groupby("team").sum(numeric_only=True)
+    df = d.groupby("opp").sum(numeric_only=True)          # lo que permitió cada defensa
+    n = d.groupby("team").size()
+    T = pd.DataFrame({
+        "zr_of": o.zr_td / o.zr_series.replace(0, np.nan), "zr_de": df.zr_td / df.zr_series.replace(0, np.nan),
+        "ter_of": o.ter_conv / o.ter_int.replace(0, np.nan), "ter_de": df.ter_conv / df.ter_int.replace(0, np.nan),
+        "pd_of": o.primeros / n, "pd_de": df.primeros / n,
+        "ypj_of": o.yardas / o.jugadas, "ypj_de": df.yardas / df.jugadas,
+        "sk_de": df.sacks / n, "sk_of": o.sacks / n,          # sacks hechos por la defensa / recibidos por el ataque
+        "rec": df.perdidas, "perd": o.perdidas,
+    })
+    T["dif"] = T.rec - T.perd
+    mayor = ["zr_of", "ter_of", "pd_of", "ypj_of", "sk_de", "rec", "dif"]   # en estas, más es mejor
+    for c in T.columns:
+        if c in ("perd",) or c in mayor or c.endswith("_de") or c == "sk_of":
+            asc = c not in mayor
+            T["rk_" + c] = T[c].rank(ascending=asc, method="min")
+    _SIT[key] = T
+    return T
+
+
+def sit_stats(games, team, season, before):
+    T = sit_table(games, season, before)
+    if T is None or team not in T.index:
+        return None
+    r = T.loc[team]
+    out = {}
+    for c in ["zr_of", "zr_de", "ter_of", "ter_de", "pd_of", "pd_de", "ypj_of", "ypj_de", "sk_de", "sk_of", "rec", "perd", "dif"]:
+        v = r[c]
+        out[c] = None if pd.isna(v) else round(float(v), 3)
+        if "rk_" + c in T:
+            out["rk_" + c] = None if pd.isna(r["rk_" + c]) else int(r["rk_" + c])
+    return out
+
+
 def h2h(games, a, b, before, n=10):
     g = games[games.home_score.notna() & (games.gameday < before) &
               (((games.home_team == a) & (games.away_team == b)) | ((games.home_team == b) & (games.away_team == a)))]
@@ -333,6 +384,7 @@ def main():
                 st["ult5"] = recent(games, row.team, gm.gameday, 5)
                 st["ult_sede"] = recent(games, row.team, gm.gameday, 3, side)
                 st["hist"] = recent(games, row.team, gm.gameday, 20)   # para el historial con filtros
+                st["sit"] = sit_stats(games, row.team, s, gm.gameday)   # zona roja, 3a oportunidad, etc.
                 tr = tt.loc[row.team] if row.team in tt.index else None
                 st.update({
                     "descanso": clean(row.rest),
