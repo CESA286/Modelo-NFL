@@ -142,16 +142,19 @@ def recent(games, team, before, n, venue=None):
             ats = "C" if m > 0 else "N" if m < 0 else "E"
         out.append({"r": "G" if f > a else "P" if f < a else "E", "s": f"{int(f)}-{int(a)}",
                     "rival": r.away_team if home else r.home_team, "casa": bool(home), "temp": int(r.season),
+                    "fecha": pd.Timestamp(r.gameday).strftime("%Y-%m-%d"), "po": bool(r.game_type != "REG"),
                     "sem": int(r.week), "ats": ats,
                     "linea": float(-r.spread_line if home else r.spread_line) if pd.notna(r.spread_line) else None})
     return out
 
 
-def h2h(games, a, b, before, n=4):
+def h2h(games, a, b, before, n=10):
     g = games[games.home_score.notna() & (games.gameday < before) &
               (((games.home_team == a) & (games.away_team == b)) | ((games.home_team == b) & (games.away_team == a)))]
     g = g.sort_values("gameday").tail(n)[::-1]
-    return [{"temp": int(r.season), "local": r.home_team, "visita": r.away_team,
+    return [{"temp": int(r.season), "local": r.home_team, "visita": r.away_team, "sem": int(r.week),
+             "fecha": pd.Timestamp(r.gameday).strftime("%Y-%m-%d"), "po": bool(r.game_type != "REG"),
+             "linea": float(r.spread_line) if pd.notna(r.spread_line) else None,
              "pl": int(r.home_score), "pv": int(r.away_score)} for r in g.itertuples()]
 
 
@@ -329,6 +332,7 @@ def main():
                 st = season_stats(games, row.team, s, gm.gameday)
                 st["ult5"] = recent(games, row.team, gm.gameday, 5)
                 st["ult_sede"] = recent(games, row.team, gm.gameday, 3, side)
+                st["hist"] = recent(games, row.team, gm.gameday, 20)   # para el historial con filtros
                 tr = tt.loc[row.team] if row.team in tt.index else None
                 st.update({
                     "descanso": clean(row.rest),
