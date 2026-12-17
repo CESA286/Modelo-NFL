@@ -15,11 +15,10 @@ import pandas as pd
 
 from .data import norm_team
 
-BOOKS = ["fanduel", "betmgm", "draftkings", "pinnacle", "espnbet", "betrivers",
-         "hardrockbet", "bovada", "betonlineag", "lowvig"]          # máx. 10 = 1 grupo
+BOOKS = ["fanduel", "betmgm", "draftkings", "pinnacle", "hardrockbet", "betonlineag",
+         "lowvig", "betway"]          # máx. 10 = 1 grupo (betway es de la región UK de la API)
 NOMBRES = {"fanduel": "FanDuel", "betmgm": "BetMGM", "draftkings": "DraftKings", "pinnacle": "Pinnacle",
-           "espnbet": "theScore Bet", "betrivers": "BetRivers", "hardrockbet": "Hard Rock",
-           "bovada": "Bovada", "betonlineag": "BetOnline", "lowvig": "LowVig"}
+           "hardrockbet": "Hard Rock", "betonlineag": "BetOnline", "lowvig": "LowVig", "betway": "Betway"}
 CFG = "config/odds_api.json"
 ACTUAL = "data/momios_actuales.csv"
 HIST = "data/momios_historial.csv"
@@ -111,7 +110,7 @@ def for_page(game_ids) -> dict:
     if not os.path.exists(ACTUAL):
         return {}
     df = pd.read_csv(ACTUAL)
-    df = df[df.game_id.isin(set(game_ids))]
+    df = df[df.game_id.isin(set(game_ids)) & df.book.isin(BOOKS)]
     out = {}
     for r in df.itertuples(index=False):
         d = {c: (None if pd.isna(getattr(r, c, None)) else float(getattr(r, c))) if hasattr(r, c) else None for c in COLS}
