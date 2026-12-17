@@ -4,7 +4,12 @@ on:
   # Sin horario automático: corre solo cuando el usuario da el visto bueno (la tarea programada
   # "Actualizar Modelo NFL" le pregunta martes, jueves y sábado y la lanza si responde que sí),
   # o con el botón "Run workflow".
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      sin_momios:
+        description: "Regenerar la página sin consultar The Odds API (usa los momios guardados, no gasta créditos)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -46,7 +51,7 @@ jobs:
           python actualizar_sandbox.py "$TEMPORADA"
 
       - name: Generar la página
-        run: python generar_pagina.py
+        run: python generar_pagina.py ${{ inputs.sin_momios && '--sin-momios' || '' }}
 
       - name: Guardar datos y registro en el repositorio
         run: |

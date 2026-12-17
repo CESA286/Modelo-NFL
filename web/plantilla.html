@@ -71,6 +71,7 @@ html.claro .gamepick button .dotv { box-shadow: none; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 html { -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
 body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font-body); -webkit-font-smoothing: antialiased;
   background-image: radial-gradient(1200px 500px at 85% -200px, rgba(255,107,26,.07), transparent 70%); background-attachment: fixed; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: .01em; text-wrap: balance; margin: 0; line-height: 1.1; }
@@ -103,7 +104,7 @@ header.top h1 span { color: var(--accent-tx); }
 .iconbtn:hover { border-color: var(--dim); }
 .iconbtn svg { width: 17px; height: 17px; }
 
-@media (max-width: 1080px) and (min-width: 761px) {
+@media (max-width: 1260px) and (min-width: 761px) {
   header.top .wrap { flex-wrap: wrap; row-gap: 2px; padding-top: calc(8px + env(safe-area-inset-top)); }
   .brand .sub { display: none; }
   .hright { margin-left: auto; }
@@ -134,8 +135,8 @@ header.top h1 span { color: var(--accent-tx); }
 .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 50; opacity: 0; pointer-events: none; transition: opacity .2s; }
 body.set-open .scrim { opacity: 1; pointer-events: auto; }
 .controls { position: fixed; z-index: 60; top: 0; right: 0; bottom: 0; width: min(380px, 100%); background: var(--card); border-left: 1px solid var(--line2);
-  transform: translateX(102%); transition: transform .25s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; box-shadow: -20px 0 60px rgba(0,0,0,.5); }
-body.set-open .controls { transform: none; }
+  transform: translateX(102%); transition: transform .25s cubic-bezier(.2,.8,.2,1), visibility 0s linear .25s; visibility: hidden; display: flex; flex-direction: column; box-shadow: -20px 0 60px rgba(0,0,0,.5); }
+body.set-open .controls { transform: none; visibility: visible; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
 .controls .shead { display: flex; align-items: center; justify-content: space-between; padding: calc(16px + env(safe-area-inset-top)) 20px 12px; border-bottom: 1px solid var(--line); }
 .controls .shead h2 { font-size: 22px; text-transform: uppercase; }
 .controls .wrap { display: grid; gap: 18px; padding: 18px 20px 24px; overflow-y: auto; max-width: none; margin: 0; }
@@ -281,10 +282,18 @@ details.help[open] > .lead, details.help[open] > .sub { background: var(--card);
 .btn.primary:hover { filter: brightness(1.08); }
 .fair { color: var(--muted); font-size: 12px; font-family: var(--font-mono); }
 
-.gbody { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); }
-.gbody > .datos { border-left: 1px solid var(--line); }
+.gbody { display: grid; grid-template-columns: minmax(0, 1fr); }
+.gbody > .datos { border-top: 1px solid var(--line); }
+.gbody > .gmk { border-top: 1px solid var(--line); }
+.datos .dside { display: contents; }
+.datos .mvm { order: 0; } .datos .dk { order: 1; } .datos .dh { order: 2; } .datos .dn { order: 3; }
+@media (min-width: 900px) {
+  .datos { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 28px; padding: 18px 22px 20px; }
+  .datos .dk { grid-column: 1; grid-row: 1; }
+  .datos .dside { display: grid; gap: 16px; align-content: start; grid-column: 2; grid-row: 1; }
+}
 .gbody > * { min-width: 0; }
-@media (max-width: 1100px) { .gbody { grid-template-columns: minmax(0, 1fr); } .gbody > .datos { border-left: 0; border-top: 1px solid var(--line); } }
+
 .datos { padding: 14px 18px 16px; display: grid; gap: 14px; align-content: start; font-size: 13px; background: var(--soft); }
 .datos h4 { margin: 0 0 4px; font: 700 13px var(--font-display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .tape { width: 100%; border-collapse: collapse; }
@@ -1319,6 +1328,7 @@ function cardHTML(g) {
       <div class="lab"><span>${a} ${pct(1 - R.pw, 0)}</span><span>Justo: ${nick(fav)} ${odd(fairOdds(pf))}</span><span>${h} ${pct(R.pw, 0)}</span></div>
     </div>
     ${predHTML(g, R)}
+    </div>${datosHTML(g, R)}<div class="gmk">
     <div class="tblwrap"><table class="mk">
       <thead><tr><th>Mercado</th><th>Línea</th><th>Lado A · momio · prob · EV</th><th>Lado B · momio · prob · EV</th></tr></thead>
       <tbody>
@@ -1342,7 +1352,7 @@ function cardHTML(g) {
       <button class="btn" type="button" data-reset="${id}">Restablecer líneas</button></div>
     ${compareHTML(g)}
     ${lineMoveHTML(g)}
-    </div>${datosHTML(g, R)}</div>
+    </div></div>
   </article>`;
 }
 
@@ -1482,9 +1492,12 @@ function datosHTML(g, R) {
       : `El modelo ve a <strong>${nick(fav)}</strong> ${Math.abs(diff).toFixed(1)} pts mejor que el mercado` +
         (ok(R.L.total_line) ? ` y el total ${R.tot > R.L.total_line ? "más alto" : "más bajo"} por ${Math.abs(R.tot - R.L.total_line).toFixed(1)}.` : "."))
     : "Sin línea de mercado para comparar.";
-  return `<div class="datos">
+  return `<div class="datos"><div class="dside">
     <div class="mvm">${mvm}</div>
-    <div><h4>Datos clave · temporada ${g.temporada}</h4>
+    <div class="dh"><h4>Historial</h4><div class="histp" id="hist-${g.id}">${histHTML(g)}</div></div>
+    ${g.notas && g.notas.length ? `<div class="dn"><h4>A tener en cuenta</h4><ul class="notas">${g.notas.map(n => `<li>${n}</li>`).join("")}</ul></div>` : ""}
+    </div>
+    <div class="dk"><h4>Datos clave · temporada ${g.temporada}</h4>
     <p class="sub" style="margin:0 0 6px;font-size:12px">Récord, ATS, O/U, puntos y situacionales: solo esta temporada (en situacionales, #1 = el mejor de la liga; pasa el cursor sobre cada dato para ver qué mide). Rankings (#): ratings del modelo, ajustados por rival, con más peso a lo reciente y algo de la temporada pasada. Por eso pueden diferir de sitios que usan promedios simples.</p>
     <table class="tape">
       <tr><td class="l">${badge(a)}</td><td class="c"></td><td class="r">${badge(l)}</td></tr>
@@ -1506,8 +1519,6 @@ function datosHTML(g, R) {
       ${row("Días de descanso", v.descanso ?? "—", h.descanso ?? "—", v.descanso, h.descanso)}
       ${sitRows(v.sit, h.sit, row)}
     </table></div>
-    <div><h4>Historial</h4><div class="histp" id="hist-${g.id}">${histHTML(g)}</div></div>
-    ${g.notas && g.notas.length ? `<div><h4>A tener en cuenta</h4><ul class="notas">${g.notas.map(n => `<li>${n}</li>`).join("")}</ul></div>` : ""}
   </div>`;
 }
 
