@@ -1,11 +1,10 @@
 name: Actualizar modelo NFL
 
 on:
-  schedule:
-    - cron: "0 15 * * 2"   # martes 9:00 a.m. (hora CDMX): resultados de la semana y nueva semana
-    - cron: "0 22 * * 4"   # jueves 4:00 p.m. (CDMX): antes del Thursday Night Football
-    - cron: "0 21 * * 6"   # sábado 3:00 p.m. (CDMX): reporte final de lesiones y momios
-  workflow_dispatch: {}    # botón "Run workflow" para actualizar cuando quieras
+  # Sin horario automático: corre solo cuando el usuario da el visto bueno (la tarea programada
+  # "Actualizar Modelo NFL" le pregunta martes, jueves y sábado y la lanza si responde que sí),
+  # o con el botón "Run workflow".
+  workflow_dispatch: {}
 
 permissions:
   contents: write
