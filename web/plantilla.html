@@ -91,7 +91,7 @@ header.top h1 span { color: var(--accent-tx); }
 .sub { color: var(--muted); font-size: 13px; }
 .brand .sub { display: block; font-size: 12px; line-height: 1.2; margin-top: 1px; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tabs { display: flex; gap: 2px; margin: 0 auto; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-.tabs button { border: 0; background: transparent; color: var(--muted); font: 600 14px var(--font-body); padding: 7px 16px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: color .15s, background .15s; }
+.tabs button { border: 0; background: transparent; color: var(--muted); font: 600 14px var(--font-body); padding: 7px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: color .15s, background .15s; }
 .tabs button svg { width: 17px; height: 17px; flex: 0 0 auto; }
 .tabs button:hover { color: var(--ink); }
 .tabs button[aria-current="page"] { background: var(--card2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line2); }
@@ -104,7 +104,7 @@ header.top h1 span { color: var(--accent-tx); }
 .iconbtn:hover { border-color: var(--dim); }
 .iconbtn svg { width: 17px; height: 17px; }
 
-@media (max-width: 1260px) and (min-width: 761px) {
+@media (max-width: 1440px) and (min-width: 761px) {
   header.top .wrap { flex-wrap: wrap; row-gap: 2px; padding-top: calc(8px + env(safe-area-inset-top)); }
   .brand .sub { display: none; }
   .hright { margin-left: auto; }
@@ -119,7 +119,7 @@ header.top h1 span { color: var(--accent-tx); }
     background: var(--glass2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); justify-content: space-around; }
   .tabs button { flex-direction: column; gap: 3px; padding: 4px 2px; font-size: 12px; border-radius: 10px; flex: 1 1 0; min-width: 0; position: relative; }
   .tabs button span.t { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-  .tabs button span.t { display: block; font-size: 11.5px; letter-spacing: -.01em; white-space: nowrap; }
+  .tabs button span.t { display: block; font-size: 11.5px; letter-spacing: -.01em; white-space: normal; line-height: 1.1; text-align: center; overflow: visible; }
   .tabs button { padding: 4px 0; }
   .tabs button svg { width: 22px; height: 22px; }
   .tabs button[aria-current="page"] { background: transparent; box-shadow: none; color: var(--accent-tx); }
@@ -174,7 +174,9 @@ body[data-tab="valor"] section[data-tab="valor"],
 body[data-tab="partidos"] section[data-tab="partidos"],
 body[data-tab="props"] section[data-tab="props"],
 body[data-tab="bitacora"] section[data-tab="bitacora"],
-body[data-tab="modelo"] section[data-tab="modelo"] { display: block; }
+body[data-tab="modelo"] section[data-tab="modelo"],
+body[data-tab="equipos"] section[data-tab="equipos"] { display: block; }
+body.eq-team section#ranking { display: none !important; }
 @media (prefers-reduced-motion: no-preference) { main section { animation: fadein .22s ease; } @keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } } }
 
 section { padding: 26px 0 10px; scroll-margin-top: var(--hdr); }
@@ -553,6 +555,66 @@ footer { color: var(--dim); font-size: 12px; padding: 28px 0 40px; border-top: 1
 .xfer{margin-left:10px;white-space:nowrap}
 .minibtn{font:600 12px var(--font-body);padding:6px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--card2);color:var(--ink);cursor:pointer}
 .minibtn:hover{border-color:var(--dim)}
+/* ---------- pestaña Equipos ---------- */
+.eqconf { margin: 0 0 22px; }
+.eqconf > h3 { font-size: 22px; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 10px; }
+.eqdivs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.eqdiv { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px 12px; box-shadow: var(--shadow); }
+.eqdiv h4 { margin: 2px 2px 8px; font: 700 13px var(--font-display); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.eqteam { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 10px; min-height: 46px; padding: 6px 10px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; text-align: left; font: 600 15px var(--font-body); box-shadow: inset 3px 0 0 var(--tc); }
+.eqteam:first-of-type { border-top: 0; }
+.eqteam:hover { background: var(--hover); }
+.eqteam .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eqteam .rec { font-size: 14px; }
+.seed { display: inline-block; min-width: 32px; padding: 1px 5px; border-radius: 5px; text-align: center; color: var(--muted); font: 600 12px var(--font-mono); }
+.seed.po { background: var(--good-bg); color: var(--good); }
+.eqnav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 14px; }
+.eqnav select { width: auto; min-height: 40px; font: 600 14px var(--font-body); }
+.eqhead { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; position: relative; overflow: hidden; box-shadow: var(--shadow); }
+.eqhead::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--tc); }
+.eqid { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.eqid h2 { font-size: 30px; text-transform: uppercase; }
+.eqkpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+.eqkpi .tile { background: var(--soft); padding: 10px 12px; }
+.eqkpi .tile .v { font-size: 26px; }
+.eqkpi .eqqb { font-size: 18px !important; line-height: 1.3; padding-top: 6px; }
+.eqprox { margin-top: 14px; }
+.eqprox h4, .eqpl h4, .eqpp h4 { margin: 0 0 6px; font: 700 13px var(--font-display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.eqprox ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.eqprox li { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 14px; }
+.eqsub { margin: 14px 0 4px; }
+.eqsec { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; box-shadow: var(--shadow); scroll-margin-top: calc(var(--hdr) + 10px); }
+.eqsec[open] { padding-bottom: 16px; }
+.eqsec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
+.eqsec > summary::-webkit-details-marker { display: none; }
+.eqsec > summary h3 { font-size: 20px; text-transform: uppercase; letter-spacing: .03em; margin: 0; }
+.eqsec > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-3px); transition: transform .15s; }
+.eqsec[open] > summary::after { transform: rotate(225deg) translate(-3px, 0); }
+.eqt { width: 100%; border-collapse: collapse; font-size: 13px; }
+.eqt th { color: var(--dim); font-size: 12px; font-weight: 600; text-align: right; padding: 7px 8px; white-space: nowrap; background: var(--soft); }
+.eqt td { padding: 7px 8px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.eqt th:first-child, .eqt td:first-child, .eqt th.l, .eqt td.l { text-align: left; }
+.eqt tr.fut td { color: var(--muted); }
+.eqt .eqr { display: inline-flex; align-items: center; gap: 6px; }
+.eqt .res { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: 700 11.5px var(--font-body); margin-right: 4px; }
+.eqt .res.G { background: var(--good); color: var(--good-ink); } .eqt .res.P { background: var(--bad); color: #fff; } .eqt .res.E { background: var(--line2); color: var(--ink); }
+.eqt small { color: var(--muted); font-size: 12px; }
+.eqst td:first-child { white-space: normal; }
+.eqpls th button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 6px 0; min-height: 36px; }
+.eqpls th button.on { color: var(--accent-tx); }
+.eqpls td:first-child, .eqpls th:first-child { position: sticky; left: 0; background: var(--card); z-index: 1; }
+.eqpls th:first-child { background: var(--soft); }
+.eqpls tr.sel td { background: var(--accent-bg); }
+.eqpn { background: none; border: 0; color: var(--ink); font: 600 14px var(--font-body); cursor: pointer; padding: 8px 0; text-align: left; min-height: 40px; }
+.eqpn:hover { color: var(--accent-tx); text-decoration: underline; text-underline-offset: 3px; }
+.eqseg { flex-wrap: wrap; }
+.eqseg button .c { font: 500 11.5px var(--font-mono); opacity: .7; margin-left: 4px; }
+.eqpl { margin-top: 14px; border: 1px solid var(--line2); border-radius: 12px; padding: 12px 14px; background: var(--soft); display: grid; gap: 10px; }
+.eqplh { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.eqplh strong { font: 700 22px var(--font-display); }
+.eqpl .eqt td:first-child, .eqpl .eqt th:first-child { position: static; }
+.eqchart { display: block; width: 100%; height: auto; max-width: 760px; margin: 4px 0 8px; }
+.eqchart text { fill: var(--muted); font: 11.5px var(--font-mono); }
 .wk .ws { display: none; }
 @media (max-width: 760px) { .wk .ws { display: inline; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; } }
 .btn.done { background: var(--good-bg); color: var(--good); border-color: transparent; }
@@ -616,6 +678,7 @@ window.TEMA = (() => {
       <button type="button" data-tabgo="partidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-35 12 12)"/><path d="m9 15 6-6M10.5 10.5l1 1M12.5 8.5l1 1M8.5 12.5l1 1"/></svg><span class="t">Partidos</span></button>
       <button type="button" data-tabgo="props"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span class="t">Props</span></button>
       <button type="button" data-tabgo="bitacora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="t">Mis apuestas</span></button>
+      <button type="button" data-tabgo="equipos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/></svg><span class="t">Equipos</span></button>
       <button type="button" data-tabgo="modelo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="t">Modelo</span></button>
     </nav>
     <div class="hright">
@@ -697,7 +760,7 @@ window.TEMA = (() => {
 
 <section id="registro" data-tab="modelo">
   <div class="wrap">
-    <nav class="subnav" aria-label="Dentro de Modelo" style="margin-bottom:18px"><a href="#registro">Registro</a><a href="#analisis">Análisis</a><a href="#ranking">Ranking</a><a href="#backtest">Backtest</a><a href="#metodo">Cómo funciona</a></nav>
+    <nav class="subnav" aria-label="Dentro de Modelo" style="margin-bottom:18px"><a href="#registro">Registro</a><a href="#analisis">Análisis</a><a href="#backtest">Backtest</a><a href="#metodo">Cómo funciona</a></nav>
     <h2>Registro del modelo</h2>
     <details class="help"><summary>Cómo leer esta sección</summary><p class="lead">Lo que predijo el modelo antes de cada partido en ganador, spread y total, y si acertó. Ojo: en modo anclado al mercado, las elecciones de spread y total son casi un 50/50, así que esperar ~50% de aciertos ahí es lo normal. Lo que importa es el resultado de las marcadas <strong>con valor</strong>. <span class="src live">en vivo</span> = la primera predicción guardada cuando ambos equipos ya habían jugado su partido anterior (solo se reemplaza si cambia el QB titular), con la línea de ese momento, la de cierre y el CLV; <span class="src">reconstruido</span> = semanas anteriores a este registro, predichas con un modelo entrenado solo con temporadas pasadas y la línea de cierre.</p></details>
     <div class="gamepick" id="regweeks" role="group" aria-label="Semana del registro"></div>
@@ -739,7 +802,14 @@ window.TEMA = (() => {
   </div>
 </section>
 
-<section id="ranking" data-tab="modelo">
+<section id="equipos" data-tab="equipos">
+  <div class="wrap">
+    <h2>Equipos</h2>
+    <div id="eqbody"></div>
+  </div>
+</section>
+
+<section id="ranking" data-tab="equipos">
   <div class="wrap">
     <h2>Ranking de equipos</h2>
     <details class="help"><summary>Cómo leer esta sección</summary><p class="lead">Ratings ajustados por rival, en puntos por partido sobre o bajo el promedio de la liga. Ponderan más los partidos recientes. Defensa positiva = permite menos puntos que el promedio. El rating del QB es su EPA por dropback, encogido hacia nivel de reemplazo cuando tiene pocas jugadas.</p></details>
@@ -2227,11 +2297,271 @@ document.addEventListener("click", async ev => {
 });
 </script>
 <script>
+// ---------- pestaña Equipos: los datos se cargan de equipos.json solo al abrirla ----------
+const EQ = { data: null, loading: false, error: null, team: null, grp: "QB", sort: {}, player: null };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const PRAC = { "Did Not Participate In Practice": "No entrenó", "Limited Participation in Practice": "Entrenamiento limitado", "Full Participation in Practice": "Entrenó completo" };
+const ESTADO = { Out: "Fuera", Doubtful: "Improbable", Questionable: "Duda" };
+const ORD = n => `${n}º`;
+
+function eqLoad() {
+  if (EQ.data || EQ.loading) return;
+  EQ.loading = true; renderEquipos();
+  fetch("equipos.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { EQ.data = d; EQ.loading = false; renderEquipos(); })
+    .catch(e => { EQ.loading = false; EQ.error = String(e); renderEquipos(); });
+}
+
+// columnas visibles por grupo: [título, función(totales) -> texto, valor para ordenar, ayuda]
+const EQCOLS = (() => {
+  const n = (v, d = 0) => ok(v) ? (d ? v.toFixed(d) : Math.round(v).toLocaleString("es-MX")) : "—";
+  const r = (a, b, d = 1) => b ? a / b : null;
+  const P = v => ok(v) ? Math.round(100 * v) + "%" : "—";
+  return {
+    QB: [["PJ", t => t.pj, t => t.pj], ["Snaps", t => ok(t.snp) ? t.snp + "%" : "—", t => t.snp, "% de jugadas ofensivas en el campo"],
+      ["Comp", t => `${t.cmp}/${t.att}`, t => t.cmp], ["%", t => P(r(t.cmp, t.att)), t => r(t.cmp, t.att)],
+      ["Yds", t => n(t.pyds), t => t.pyds], ["Y/I", t => n(r(t.pyds, t.att), 1), t => r(t.pyds, t.att), "Yardas por intento"],
+      ["TD", t => t.ptd, t => t.ptd], ["INT", t => t.int, t => t.int], ["Sacks", t => t.sk, t => t.sk],
+      ["EPA", t => n(t.pepa, 1), t => t.pepa, "Puntos esperados añadidos con sus pases"], ["CPOE", t => ok(t.cpoe) ? sgn(t.cpoe, 1) : "—", t => t.cpoe, "% de pases completos por encima de lo esperado"],
+      ["Acarr.", t => t.car, t => t.car], ["Yds car.", t => n(t.ryds), t => t.ryds], ["TD car.", t => t.rtd, t => t.rtd]],
+    RB: [["PJ", t => t.pj, t => t.pj], ["Snaps", t => ok(t.snp) ? t.snp + "%" : "—", t => t.snp, "% de jugadas ofensivas en el campo"],
+      ["Acarr.", t => t.car, t => t.car], ["Yds", t => n(t.ryds), t => t.ryds], ["Y/A", t => n(r(t.ryds, t.car), 1), t => r(t.ryds, t.car), "Yardas por acarreo"],
+      ["TD", t => t.rtd, t => t.rtd], ["1os", t => t.r1d, t => t.r1d, "Primeros downs por tierra"], ["EPA", t => n(t.repa, 1), t => t.repa],
+      ["Targets", t => t.tgt, t => t.tgt], ["Rec", t => t.rec, t => t.rec], ["Yds rec", t => n(t.yds), t => t.yds], ["TD rec", t => t.td, t => t.td], ["Bal. perd.", t => t.fl, t => t.fl, "Fumbles perdidos"]],
+    WR: [["PJ", t => t.pj, t => t.pj], ["Snaps", t => ok(t.snp) ? t.snp + "%" : "—", t => t.snp, "% de jugadas ofensivas en el campo"],
+      ["Targets", t => t.tgt, t => t.tgt], ["% targets", t => P(t.tsh), t => t.tsh, "Porcentaje de los pases del equipo dirigidos a él"],
+      ["Rec", t => t.rec, t => t.rec], ["% rec", t => P(r(t.rec, t.tgt)), t => r(t.rec, t.tgt), "Recepciones por target"],
+      ["Yds", t => n(t.yds), t => t.yds], ["Y/R", t => n(r(t.yds, t.rec), 1), t => r(t.yds, t.rec), "Yardas por recepción"], ["TD", t => t.td, t => t.td],
+      ["Air yds", t => n(t.air), t => t.air, "Yardas en el aire de los pases dirigidos a él"], ["YAC", t => n(t.yac), t => t.yac, "Yardas después de la recepción"],
+      ["1os", t => t.c1d, t => t.c1d], ["EPA", t => n(t.cepa, 1), t => t.cepa]],
+    DEF: [["Pos", t => esc(t.pos), t => t.pos], ["PJ", t => t.pj, t => t.pj], ["Snaps", t => ok(t.snp) ? t.snp + "%" : "—", t => t.snp, "% de jugadas defensivas en el campo"],
+      ["Tackles", t => t.tkl, t => t.tkl], ["Solos", t => t.solo, t => t.solo], ["TFL", t => t.tfl, t => t.tfl, "Tackles para pérdida de yardas"],
+      ["Sacks", t => n(t.sk, t.sk % 1 ? 1 : 0), t => t.sk], ["Golpes QB", t => t.qbh, t => t.qbh], ["INT", t => t.int, t => t.int],
+      ["Pases def.", t => t.pd, t => t.pd], ["FF", t => t.ff, t => t.ff, "Fumbles forzados"], ["FR", t => t.fr, t => t.fr, "Fumbles recuperados"], ["TD", t => t.dtd, t => t.dtd]],
+    K: [["PJ", t => t.pj, t => t.pj], ["FG", t => `${t.fgm}/${t.fga}`, t => t.fgm], ["%", t => P(r(t.fgm, t.fga)), t => r(t.fgm, t.fga)], ["Largo", t => t.lng ?? "—", t => t.lng],
+      ["0-39", t => `${t.fg39}/${t.fg39a}`, t => t.fg39], ["40-49", t => `${t.fg49}/${t.fg49a}`, t => t.fg49], ["50+", t => `${t.fg50}/${t.fg50a}`, t => t.fg50], ["PAT", t => `${t.xpm}/${t.xpa}`, t => t.xpm]],
+    P: [["PJ", t => t.pj, t => t.pj], ["Despejes", t => t.pun, t => t.pun], ["Prom.", t => n(r(t.pyd, t.pun), 1), t => r(t.pyd, t.pun), "Yardas promedio por despeje"],
+      ["Neto", t => n(r(t.net, t.pun), 1), t => r(t.net, t.pun), "Promedio neto (descontando el regreso)"], ["Dentro 20", t => t.in20, t => t.in20], ["Largo", t => t.plng ?? "—", t => t.plng], ["Touchbacks", t => t.tb, t => t.tb]],
+  };
+})();
+const EQGRP = [["QB", "QB"], ["RB", "RB"], ["WR", "WR / TE"], ["DEF", "Defensa"], ["K", "Pateador"], ["P", "Despejador"]];
+const EQMAIN = { QB: "pyds", RB: "ryds", WR: "yds", DEF: "tkl", K: "fgm", P: "net" };
+const EQMAINLAB = { QB: "Yardas de pase", RB: "Yardas por tierra", WR: "Yardas de recepción", DEF: "Tackles", K: "Goles de campo", P: "Yardas netas de despeje" };
+
+function eqTotals(pl, cols) {
+  const t = { pj: pl.log.length, pos: pl.pos }, idx = {}; cols.forEach((k, i) => idx[k] = i + 2);
+  const sn = pl.log.map(x => x[cols.length + 2]).filter(ok);
+  t.snp = sn.length ? Math.round(sn.reduce((a, b) => a + b, 0) / sn.length) : null;
+  for (const k of cols) {
+    const vals = pl.log.map(x => x[idx[k]]).filter(ok);
+    if (k === "lng" || k === "plng") t[k] = vals.length ? Math.max(...vals) : null;
+    else if (k === "tsh") t[k] = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+    else if (k === "cpoe") { let s = 0, w = 0; pl.log.forEach(x => { const c = x[idx.cpoe], a = x[idx.att]; if (ok(c) && a) { s += c * a; w += a; } }); t[k] = w ? s / w : null; }
+    else t[k] = vals.reduce((a, b) => a + b, 0);
+  }
+  return t;
+}
+
+function eqTrends(partidos) {
+  const J = partidos.filter(p => ok(p.pf));
+  const fila = (lab, L) => {
+    const w = L.filter(p => p.pf > p.pa).length, l = L.filter(p => p.pf < p.pa).length, e = L.length - w - l;
+    const A = L.filter(p => ok(p.linea)).map(p => Math.sign(p.pf - p.pa + p.linea)), O = L.filter(p => ok(p.total)).map(p => Math.sign(p.pf + p.pa - p.total));
+    const c = (arr, v) => arr.filter(x => x === v).length;
+    const ats = A.length ? `${c(A, 1)}-${c(A, -1)}${c(A, 0) ? "-" + c(A, 0) : ""}` : "—", ou = O.length ? `${c(O, 1)}-${c(O, -1)}${c(O, 0) ? "-" + c(O, 0) : ""}` : "—";
+    const pc = (a, b) => a + b ? Math.round(100 * a / (a + b)) : null;
+    const pa = pc(c(A, 1), c(A, -1)), po = pc(c(O, 1), c(O, -1));
+    const tone = v => v === null ? "" : v >= 60 ? "rk-good" : v <= 40 ? "rk-bad" : "";
+    return L.length ? `<tr><td>${lab}</td><td class="mono">${w}-${l}${e ? "-" + e : ""}</td><td class="mono"><span class="${tone(pa)}">${ats}</span>${pa !== null ? ` <small>${pa}%</small>` : ""}</td><td class="mono">${ou}${po !== null ? ` <small>${po}% over</small>` : ""}</td><td class="mono">${L.length}</td></tr>` : "";
+  };
+  const prev = i => J[i - 1];
+  const rows = [
+    ["Toda la temporada", J], ["De local", J.filter(p => p.casa)], ["De visitante", J.filter(p => !p.casa)],
+    ["Como favorito", J.filter(p => ok(p.linea) && p.linea < 0)], ["Como underdog", J.filter(p => ok(p.linea) && p.linea > 0)],
+    ["Partidos divisionales", J.filter(p => p.div)], ["Después de una victoria", J.filter((p, i) => i && prev(i).pf > prev(i).pa)],
+    ["Después de una derrota", J.filter((p, i) => i && prev(i).pf < prev(i).pa)], ["Últimos 5", J.slice(-5)]];
+  return `<div class="tblwrap" style="border-top:0"><table class="eqt"><thead><tr><th>Situación</th><th>Récord</th><th title="Contra el spread: cubrió-no cubrió-push">ATS</th><th title="Over-Under-push respecto al total de cierre">O/U</th><th>PJ</th></tr></thead><tbody>${rows.map(([a, b]) => fila(a, b)).join("")}</tbody></table></div>`;
+}
+
+function eqChart(partidos) {
+  const J = partidos.filter(p => ok(p.pf)); if (!J.length) return "";
+  const W = 640, H = 150, pad = 26, mx = Math.max(7, ...J.map(p => Math.abs(p.pf - p.pa)));
+  const bw = (W - pad * 2) / J.length, y0 = H / 2;
+  let s = `<svg class="eqchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diferencia de puntos por partido"><line x1="${pad}" x2="${W - pad}" y1="${y0}" y2="${y0}" stroke="var(--line2)"/>`;
+  J.forEach((p, i) => {
+    const d = p.pf - p.pa, h = (H / 2 - 18) * Math.abs(d) / mx, x = pad + i * bw + bw * .18, w = bw * .64;
+    s += `<rect x="${x.toFixed(1)}" y="${(d >= 0 ? y0 - h : y0).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="2" fill="${d > 0 ? "var(--good)" : d < 0 ? "var(--bad)" : "var(--dim)"}"><title>Sem ${p.sem} ${p.casa ? "vs" : "@"} ${p.rival}: ${p.pf}-${p.pa}</title></rect>`;
+    s += `<text x="${(x + w / 2).toFixed(1)}" y="${H - 3}" text-anchor="middle">${p.rival}</text>`;
+  });
+  return s + `</svg>`;
+}
+
+function eqPlayerChart(pl, cols, key) {
+  const i = cols.indexOf(key) + 2, L = pl.log.filter(x => ok(x[i])); if (L.length < 2) return "";
+  const W = 560, H = 140, pad = 28, vals = L.map(x => x[i]), mx = Math.max(1, ...vals), avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const bw = (W - pad * 2) / L.length, y = v => H - 20 - (H - 40) * v / mx;
+  let s = `<svg class="eqchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${EQMAINLAB[EQ.grp]} por partido"><line x1="${pad}" x2="${W - pad}" y1="${y(avg).toFixed(1)}" y2="${y(avg).toFixed(1)}" stroke="var(--accent)" stroke-dasharray="4 4"/><text x="${W - pad}" y="${(y(avg) - 4).toFixed(1)}" text-anchor="end">prom. ${avg.toFixed(1)}</text>`;
+  L.forEach((x, j) => { const v = x[i], h = Math.max(1, H - 20 - y(v)), X = pad + j * bw + bw * .2, w = bw * .6;
+    s += `<rect x="${X.toFixed(1)}" y="${y(v).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--good)" opacity=".8"><title>Sem ${x[0]} vs ${x[1]}: ${v}</title></rect><text x="${(X + w / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle">${x[1]}</text>`; });
+  return s + `</svg>`;
+}
+
+function eqPlayerProps(pl, team) {
+  const out = [];
+  for (const [gid, T] of Object.entries(DATA.props || {})) for (const p of (T[team] || [])) {
+    if (p.nombre !== pl.n) continue;
+    const g = DATA.partidos.find(x => x.id === gid); if (!g || g.semana !== S.week) continue;
+    for (const e of p.props) { const st = pstate(gid, p.id, e), pr = propProbs(e, st.L);
+      out.push(`<tr><td>${esc(e.nombre)}</td><td class="mono">${e.tipo === "bin" ? pct(e.p, 0) : e.media.toFixed(1)}</td><td class="mono">${e.tipo === "bin" ? "—" : st.L}</td><td class="mono">${pct(pr.po)}</td></tr>`); }
+    if (out.length) return `<div class="eqpp"><h4>Proyección de props · semana ${S.week} (${esc(nick(g.visita))} @ ${esc(nick(g.local))})</h4><div class="tblwrap" style="border-top:0"><table class="eqt"><thead><tr><th>Prop</th><th>Media</th><th>Línea</th><th>Prob. over</th></tr></thead><tbody>${out.join("")}</tbody></table></div><p class="sub" style="margin:4px 0 0;font-size:12px">Para ver EV y escribir los momios de tu casa, ve a la pestaña Props.</p></div>`;
+  }
+  return "";
+}
+
+function eqPlayerHTML(team, pl) {
+  const g = EQ.grp, cols = EQ.data.cols[g];
+  const LAB = { cmp: "Comp", att: "Int.", pyds: "Yds", ptd: "TD", int: "INT", sk: "Sacks", pepa: "EPA", cpoe: "CPOE", air: "Air", p1d: "1os", car: "Acarr.", ryds: "Yds car.", rtd: "TD car.", r1d: "1os", repa: "EPA", tgt: "Tgt", rec: "Rec", yds: "Yds rec", td: "TD rec", yac: "YAC", c1d: "1os", cepa: "EPA", tsh: "% tgt", fl: "Bal.", tkl: "Tkl", solo: "Solos", tfl: "TFL", qbh: "Golpes QB", pd: "PD", ff: "FF", fr: "FR", dtd: "TD", fgm: "FG", fga: "FGA", lng: "Largo", fg39: "0-39", fg39a: "", fg49: "40-49", fg49a: "", fg50: "50+", fg50a: "", xpm: "PAT", xpa: "", pun: "Desp.", pyd: "Yds", net: "Neto", in20: "Dentro 20", plng: "Largo", tb: "TB" };
+  if (g === "WR") LAB.yds = "Yds", LAB.td = "TD";
+  if (g === "DEF") LAB.sk = "Sacks", LAB.int = "INT";
+  const pairs = { fg39: "fg39a", fg49: "fg49a", fg50: "fg50a", xpm: "xpa", fgm: "fga", cmp: "att" };
+  const vis = cols.filter(k => !Object.values(pairs).includes(k) || (k === "att" && false));
+  const cell = (x, k) => { const i = cols.indexOf(k) + 2, v = x[i]; if (pairs[k]) { const j = cols.indexOf(pairs[k]) + 2; return `${v ?? 0}/${x[j] ?? 0}`; } return k === "tsh" ? (ok(v) ? Math.round(100 * v) + "%" : "—") : (ok(v) ? v : "—"); };
+  const rows = pl.log.slice().reverse().map(x => `<tr><td class="mono">${x[0]}</td><td class="l"><span class="eqr">${badge(x[1])} ${esc(nick(x[1]))}</span></td>${vis.map(k => `<td class="mono">${cell(x, k)}</td>`).join("")}<td class="mono">${ok(x[cols.length + 2]) ? x[cols.length + 2] + "%" : "—"}</td></tr>`).join("");
+  return `<div class="eqpl" id="eqpl"><div class="eqplh"><div><strong>${esc(pl.n)}</strong> <span class="pos">${esc(pl.pos)}</span></div><button type="button" class="btn" data-eqplayer="">Cerrar</button></div>
+    ${eqPlayerChart(pl, cols, EQMAIN[g]) ? `<h4>${EQMAINLAB[g]} por partido</h4>${eqPlayerChart(pl, cols, EQMAIN[g])}` : ""}
+    ${eqPlayerProps(pl, team)}
+    <h4>Partido a partido</h4><div class="tblwrap" style="border-top:0"><table class="eqt"><thead><tr><th>Sem</th><th class="l">Rival</th>${vis.map(k => `<th>${LAB[k] || k}</th>`).join("")}<th>Snaps</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+function eqPlayersHTML(team) {
+  const E = EQ.data.equipos[team], g = EQ.grp, cols = EQ.data.cols[g], C = EQCOLS[g];
+  const L = (E.jugadores[g] || []).map(pl => ({ pl, t: eqTotals(pl, cols) }));
+  const so = EQ.sort[g] || { i: null, dir: -1 };
+  const key = so.i === null ? (x => (x.t[EQMAIN[g]] || 0) + (g === "QB" ? x.t.att / 1000 : 0)) : (x => { const v = C[so.i][2](x.t); return typeof v === "string" ? v : (ok(v) ? v : -1e9); });
+  L.sort((a, b) => { const va = key(a), vb = key(b); return (va > vb ? 1 : va < vb ? -1 : 0) * (so.i === null ? -1 : so.dir); });
+  const segs = EQGRP.map(([k, lab]) => `<button type="button" data-eqgrp="${k}" aria-pressed="${g === k}">${lab}<span class="c">${(E.jugadores[k] || []).length}</span></button>`).join("");
+  const head = C.map((c, i) => `<th${c[3] ? ` title="${esc(c[3])}"` : ""}><button type="button" data-eqsort="${i}" class="${so.i === i ? "on" : ""}">${c[0]}${so.i === i ? (so.dir < 0 ? " ↓" : " ↑") : ""}</button></th>`).join("");
+  const rows = L.map(({ pl, t }) => `<tr class="${EQ.player === pl.id ? "sel" : ""}"><td><button type="button" class="eqpn" data-eqplayer="${esc(pl.id)}">${esc(pl.n)}</button></td>${C.map(c => `<td class="mono">${c[1](t)}</td>`).join("")}</tr>`).join("");
+  const sel = EQ.player && (E.jugadores[g] || []).find(p => p.id === EQ.player);
+  return `<div class="ppos"><div class="seg eqseg" role="group" aria-label="Posición">${segs}</div></div>
+    <p class="sub" style="margin:0 0 8px;font-size:12px">Totales de la temporada regular. Toca el nombre de un jugador para ver su partido a partido; toca un encabezado para ordenar.</p>
+    <div class="tblwrap eqwrap"><table class="eqt eqpls"><thead><tr><th>Jugador</th>${head}</tr></thead><tbody>${rows || `<tr><td colspan="${C.length + 1}" class="sub">Sin jugadores en esta posición.</td></tr>`}</tbody></table></div>
+    ${sel ? eqPlayerHTML(team, sel) : ""}`;
+}
+
+function eqStatsHTML(E) {
+  const O = E.stats.of || {}, D = E.stats.de || {};
+  const v = (x, f) => x && ok(x[0]) ? f(x[0]) : "—", R = x => x && ok(x[1]) ? rk(x[1]) : "";
+  const F1 = x => x.toFixed(1), F2 = x => x.toFixed(2), P = x => Math.round(100 * x) + "%";
+  const filas = [["Puntos por partido", "pts", F1], ["Yardas por partido", "yds", F1], ["Yardas de pase por partido", "pyds", F1], ["Yardas por tierra por partido", "ryds", F1],
+    ["Yardas por jugada", "ypj", F2], ["Yardas por intento de pase", "ypa", F2], ["Yardas por acarreo", "ypc", F2], ["Primeros downs por partido", "pd1", F1],
+    ["Touchdowns por partido", "td", F2], ["3ª oportunidad", "ter", P], ["Zona roja (TD%)", "zr", P]];
+  const cel = (x, f) => `<td class="mono">${v(x, f)} <small class="srk">${R(x)}</small></td>`;
+  let t = filas.map(([lab, k, f]) => `<tr><td>${lab}</td>${cel(O[k], f)}${cel(D[k], f)}</tr>`).join("");
+  t += `<tr><td>Sacks por partido <small class="sub">(recibidos · hechos)</small></td>${cel(O.sk, F1)}${cel(D.sk, F1)}</tr>`;
+  t += `<tr><td>Balones por partido <small class="sub">(perdidos · recuperados)</small></td>${cel(O.to, F2)}${cel(D.to, F2)}</tr>`;
+  t += `<tr><td>% de jugadas de pase</td>${cel(O.pase, P).replace(/<small class="srk">.*?<\/small>/, "")}<td class="mono">—</td></tr>`;
+  t += `<tr><td>Penalidades por partido <small class="sub">(todo el equipo)</small></td><td class="mono">${v(O.pen, F1)} · ${v(O.peny, F1)} yds <small class="srk">${R(O.pen)}</small></td><td class="mono">—</td></tr>`;
+  return `<div class="tblwrap" style="border-top:0"><table class="eqt eqst"><thead><tr><th></th><th>Ataque</th><th>Defensa (permite)</th></tr></thead><tbody>${t}</tbody></table></div>
+    <p class="sub" style="margin:6px 0 0;font-size:12px">Temporada regular. # = lugar entre los 32 equipos (#1 = el mejor: en defensa, el que menos permite; en sacks y balones de la defensa, el que más logra).</p>`;
+}
+
+function eqGamesHTML(E) {
+  const rows = E.partidos.map(p => {
+    const jug = ok(p.pf), d = jug ? p.pf - p.pa : null;
+    const ats = jug && ok(p.linea) ? Math.sign(d + p.linea) : null, ou = jug && ok(p.total) ? Math.sign(p.pf + p.pa - p.total) : null;
+    const gm = !jug && DATA.partidos.find(x => x.semana === p.sem && (x.local === p.rival || x.visita === p.rival));
+    return `<tr class="${jug ? "" : "fut"}"><td class="mono">${p.sem}</td><td class="mono">${fcorta(p.fecha)}</td><td class="l"><span class="eqr">${p.casa ? "vs" : "@"} ${badge(p.rival)} ${esc(nick(p.rival))}</span>${p.div ? ' <span class="divtag">DIV</span>' : ""}</td>
+      <td class="mono">${jug ? `<i class="res ${d > 0 ? "G" : d < 0 ? "P" : "E"}">${d > 0 ? "G" : d < 0 ? "P" : "E"}</i> ${p.pf}-${p.pa}` : gm ? `<a href="#partidos" data-goto="${gm.id}">Ver partido</a>` : `<span class="sub">${p.hora || ""}</span>`}</td>
+      <td class="mono">${ok(p.linea) ? hcap(p.linea) : "—"}</td><td class="mono">${ats === null ? "" : `<span class="${ats > 0 ? "rk-good" : ats < 0 ? "rk-bad" : ""}">${ats > 0 ? "✓" : ats < 0 ? "✗" : "="}</span>`}</td>
+      <td class="mono">${ok(p.total) ? p.total : "—"}</td><td class="mono">${ou === null ? "" : ou > 0 ? "Over" : ou < 0 ? "Under" : "Push"}</td>
+      <td class="mono">${ok(p.ydf) ? p.ydf : ""}</td><td class="mono">${ok(p.yda) ? p.yda : ""}</td><td class="mono">${ok(p.tk) && ok(p.to) ? sgn(p.tk - p.to, 0) || "0" : ""}</td></tr>`;
+  }).join("");
+  return `${eqChart(E.partidos)}<div class="tblwrap" style="border-top:0"><table class="eqt eqgm"><thead><tr><th>Sem</th><th>Fecha</th><th class="l">Rival</th><th>Resultado</th><th title="Línea del equipo al cierre (negativa = favorito)">Línea</th><th title="Cubrió el spread">ATS</th><th>Total</th><th>O/U</th><th title="Yardas a favor">Yds</th><th title="Yardas en contra">Yds en contra</th><th title="Balones recuperados menos perdidos">Balones</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function eqInjHTML(E) {
+  if (!E.lesiones.length) return `<p class="sub">Sin jugadores en el reporte de lesiones.</p>`;
+  const sem = E.lesiones[0].sem;
+  return `<p class="sub" style="margin:0 0 6px;font-size:12px">Reporte de la semana ${sem}. El estado (Fuera, Improbable, Duda) se publica el viernes; antes solo hay reporte de entrenamiento.</p>
+    <div class="tblwrap" style="border-top:0"><table class="eqt"><thead><tr><th>Jugador</th><th>Pos</th><th>Lesión</th><th>Estado</th><th>Entrenamiento</th></tr></thead><tbody>${E.lesiones.map(x => `<tr><td>${esc(x.n)}</td><td class="mono">${esc(x.pos)}</td><td>${esc(x.les || "—")}</td><td>${x.est ? `<span class="inj">${esc(ESTADO[x.est] || x.est)}</span>` : "—"}</td><td>${esc(PRAC[x.prac] || x.prac || "—")}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function eqTeamHTML(t) {
+  const E = EQ.data.equipos[t], C = E.clasif || {}, R = (DATA.ranking || []).find(x => x.team === t), ri = R ? DATA.ranking.indexOf(R) + 1 : null;
+  const conf = (E.div || "").split(" ")[0], divn = (E.div || "").replace(/^(AFC|NFC) /, "");
+  const DIVES = { East: "Este", West: "Oeste", North: "Norte", South: "Sur" };
+  const prox = E.partidos.filter(p => !ok(p.pf)).slice(0, 3).map(p => {
+    const gm = DATA.partidos.find(x => x.semana === p.sem && (x.local === p.rival || x.visita === p.rival));
+    return `<li><span class="mono">Sem ${p.sem} · ${fcorta(p.fecha)}</span> ${p.casa ? "vs" : "@"} ${badge(p.rival)} <b>${esc(nick(p.rival))}</b>${ok(p.linea) ? ` <span class="mono sub">${hcap(p.linea)} · total ${p.total ?? "—"}</span>` : ""}${gm ? ` · <a href="#partidos" data-goto="${gm.id}">ver partido</a>` : ""}</li>`; }).join("");
+  const opts = Object.keys(EQ.data.equipos).sort((a, b) => nick(a).localeCompare(nick(b))).map(x => `<option value="${x}"${x === t ? " selected" : ""}>${esc(EQ.data.equipos[x].nombre)}</option>`).join("");
+  const sec = (id, title, body, open = true) => `<details class="eqsec" id="eq-${id}"${open ? " open" : ""}><summary><h3>${title}</h3></summary>${body}</details>`;
+  const rec = `${C.w ?? 0}-${C.l ?? 0}${C.t ? "-" + C.t : ""}`;
+  return `<div class="eqnav"><button type="button" class="btn" data-eqteam="">← Todos los equipos</button><select id="eqsel" aria-label="Elegir equipo">${opts}</select></div>
+  <div class="eqhead" style="--tc:${color(t)}">
+    <div class="eqid">${badge(t, true)}<div><h2>${esc(E.nombre)}</h2><span class="sub">${E.coach ? "Entrenador: " + esc(E.coach) + " · " : ""}${conf} ${DIVES[divn] || divn}</span></div></div>
+    <div class="eqkpi">
+      <div class="tile"><div class="k">Récord</div><div class="v">${rec}</div><div class="c">${C.racha ? "racha " + C.racha : ""}</div></div>
+      <div class="tile"><div class="k">División</div><div class="v">${C.divpos ? ORD(C.divpos) : "—"}</div><div class="c">${C.dw ?? 0}-${C.dl ?? 0}${C.dt ? "-" + C.dt : ""} vs división</div></div>
+      <div class="tile"><div class="k">Conferencia</div><div class="v">#${C.seed ?? "—"}</div><div class="c">${C.seed <= 4 ? "líder de división" : C.seed <= 7 ? "comodín (playoffs)" : "fuera de playoffs"}</div></div>
+      <div class="tile"><div class="k">Puntos</div><div class="v">${C.pf ?? 0}-${C.pa ?? 0}</div><div class="c">diferencia ${sgn((C.pf || 0) - (C.pa || 0), 0) || "0"}</div></div>
+      <div class="tile"><div class="k">Rating del modelo</div><div class="v">${ri ? "#" + ri : "—"}</div><div class="c">${R ? `ataque ${sgn(R.of)} · defensa ${sgn(R.de)}` : ""}</div></div>
+      <div class="tile"><div class="k">QB titular</div><div class="v eqqb">${R && R.qb ? esc(R.qb) : "—"}</div><div class="c">${R && ok(R.qb_rating) ? "EPA/dropback " + sgn(R.qb_rating, 3) : ""}</div></div>
+    </div>
+    ${prox ? `<div class="eqprox"><h4>Próximos partidos</h4><ul>${prox}</ul></div>` : ""}
+  </div>
+  <nav class="subnav eqsub" aria-label="Secciones del equipo"><a href="#eq-stats">Estadísticas</a><a href="#eq-games">Partido a partido</a><a href="#eq-trend">Tendencias</a><a href="#eq-players">Jugadores</a><a href="#eq-inj">Lesiones</a></nav>
+  ${sec("stats", "Estadísticas del equipo", eqStatsHTML(E))}
+  ${sec("games", "Partido a partido", eqGamesHTML(E))}
+  ${sec("trend", "Tendencias de apuesta", eqTrends(E.partidos) + `<p class="sub" style="margin:6px 0 0;font-size:12px">ATS = contra el spread de cierre (cubrió-no cubrió-push). O/U contra el total de cierre. Con pocos partidos, estos porcentajes cambian mucho por azar.</p>`)}
+  ${sec("players", "Jugadores", `<div id="eqplayers">${eqPlayersHTML(t)}</div>`)}
+  ${sec("inj", "Lesiones", eqInjHTML(E))}`;
+}
+
+function eqHomeHTML() {
+  const T = EQ.data.equipos, DIVES = { East: "Este", West: "Oeste", North: "Norte", South: "Sur" };
+  const conf = c => {
+    const divs = [...new Set(Object.values(T).map(e => e.div).filter(d => d.startsWith(c)))].sort();
+    return `<div class="eqconf"><h3>${c}</h3><div class="eqdivs">${divs.map(d => {
+      const L = Object.keys(T).filter(t => T[t].div === d).sort((a, b) => (T[a].clasif?.divpos || 9) - (T[b].clasif?.divpos || 9));
+      return `<div class="eqdiv"><h4>${c} ${DIVES[d.split(" ")[1]] || d.split(" ")[1]}</h4>${L.map(t => { const C = T[t].clasif || {};
+        return `<button type="button" class="eqteam" data-eqteam="${t}" style="--tc:${color(t)}">${badge(t)}<span class="nm">${esc(nick(t))}</span><span class="mono rec">${C.w ?? 0}-${C.l ?? 0}${C.t ? "-" + C.t : ""}</span><span class="seed${C.seed <= 7 ? " po" : ""}" title="Lugar en la conferencia">#${C.seed ?? "—"}</span></button>`; }).join("")}</div>`;
+    }).join("")}</div></div>`;
+  };
+  return `<p class="sub" style="margin:0 0 12px">Toca un equipo para ver sus estadísticas, partido a partido, tendencias de apuesta, jugadores y lesiones. # = lugar en la conferencia (verde: zona de playoffs). Datos de nflverse hasta la semana ${EQ.data.semana_datos}.</p>${conf("AFC")}${conf("NFC")}`;
+}
+
+function renderEquipos() {
+  const el = document.getElementById("eqbody"); if (!el) return;
+  document.body.classList.toggle("eq-team", !!EQ.team);
+  if (EQ.loading) { el.innerHTML = `<div class="empty">Cargando equipos…</div>`; return; }
+  if (EQ.error) { el.innerHTML = `<div class="empty">No se pudieron cargar los datos de equipos (${esc(EQ.error)}). Vuelve a intentar más tarde.</div>`; return; }
+  if (!EQ.data) { el.innerHTML = ""; return; }
+  el.innerHTML = EQ.team && EQ.data.equipos[EQ.team] ? eqTeamHTML(EQ.team) : eqHomeHTML();
+}
+function eqRenderPlayers() { const b = document.getElementById("eqplayers"); if (b && EQ.team) b.innerHTML = eqPlayersHTML(EQ.team); }
+
+document.addEventListener("click", e => {
+  if (e.target.closest('[data-tabgo="equipos"]')) setTimeout(eqLoad, 0);
+  const tb = e.target.closest("[data-eqteam]");
+  if (tb) { EQ.team = tb.dataset.eqteam || null; EQ.player = null; renderEquipos(); document.getElementById("equipos").scrollIntoView({ block: "start" }); return; }
+  const gb = e.target.closest("[data-eqgrp]");
+  if (gb) { EQ.grp = gb.dataset.eqgrp; EQ.player = null; eqRenderPlayers(); return; }
+  const sb = e.target.closest("[data-eqsort]");
+  if (sb) { const i = +sb.dataset.eqsort, cur = EQ.sort[EQ.grp]; EQ.sort[EQ.grp] = { i, dir: cur && cur.i === i ? -cur.dir : -1 }; eqRenderPlayers(); return; }
+  const pb = e.target.closest("[data-eqplayer]");
+  if (pb) { EQ.player = pb.dataset.eqplayer || null; eqRenderPlayers(); const p = document.getElementById("eqpl"); if (p) p.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+});
+document.addEventListener("change", e => { if (e.target.id === "eqsel") { EQ.team = e.target.value; EQ.player = null; renderEquipos(); } });
+setTimeout(() => { if (document.body.dataset.tab === "equipos") eqLoad(); }, 0);
+
+</script>
+<script>
 // ---------- rediseño: pestañas, panel de ajustes y resumen (no toca los cálculos) ----------
 (() => {
-  const TABS = ["valor", "partidos", "props", "bitacora", "modelo"];
+  const TABS = ["valor", "partidos", "props", "bitacora", "equipos", "modelo"];
   const SEC2TAB = { valor: "valor", partidos: "partidos", games: "partidos", props: "props", pcols: "props", bitacora: "bitacora",
-    registro: "modelo", analisis: "modelo", ranking: "modelo", backtest: "modelo", metodo: "modelo" };
+    registro: "modelo", analisis: "modelo", ranking: "equipos", equipos: "equipos", backtest: "modelo", metodo: "modelo" };
   const hdr = document.querySelector("header.top");
   const setHdr = () => document.documentElement.style.setProperty("--hdr", hdr.offsetHeight + "px");
   setHdr(); if (window.ResizeObserver) new ResizeObserver(setHdr).observe(hdr);

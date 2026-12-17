@@ -53,6 +53,9 @@ jobs:
       - name: Generar la página
         run: python generar_pagina.py ${{ inputs.sin_momios && '--sin-momios' || '' }}
 
+      - name: Generar datos de equipos (pestaña Equipos)
+        run: python generar_equipos.py --raw ../raw_players --salida web/equipos.json
+
       - name: Guardar datos y registro en el repositorio
         run: |
           rm -f config/odds_api.json
@@ -66,6 +69,7 @@ jobs:
         run: |
           mkdir -p sitio
           cp web/modelo_nfl.html sitio/index.html
+          cp web/equipos.json sitio/equipos.json
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
