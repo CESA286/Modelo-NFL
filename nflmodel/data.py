@@ -26,7 +26,49 @@ def load_games(path: str | None = None) -> pd.DataFrame:
     g["gameday"] = pd.to_datetime(g["gameday"])
     g["postseason"] = (g["game_type"] != "REG").astype(int)
     g = g.sort_values(["season", "week", "gameday", "game_id"]).reset_index(drop=True)
-    return apply_qb_override(g)
+    return apply_qb_override(auto_qb_lesiones(g))
+
+
+def auto_qb_lesiones(g: pd.DataFrame, lesiones: str = "data/lesiones.csv",
+                     roster: str = "data/roster_semanal_2026.csv", qbg: str = "data/qb_games.csv",
+                     estados=("Out",)) -> pd.DataFrame:
+    """Si el QB titular previsto aparece 'Out' en el reporte oficial de lesiones de esa semana,
+    lo cambia por el siguiente QB activo del equipo (el de más dropbacks recientes con el equipo).
+    Solo partidos sin jugar de la semana que cubre el reporte. config/qb_override.json manda sobre esto."""
+    if not all(os.path.exists(p) for p in (lesiones, roster)):
+        return g
+    inj = pd.read_csv(lesiones, low_memory=False)
+    ros = pd.read_csv(roster, low_memory=False)
+    if inj.empty or ros.empty:
+        return g
+    yr = int(inj.season.max()); wk = int(inj[inj.season == yr].week.max())
+    inj = inj[(inj.season == yr) & (inj.week == wk)]
+    fuera = set(inj.loc[inj.report_status.isin(estados), "gsis_id"].dropna())
+    if not fuera:
+        return g
+    ros = ros[ros.season == yr]
+    ros = ros[(ros.week == ros.week.max()) & (ros.position == "QB") & (ros.status == "ACT")]
+    q = pd.read_csv(qbg) if os.path.exists(qbg) else pd.DataFrame(columns=["game_id", "team", "qb_id", "db"])
+    q = q.assign(season=q.game_id.str[:4].astype(int))
+    g = g.copy()
+    m_wk = g.home_score.isna() & (g.season == yr) & (g.week == wk)
+    for i in g.index[m_wk]:
+        for side in ("home", "away"):
+            team, qid = g.at[i, f"{side}_team"], g.at[i, f"{side}_qb_id"]
+            if qid not in fuera:
+                continue
+            cand = ros[(ros.team == team) & (ros.gsis_id != qid) & ~ros.gsis_id.isin(fuera)]
+            if cand.empty:
+                continue
+            qt = q[q.team == team]
+            score = {c: (qt[(qt.qb_id == c) & (qt.season == yr)].db.sum(), qt[qt.qb_id == c].db.sum(),
+                         q[q.qb_id == c].db.sum()) for c in cand.gsis_id}
+            nuevo = max(score, key=score.get)
+            nombre = cand.loc[cand.gsis_id == nuevo, "full_name"].iloc[0]
+            print(f"QB automático: {team} {g.at[i, side + '_qb_name']} (Out, semana {wk}) -> {nombre}")
+            g.at[i, f"{side}_qb_id"] = nuevo
+            g.at[i, f"{side}_qb_name"] = nombre
+    return g
 
 
 def apply_qb_override(g: pd.DataFrame, path: str = "config/qb_override.json") -> pd.DataFrame:
