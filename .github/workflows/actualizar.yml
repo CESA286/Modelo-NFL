@@ -51,7 +51,13 @@ jobs:
           python actualizar_sandbox.py "$TEMPORADA"
 
       - name: Generar la página
-        run: python generar_pagina.py ${{ inputs.sin_momios && '--sin-momios' || '' }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.momios }}" != "true" ]; then
+            echo "Sin momios nuevos: se usan los guardados (no gasta créditos)"
+            python generar_pagina.py --sin-momios
+          else
+            python generar_pagina.py
+          fi ${{ inputs.sin_momios && '--sin-momios' || '' }}
 
       - name: Generar datos de equipos (pestaña Equipos)
         run: python generar_equipos.py --raw ../raw_players --salida web/equipos.json

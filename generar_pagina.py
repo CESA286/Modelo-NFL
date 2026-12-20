@@ -483,6 +483,18 @@ def main():
                 "pts_local": round(float(h.pred), 2), "pts_visita": round(float(v.pred), 2),
                 "lineas": {c: clean(gm[c]) for c in LINE_COLS[1:]},
             })
+    # clima (Open-Meteo, gratis): solo se muestra y marca "Under por viento"; no cambia probabilidades
+    try:
+        from nflmodel import clima
+        cl = clima.pronosticos(games)
+        n = 0
+        for p in partidos:
+            if cl.get(p["id"]):
+                p["clima"] = cl[p["id"]]
+                n += bool(p["clima"].get("alerta"))
+        print(f"Clima: {sum(1 for p in partidos if p.get('clima'))} partidos con pronóstico · {n} alertas")
+    except Exception as ex:
+        print("No se pudo obtener el clima:", ex)
     # momios por casa (The Odds API), si hay clave en config/odds_api.json
     from nflmodel import momios
     casas_info = None

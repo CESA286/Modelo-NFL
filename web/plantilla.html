@@ -875,6 +875,14 @@ tr.les td { background: var(--warn-bg); }
   .az, .azin, .azmeter .dot { transition: none; }
   .azsvg.fresh .bar rect { animation: none; }
 }
+.clima{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;align-items:center}
+.clchip{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--soft,rgba(127,127,127,.12));white-space:nowrap}
+.clchip small{opacity:.7}
+.clalert{flex-basis:100%;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;border-left:4px solid #2f80ed;background:rgba(47,128,237,.10);font-size:13px}
+.clalert.fuerte{border-color:#0aa3c2;background:rgba(10,163,194,.14)}
+.clalert.nieve{border-color:#9aa4b2;background:rgba(154,164,178,.14)}
+.clalert span{opacity:.85;font-size:12px}
+.clbox{margin:6px 0 14px}.clrow{display:block;padding:6px 10px;margin:4px 0;border-radius:8px;background:rgba(47,128,237,.08);text-decoration:none;color:inherit;font-size:14px}
 </style>
 <script>
 window.TEMA = (() => {
@@ -1649,7 +1657,7 @@ function cardHTML(g) {
       <div class="bar"><i style="width:${(100 * (1 - R.pw)).toFixed(1)}%;background:${color(a)}"></i><i style="width:${(100 * R.pw).toFixed(1)}%;background:${color(h)}"></i></div>
       <div class="lab"><span>${a} ${pct(1 - R.pw, 0)}</span><span>Justo: ${nick(fav)} ${odd(fairOdds(pf))}</span><span>${h} ${pct(R.pw, 0)}</span></div>
     </div>
-    ${predHTML(g, R)}
+    ${predHTML(g, R)}${climaHTML(g, R)}
     </div>${datosHTML(g, R)}<div class="gmk">
     <div class="tblwrap"><table class="mk">
       <thead><tr><th>Mercado</th><th>Línea</th><th>Lado A · momio · prob · EV</th><th>Lado B · momio · prob · EV</th></tr></thead>
@@ -1941,7 +1949,7 @@ function renderValues() {
   // props: solo los que tienen línea o momio escritos por ti (los de por defecto son referencia)
   const all = weekGames().flatMap(gameBets).filter(b => b.ev >= S.minEv).sort((x, y) => y.k - x.k || y.ev - x.ev);  // por monto sugerido (Kelly), no por EV crudo
   const el = document.getElementById("values");
-  const dog = underdogHTML();
+  const dog = underdogHTML() + climaResumenHTML();
   if (!all.length) { el.innerHTML = dog + `<div class="empty">Ninguna apuesta supera el EV mínimo de ${pct(S.minEv, 0)} con estas líneas. Es lo normal contra líneas de cierre: escribe las de tu casa en cada partido para buscar diferencias.</div>`; return; }
   const card = b => {
     const line = b.prop || b.line === null ? "" : (b.market === "Spread" ? " " + hcap(b.line) : " " + b.line);
@@ -1971,6 +1979,35 @@ function renderValues() {
 }
 
 // Underdog de la semana: entre los equipos con momio positivo en tu casa, al que el modelo le da más probabilidad de ganar.
+// ---- clima (pronóstico Open-Meteo). Backtest 2012-2025 contra la línea de cierre, partidos al aire libre.
+const CLIMA_TXT = {
+  viento: ["Under por viento", "Viento de 10+ mph: el Under pegó 56.6% (818 partidos, 2012-2025)"],
+  fuerte: ["Under por viento y lluvia", "Viento de 10+ mph con lluvia: el Under pegó 67.5% (77 partidos, 2012-2025)"],
+  nieve: ["Nieve", "Con nieve los partidos tienden al Over (Under 45.5%, pocos partidos): no apostar Under por clima"],
+};
+function climaHTML(g, R) {
+  const c = g.clima; if (!c) return "";
+  if (c.techo) return `<div class="clima"><span class="clchip">🏟️ Techado: el clima no influye</span></div>`;
+  const C = Math.round((c.temp - 32) * 5 / 9);
+  const chips = [`💨 ${Math.round(c.viento)} mph <small>(ráfagas ${c.rafagas})</small>`,
+    c.prob_lluvia != null ? `🌧️ ${c.prob_lluvia}%${c.lluvia_mm >= 0.1 ? ` · ${c.lluvia_mm} mm` : ""}` : "",
+    c.nieve_cm >= 0.1 ? `❄️ ${c.nieve_cm} cm` : "", `🌡️ ${C}°C`].filter(Boolean).map(x => `<span class="clchip">${x}</span>`).join("");
+  let al = "";
+  if (c.alerta) {
+    const [t, d] = CLIMA_TXT[c.alerta];
+    const L = R.L, over = ok(R.po) && R.po >= 1 - R.po - R.pop;
+    const choque = c.alerta !== "nieve" && over ? " · el modelo dice Over, el clima sugiere Under" : "";
+    al = `<div class="clalert ${c.alerta}"><b>${c.alerta === "nieve" ? "❄️" : "🌬️"} ${t}${ok(L.total_line) && c.alerta !== "nieve" ? " " + L.total_line : ""}</b><span>${d}${choque}</span></div>`;
+  }
+  return `<div class="clima">${chips}${al}</div>`;
+}
+function climaResumenHTML() {
+  const gs = weekGames().filter(g => g.clima && g.clima.alerta && g.clima.alerta !== "nieve");
+  if (!gs.length) return "";
+  const it = gs.map(g => { const L = linesOf(g); return `<a href="#partidos" data-goto="${g.id}" class="clrow"><b>${nick(g.visita)} @ ${nick(g.local)}</b> · Under${ok(L.total_line) ? " " + L.total_line : ""} · 💨 ${Math.round(g.clima.viento)} mph${g.clima.alerta === "fuerte" ? " + 🌧️" : ""}</a>`; }).join("");
+  return `<div class="clbox"><h3 class="vgroup">🌬️ Alertas de clima <span class="sub">viento de 10+ mph: Under 56.6% en 2012-2025 · no cambia las probabilidades del modelo</span></h3>${it}</div>`;
+}
+
 function underdogHTML() {
   let best = null;
   for (const g of weekGames()) {
