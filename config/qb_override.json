@@ -1,1 +1,11 @@
-{"_nota": "Titulares forzados en TODOS los partidos pendientes del equipo (cambios que nflverse aun no refleja). Agrega EQUIPO: [gsis_id, nombre]."}
+{
+ "_nota": "Titulares forzados en TODOS los partidos pendientes del equipo (cambios que nflverse aun no refleja). Agrega EQUIPO: [gsis_id, nombre].",
+ "PHI": [
+  "00-0038400",
+  "Tanner McKee"
+ ],
+ "ARI": [
+  "00-0041561",
+  "Carson Beck"
+ ]
+}
