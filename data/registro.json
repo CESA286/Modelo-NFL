@@ -4819,10 +4819,10 @@
 "fecha": "2026-12-31",
 "ml": {
 "pick": "CIN",
-"p": 0.733,
+"p": 0.7344,
 "fav_mercado": "CIN",
 "local": true,
-"momio": -326.0
+"momio": -325.0
 },
 "qb": {
 "local": "Joe Burrow",
@@ -4831,23 +4831,23 @@
 "sp": {
 "pick": "BAL",
 "linea": 7.0,
-"p": 0.4763,
-"push": 0.0533,
+"p": 0.4743,
+"push": 0.0532,
 "momio": -115.0,
-"dif": 0.36,
+"dif": 0.11,
 "linea_fav": 7.0
 },
 "tot": {
 "pick": "Under",
 "linea": 50.5,
-"p": 0.5044,
+"p": 0.5045,
 "push": 0.0,
-"momio": -110.0,
-"dif": 1.58
+"momio": -109.0,
+"dif": 1.6
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_BUF_MIA": {
@@ -4873,8 +4873,8 @@
 "linea": 15.5,
 "p": 0.5064,
 "push": 0.0,
-"momio": -110.0,
-"dif": 2.64,
+"momio": -109.0,
+"dif": 2.63,
 "linea_fav": 15.5
 },
 "tot": {
@@ -4883,11 +4883,11 @@
 "p": 0.5006,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.24
+"dif": 0.23
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_DEN_NE": {
@@ -4899,10 +4899,10 @@
 "fecha": "2027-01-03",
 "ml": {
 "pick": "DEN",
-"p": 0.5795,
+"p": 0.5801,
 "fav_mercado": "DEN",
 "local": false,
-"momio": -172.0
+"momio": -173.0
 },
 "qb": {
 "local": "Tommy DeVito",
@@ -4920,23 +4920,14 @@
 "tot": {
 "pick": "Over",
 "linea": 39.5,
-"p": 0.5182,
+"p": 0.5181,
 "push": 0.0,
 "momio": -110.0,
-"dif": 4.93
+"dif": 4.91
 },
-"valor": [
-{
-"mercado": "moneyline",
-"pick": "NE",
-"linea": null,
-"momio": 145.0,
-"p": 0.4205,
-"ev": 0.0301
-}
-],
+"valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_DET_CHI": {
@@ -4948,10 +4939,10 @@
 "fecha": "2027-01-03",
 "ml": {
 "pick": "CHI",
-"p": 0.5993,
+"p": 0.5974,
 "fav_mercado": "CHI",
 "local": true,
-"momio": -183.0
+"momio": -181.0
 },
 "qb": {
 "local": "Caleb Williams",
@@ -4969,14 +4960,14 @@
 "tot": {
 "pick": "Under",
 "linea": 52.5,
-"p": 0.5038,
+"p": 0.5037,
 "push": 0.0,
 "momio": -110.0,
-"dif": 1.36
+"dif": 1.35
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_HOU_GB": {
@@ -4988,10 +4979,10 @@
 "fecha": "2027-01-04",
 "ml": {
 "pick": "GB",
-"p": 0.6535,
+"p": 0.6559,
 "fav_mercado": "GB",
 "local": true,
-"momio": -216.0
+"momio": -218.0
 },
 "qb": {
 "local": "Jordan Love",
@@ -5000,23 +4991,23 @@
 "sp": {
 "pick": "HOU",
 "linea": 4.5,
-"p": 0.5036,
+"p": 0.5034,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.81,
+"dif": 0.77,
 "linea_fav": 4.5
 },
 "tot": {
 "pick": "Under",
 "linea": 46.5,
-"p": 0.5025,
+"p": 0.5039,
 "push": 0.0,
-"momio": -109.0,
-"dif": 1.02
+"momio": -110.0,
+"dif": 1.57
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_IND_CLE": {
@@ -5028,10 +5019,10 @@
 "fecha": "2027-01-03",
 "ml": {
 "pick": "CLE",
-"p": 0.6611,
+"p": 0.6729,
 "fav_mercado": "CLE",
 "local": true,
-"momio": -229.0
+"momio": -254.0
 },
 "qb": {
 "local": "Shedeur Sanders",
@@ -5039,24 +5030,24 @@
 },
 "sp": {
 "pick": "IND",
-"linea": 5.5,
-"p": 0.5085,
-"push": 0.0,
-"momio": -110.0,
-"dif": 2.47,
-"linea_fav": 5.5
+"linea": 6.0,
+"p": 0.4994,
+"push": 0.0383,
+"momio": -109.0,
+"dif": 3.22,
+"linea_fav": 6.0
 },
 "tot": {
 "pick": "Over",
 "linea": 40.5,
-"p": 0.501,
+"p": 0.5013,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.27
+"dif": 0.34
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_KC_LAC": {
@@ -5065,7 +5056,7 @@
 "sem": 17,
 "local": "LAC",
 "visita": "KC",
-"fecha": "2027-01-03",
+"fecha": "2027-01-02",
 "ml": {
 "pick": "KC",
 "p": 0.7746,
@@ -5089,14 +5080,14 @@
 "tot": {
 "pick": "Under",
 "linea": 45.5,
-"p": 0.5031,
+"p": 0.503,
 "push": 0.0,
 "momio": -110.0,
-"dif": 1.15
+"dif": 1.12
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_LA_TB": {
@@ -5108,10 +5099,10 @@
 "fecha": "2027-01-03",
 "ml": {
 "pick": "LA",
-"p": 0.6526,
+"p": 0.6425,
 "fav_mercado": "LA",
 "local": false,
-"momio": -215.0
+"momio": -205.0
 },
 "qb": {
 "local": "Baker Mayfield",
@@ -5129,14 +5120,14 @@
 "tot": {
 "pick": "Over",
 "linea": 42.5,
-"p": 0.5118,
+"p": 0.5117,
 "push": 0.0,
 "momio": -110.0,
-"dif": 3.05
+"dif": 3.04
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_LV_ARI": {
@@ -5148,7 +5139,7 @@
 "fecha": "2027-01-03",
 "ml": {
 "pick": "LV",
-"p": 0.5708,
+"p": 0.5718,
 "fav_mercado": "LV",
 "local": false,
 "momio": -163.0
@@ -5169,14 +5160,14 @@
 "tot": {
 "pick": "Over",
 "linea": 45.5,
-"p": 0.5082,
+"p": 0.5083,
 "push": 0.0,
-"momio": -110.0,
-"dif": 3.35
+"momio": -109.0,
+"dif": 3.36
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_MIN_NYJ": {
@@ -5188,22 +5179,22 @@
 "fecha": "2027-01-03",
 "ml": {
 "pick": "MIN",
-"p": 0.6399,
+"p": 0.6452,
 "fav_mercado": "MIN",
 "local": false,
-"momio": -202.0
+"momio": -204.0
 },
 "qb": {
 "local": "Geno Smith",
 "visita": "Kirk Cousins"
 },
 "sp": {
-"pick": "NYJ",
-"linea": 3.5,
-"p": 0.503,
+"pick": "MIN",
+"linea": -3.5,
+"p": 0.5,
 "push": 0.0,
-"momio": -105.0,
-"dif": 0.26,
+"momio": -114.0,
+"dif": 0.0,
 "linea_fav": 3.5
 },
 "tot": {
@@ -5212,11 +5203,11 @@
 "p": 0.5017,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.85
+"dif": 0.87
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_NO_ATL": {
@@ -5228,10 +5219,10 @@
 "fecha": "2027-01-03",
 "ml": {
 "pick": "ATL",
-"p": 0.5241,
+"p": 0.5219,
 "fav_mercado": "ATL",
 "local": true,
-"momio": -119.0
+"momio": -118.0
 },
 "qb": {
 "local": "Daniel Jones",
@@ -5243,20 +5234,20 @@
 "p": 0.502,
 "push": 0.0,
 "momio": -105.0,
-"dif": 0.56,
+"dif": 0.55,
 "linea_fav": 1.5
 },
 "tot": {
 "pick": "Under",
 "linea": 45.5,
-"p": 0.5078,
+"p": 0.5079,
 "push": 0.0,
 "momio": -114.0,
-"dif": 2.91
+"dif": 2.94
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_NYG_DAL": {
@@ -5268,10 +5259,10 @@
 "fecha": "2027-01-03",
 "ml": {
 "pick": "DAL",
-"p": 0.5969,
+"p": 0.6012,
 "fav_mercado": "DAL",
 "local": true,
-"momio": -143.0
+"momio": -146.0
 },
 "qb": {
 "local": "Dak Prescott",
@@ -5289,14 +5280,14 @@
 "tot": {
 "pick": "Over",
 "linea": 52.5,
-"p": 0.5023,
+"p": 0.5025,
 "push": 0.0,
 "momio": -110.0,
-"dif": 1.15
+"dif": 1.24
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_PHI_SF": {
@@ -5308,35 +5299,35 @@
 "fecha": "2027-01-03",
 "ml": {
 "pick": "SF",
-"p": 0.902,
+"p": 0.909,
 "fav_mercado": "SF",
 "local": true,
-"momio": -1600.0
+"momio": -1720.0
 },
 "qb": {
 "local": "Brock Purdy",
 "visita": "Tanner McKee"
 },
 "sp": {
-"pick": "PHI",
-"linea": 16.5,
-"p": 0.5059,
+"pick": "SF",
+"linea": -16.5,
+"p": 0.5012,
 "push": 0.0,
-"momio": -110.0,
-"dif": 1.74,
+"momio": -113.0,
+"dif": 0.22,
 "linea_fav": 16.5
 },
 "tot": {
 "pick": "Over",
 "linea": 46.5,
-"p": 0.508,
+"p": 0.5004,
 "push": 0.0,
-"momio": -110.0,
-"dif": 2.33
+"momio": -109.0,
+"dif": 0.12
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_PIT_TEN": {
@@ -5348,10 +5339,10 @@
 "fecha": "2027-01-03",
 "ml": {
 "pick": "PIT",
-"p": 0.5503,
+"p": 0.5465,
 "fav_mercado": "PIT",
 "local": false,
-"momio": -138.0
+"momio": -136.0
 },
 "qb": {
 "local": "Cam Ward",
@@ -5369,14 +5360,14 @@
 "tot": {
 "pick": "Over",
 "linea": 41.5,
-"p": 0.5034,
+"p": 0.5036,
 "push": 0.0,
 "momio": -110.0,
-"dif": 1.75
+"dif": 1.81
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_SEA_CAR": {
@@ -5388,10 +5379,10 @@
 "fecha": "2027-01-03",
 "ml": {
 "pick": "SEA",
-"p": 0.6354,
+"p": 0.6423,
 "fav_mercado": "SEA",
 "local": false,
-"momio": -192.0
+"momio": -198.0
 },
 "qb": {
 "local": "Bryce Young",
@@ -5409,14 +5400,14 @@
 "tot": {
 "pick": "Over",
 "linea": 46.5,
-"p": 0.5073,
+"p": 0.5074,
 "push": 0.0,
 "momio": -110.0,
-"dif": 2.13
+"dif": 2.17
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 },
 "2026_17_WAS_JAX": {
@@ -5425,13 +5416,13 @@
 "sem": 17,
 "local": "JAX",
 "visita": "WAS",
-"fecha": "2027-01-03",
+"fecha": "2027-01-02",
 "ml": {
 "pick": "JAX",
-"p": 0.7834,
+"p": 0.7852,
 "fav_mercado": "JAX",
 "local": true,
-"momio": -429.0
+"momio": -437.0
 },
 "qb": {
 "local": "Trevor Lawrence",
@@ -5440,23 +5431,23 @@
 "sp": {
 "pick": "JAX",
 "linea": -7.5,
-"p": 0.5051,
+"p": 0.5041,
 "push": 0.0,
 "momio": -114.0,
-"dif": 1.31,
+"dif": 1.06,
 "linea_fav": 7.5
 },
 "tot": {
 "pick": "Under",
 "linea": 46.5,
-"p": 0.5037,
+"p": 0.5034,
 "push": 0.0,
-"momio": -109.0,
-"dif": 1.51
+"momio": -110.0,
+"dif": 1.39
 },
 "valor": [],
 "fuente": "en vivo",
-"registrado": "2026-12-23T00:03Z",
+"registrado": "2026-12-25T07:23Z",
 "preliminar": true
 }
 }
