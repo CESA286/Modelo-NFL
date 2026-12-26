@@ -183,14 +183,35 @@ def feature_cols(d: pd.DataFrame, grp: str) -> list[str]:
     return f
 
 
+SEMILLAS = 5   # modelos que se promedian cuando el entrenamiento usa una muestra al azar
+
+
+class _Promedio:
+    """Promedio de varios modelos con semillas fijas: mismos datos -> misma proyección."""
+
+    def __init__(self, modelos):
+        self.modelos = modelos
+
+    def predict(self, X):
+        return np.mean([m.predict(X) for m in self.modelos], axis=0)
+
+    def predict_proba(self, X):
+        return np.mean([m.predict_proba(X) for m in self.modelos], axis=0)
+
+
 def _fit(kind, X, y):
-    if kind == "bin":
-        m = HistGradientBoostingClassifier(max_iter=250, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=80,
-                                           l2_regularization=1.0)
-    else:
-        m = HistGradientBoostingRegressor(loss="squared_error" if kind == "yards" else "poisson", max_iter=250, learning_rate=0.05, max_leaf_nodes=15,
-                                          min_samples_leaf=80, l2_regularization=1.0)
-    return m.fit(X, y)
+    """Con más de 10,000 filas scikit-learn aparta una muestra al azar para saber cuándo parar, y la
+    proyección cambiaba entre corridas (hasta 10 yardas). Se promedian 5 semillas fijas: en 2022-2026
+    baja el error de WR/TE en las 5 temporadas y no empeora RB (prueba 26-dic-2026)."""
+    a = dict(max_iter=250, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=80, l2_regularization=1.0)
+    ms = []
+    for z in range(SEMILLAS if len(X) > 10000 else 1):
+        if kind == "bin":
+            m = HistGradientBoostingClassifier(random_state=z, **a)
+        else:
+            m = HistGradientBoostingRegressor(loss="squared_error" if kind == "yards" else "poisson", random_state=z, **a)
+        ms.append(m.fit(X, y))
+    return _Promedio(ms)
 
 
 def _pred(m, kind, X):
