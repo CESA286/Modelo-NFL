@@ -2138,13 +2138,16 @@ function effRank(rival, stat, grp) {
   const rush = RUSH_STATS.has(stat) || (grp === "RB" && stat === "anytd");
   return { rank: rush ? r.de_rush : r.de_pass, lab: rush ? "contra la carrera" : "contra el pase" };
 }
+function climaChip(e) {   // proyección ya ajustada por lluvia o viento
+  return e.clima_f ? `<span class="mchip unf" title="La proyección ya incluye el ajuste por lluvia o viento del pronóstico.">clima −${Math.round(100 * (1 - e.clima_f))}%</span>` : "";
+}
 function matchupChip(e, rival) {
-  const d = e.def; if (!d) return "";
+  const d = e.def; if (!d) return climaChip(e);
   const c = matchupClass(e), lbl = c === "fav" ? "favorable" : c === "unf" ? "desfavorable" : "neutral";
   const tip = `${nick(rival)} permite ${d.val.toFixed(e.tipo === "yards" ? 0 : 2)} ${d.lab}: #${d.rank} de ${d.n} (#1 = la que menos permite). ${c === "fav" ? "Favorece el Over." : c === "unf" ? "Favorece el Under." : "Matchup promedio."}`;
   const ef = effRank(rival, e.stat, null);
   const tip2 = ef ? ` En eficiencia ${ef.lab} (EPA ajustado por rivales, como en la comparación de equipos) es #${ef.rank} de 32.` : "";
-  return `<span class="mchip ${c === "neu" ? "" : c}" title="${tip}${tip2}">vs ${rival} #${d.rank} · ${lbl}${ef ? ` · efic. #${ef.rank}` : ""}</span>`;
+  return `<span class="mchip ${c === "neu" ? "" : c}" title="${tip}${tip2}">vs ${rival} #${d.rank} · ${lbl}${ef ? ` · efic. #${ef.rank}` : ""}</span>` + climaChip(e);
 }
 const MAIN = { QB: "passing_yards", RB: "rushing_yards", WR: "receiving_yards" };
 function matchupLine(pl) {

@@ -70,7 +70,7 @@ Es un solo archivo HTML. Ábrelo con doble clic, no necesita servidor. Incluye:
   - lo que la defensa rival permite a esa posición,
   - el total implícito del equipo y el spread del mercado.
 - **Modelo:** un gradient boosting por cada prop (pérdida Poisson en conteos, cuadrática en yardas, clasificador para "anota TD").
-- **Distribución:** resultados reales, fuera de muestra, de jugadores con proyección parecida, escalados a la proyección. Encima va una calibración Platt para que las probabilidades de over/under salgan bien calibradas.
+- **Distribución:** resultados reales, fuera de muestra, de jugadores con proyección parecida, escalados a la proyección. Encima va una calibración Platt ajustada con varias líneas (30%-125% de la proyección) y solo con jugadores que tienen línea real. En pase y recepción, la proyección baja si el pronóstico trae lluvia o viento.
 - **Validación walk-forward 2022-2025:**
   - En QB mejora claramente al promedio reciente (yardas de pase −8% de error, completos −9%, intentos −10%).
   - En RB y WR/TE mejora poco en yardas y recepciones (+1–2%) y más en "anota TD" (−7% a −10% Brier).

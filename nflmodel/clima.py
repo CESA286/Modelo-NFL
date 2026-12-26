@@ -4,11 +4,13 @@ Backtest 2012-2025 (partidos al aire libre, contra la línea de cierre):
   - viento >= 10 mph  -> Under 56.6% (463-355, 818 partidos), rentable en 11 de 14 temporadas
   - viento >= 10 mph y lluvia -> Under 67.5% (52-25, 77 partidos)
   - lluvia sin viento -> 52.1% (sin ventaja); nieve -> tiende al Over (45.5% Under)
-El clima NO cambia las probabilidades del modelo: solo se muestra y se marca la alerta.
+El clima NO cambia las probabilidades del partido (ganador, spread, total): solo se muestra y se marca la alerta.
+Sí ajusta las props de pase y recepción (ver factor_clima en props.py).
 """
 from __future__ import annotations
 
 import json
+import time
 import urllib.request
 from datetime import datetime, timedelta
 
@@ -33,8 +35,35 @@ LLUVIA_MM = 1.0        # mm acumulados en el partido
 LLUVIA_PROB = 60       # % de probabilidad máxima
 
 
-def _get(url: str) -> dict:
-    return json.load(urllib.request.urlopen(url, timeout=40))
+CACHE = "data/clima.json"   # último pronóstico bueno, por si el servicio rechaza la consulta
+CACHE_HORAS = 36
+
+
+def _get(url: str, intentos: int = 3) -> dict:
+    for i in range(intentos):
+        try:
+            return json.load(urllib.request.urlopen(url, timeout=40))
+        except Exception:
+            if i == intentos - 1:
+                raise
+            time.sleep(2 * (i + 1))
+
+
+def con_respaldo(out: dict, games: pd.DataFrame) -> dict:
+    """Completa con el último pronóstico guardado (máx. 36 h) los partidos que no se pudieron consultar."""
+    ahora = pd.Timestamp.now("UTC")
+    try:
+        old = json.load(open(CACHE))
+    except Exception:
+        old = {}
+    pend = set(games[games.home_score.isna()].game_id)
+    nuevo = {g: {"ts": ahora.isoformat(), "c": c} for g, c in out.items() if c and not c.get("techo")}
+    for g, o in old.items():
+        if g in pend and g not in out and ahora - pd.Timestamp(o["ts"]) <= pd.Timedelta(hours=CACHE_HORAS):
+            out[g] = o["c"]
+            nuevo[g] = o
+    json.dump(nuevo, open(CACHE, "w"))
+    return out
 
 
 def pronosticos(games: pd.DataFrame, dias: int = 15) -> dict:
@@ -90,4 +119,4 @@ def pronosticos(games: pd.DataFrame, dias: int = 15) -> dict:
             elif v >= VIENTO_MIN:
                 c["alerta"] = "viento"
             out[r.game_id] = c
-    return out
+    return con_respaldo(out, games)

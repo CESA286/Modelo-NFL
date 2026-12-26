@@ -484,6 +484,7 @@ def main():
                 "lineas": {c: clean(gm[c]) for c in LINE_COLS[1:]},
             })
     # clima (Open-Meteo, gratis): solo se muestra y marca "Under por viento"; no cambia probabilidades
+    cl = {}
     try:
         from nflmodel import clima
         cl = clima.pronosticos(games)
@@ -533,7 +534,7 @@ def main():
         upg = pend.merge(weeks, on=["season", "week"])
         ex = pd.read_csv("data/jugadores_extra.csv") if os.path.exists("data/jugadores_extra.csv") else None
         pr = pd.read_csv("data/equipo_proe.csv") if os.path.exists("data/equipo_proe.csv") else None
-        props, calib, mets = run_props(pw, games, upg, inj, ex, pr)
+        props, calib, mets = run_props(pw, games, upg, inj, ex, pr, clima=cl)
         from nflmodel.props import apply_rol_nuevo, drop_moved
         props, quitados = drop_moved(props)
         if quitados:

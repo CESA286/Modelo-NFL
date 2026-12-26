@@ -45,6 +45,38 @@ PROPS = {
     ("WR", "receiving_yards"): ("Yardas por recepción", "yards"),
     ("WR", "anytd"): ("Anota TD", "bin"),
 }
+# jugadores con línea real en las casas (los que se usan para calibrar)
+TOP_N = {"QB": 1, "RB": 2, "WR": 4}
+MIN_MERCADO = {("QB", "passing_yards"): 120, ("QB", "completions"): 12, ("QB", "attempts"): 18, ("QB", "passing_tds"): 0.6,
+               ("QB", "rushing_yards"): 10, ("RB", "rushing_yards"): 25, ("RB", "carries"): 6, ("RB", "receptions"): 1.8,
+               ("RB", "receiving_yards"): 12, ("WR", "receptions"): 2.2, ("WR", "receiving_yards"): 25}
+# líneas con que se calibra, como fracción de la proyección (incluye las bajas tipo "30+")
+FRACCIONES = (0.30, 0.45, 0.60, 0.75, 0.90, 1.05, 1.25)
+
+# Clima: multiplicador de la proyección (2021-2026, contra partidos sin lluvia ni viento; confirmado en 2024-2026)
+CLIMA_F = {("QB", "passing_yards"): {"lluvia": 0.88, "viento15": 0.90, "viento10": 0.97},
+           ("QB", "completions"): {"lluvia": 0.91, "viento15": 0.92, "viento10": 0.99},
+           ("WR", "receiving_yards"): {"lluvia": 0.83, "viento15": 0.88, "viento10": 0.97},
+           ("WR", "receptions"): {"lluvia": 0.89, "viento15": 0.92, "viento10": 0.98}}
+
+
+def factor_clima(c: dict | None, grp: str, stat: str) -> float:
+    """Multiplicador por lluvia/viento del pronóstico (1.0 en techado, sin pronóstico o sin efecto probado).
+    Lluvia y viento no se acumulan: se usa el efecto más fuerte."""
+    t = CLIMA_F.get((grp, stat))
+    if not t or not c or c.get("techo"):
+        return 1.0
+    f = 1.0
+    if (c.get("lluvia_mm") or 0) >= 1.0 and (c.get("prob_lluvia") or 0) >= 60:
+        f = min(f, t["lluvia"])
+    v = c.get("viento") or 0
+    if v >= 15:
+        f = min(f, t["viento15"])
+    elif v >= 10:
+        f = min(f, t["viento10"])
+    return f
+
+
 QUANTS = np.round(np.arange(0.02, 0.99, 0.02), 2)
 
 
@@ -187,7 +219,9 @@ def fit_all(d, games, eval_seasons=(2022, 2023, 2024, 2025), verbose=True):
             parts.append(te.assign(pred=_pred(m, kind, te[feats])))
         o = pd.concat(parts)
         o["base"] = o[f"e4_{stat}"].fillna(o[stat].mean())
-        oos[(grp, stat)] = o[["pred", stat, "season", "base"]].rename(columns={stat: "y"})
+        rk = o.groupby(["game_id", "team"]).pred.rank(ascending=False, method="first")
+        o["mkt"] = (rk <= TOP_N[grp]) & (o.pred >= MIN_MERCADO.get((grp, stat), 0))
+        oos[(grp, stat)] = o[["pred", stat, "season", "base", "mkt"]].rename(columns={stat: "y"})
         models[(grp, stat)] = (_fit(kind, r[feats], r[stat]), feats, kind)
         base = o[f"e4_{stat}"].fillna(o[stat].mean())
         if kind == "bin":
@@ -251,8 +285,10 @@ def raw_over(D: PropDist, kind: str, mu: float, L: float):
 
 
 def calibrate(oos: dict, sample=500, seed=0):
-    """Platt por prop: logit(p') = a + b*logit(p). La línea de prueba es el promedio reciente del
-    jugador redondeado a .5 (no hay histórico de líneas de props). Distribución construida sin la
+    """Platt por prop: logit(p') = a + b*logit(p). Se ajusta con varias líneas por jugador (del 30% al
+    125% de su proyección) y solo con jugadores que tienen línea real. Antes se usaba una sola línea
+    (el promedio reciente) con todos los jugadores y las líneas bajas salían 15-20 puntos por debajo
+    de la realidad (prueba 26-dic-2026). Distribución construida sin la
     temporada evaluada. Devuelve {(grp, stat): (a, b)} y la tabla de calibración resultante."""
     from sklearn.linear_model import LogisticRegression
     cal, tables = {}, {}
@@ -264,12 +300,14 @@ def calibrate(oos: dict, sample=500, seed=0):
         else:
             for s_ in sorted(o.season.unique()):
                 tr, te = o[o.season != s_], o[o.season == s_]
+                te = te[te.mkt] if te.mkt.any() else te
                 te = te.sample(min(sample, len(te)), random_state=seed)
                 D = PropDist(tr, kind)
                 for r in te.itertuples():
-                    L = np.floor(r.base) + 0.5
-                    po, _ = raw_over(D, kind, r.pred, L)
-                    rows.append((po, r.y > L))
+                    lineas = (0.5, 1.5, 2.5) if kind == "td" else sorted({np.floor(f * r.pred) + 0.5 for f in FRACCIONES})
+                    for L in lineas:
+                        po, _ = raw_over(D, kind, r.pred, L)
+                        rows.append((po, r.y > L))
         R = pd.DataFrame(rows, columns=["p", "y"])
         lr = LogisticRegression(C=1e6).fit(_logit(R.p.to_numpy()).reshape(-1, 1), R.y)
         a, b = float(lr.intercept_[0]), float(lr.coef_[0, 0])
@@ -425,7 +463,7 @@ def _matchup(dt, grp, stat, opp):
     return {"rank": rank, "val": round(float(v[opp]), 2), "lab": lab, "n": int(v.notna().sum())}
 
 
-def run_props(pw, games, upcoming_games, injuries, ex=None, proe=None, verbose=False):
+def run_props(pw, games, upcoming_games, injuries, ex=None, proe=None, verbose=False, clima=None):
     """Entrena, calibra y proyecta. Devuelve (jugadores_por_partido, calibración, métricas)."""
     import warnings
     warnings.filterwarnings("ignore")
@@ -457,6 +495,8 @@ def run_props(pw, games, upcoming_games, injuries, ex=None, proe=None, verbose=F
             m, feats, _ = models[(grp, stat)]
             X = pd.DataFrame([{f: rd.get(f) for f in feats}])
             mu = float(_pred(m, kind, X)[0])
+            fc = factor_clima((clima or {}).get(r.game_id), grp, stat)
+            mu *= fc
             minimo = {"receiving_yards": 12, "receptions": 1.5, "rushing_yards": 12, "carries": 4, "anytd": 0.08}
             if mu < minimo.get(stat, 0):
                 continue  # prop sin mercado real (jugador con poco uso)
@@ -465,6 +505,8 @@ def run_props(pw, games, upcoming_games, injuries, ex=None, proe=None, verbose=F
                     "rival": h["opponent_team"]} for _, h in hist.iterrows()]
             e = {"stat": stat, "nombre": name, "tipo": kind, "media": round(mu, 3), "cal": [round(x, 4) for x in cal[(grp, stat)]],
                  "ult": ult, "def": _matchup(dt, grp, stat, r.opponent_team)}
+            if fc < 1:
+                e["clima_f"] = fc
             if kind == "bin":
                 e["p"] = round(mu, 4)
             elif kind == "yards":
