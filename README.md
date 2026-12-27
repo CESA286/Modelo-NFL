@@ -147,3 +147,8 @@ Apuesta solo lo que puedas perder. Ningún modelo garantiza ganancias.
 - `nflmodel/polymarket.py`: probabilidad de ganar y precio de los últimos 7 días (público, sin clave). Solo informativo.
 - `momios.py` ignora los partidos que ya empezaron: la API manda momios en vivo. Se conservan los últimos de antes del inicio.
 - La página marca "En juego" / "Ya jugado" y saca esos partidos de las apuestas con valor.
+
+## Registro de resultados (26-dic-2026)
+- El registro guarda lo que MOSTRÓ la página en su última versión antes del inicio (`nflmodel/pagina.py` hace el mismo cálculo que `compute()` en la plantilla).
+- `verificar_registro.py` abre la página en un navegador y compara pick por pick. Si algo no coincide, la Action falla y no se publica.
+- Solo los partidos con `exacto: true` cuentan en los récords; los demás son aproximados y se muestran aparte.

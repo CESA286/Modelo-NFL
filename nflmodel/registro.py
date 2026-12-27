@@ -1,15 +1,12 @@
-"""Registro de lo que predijo el modelo en ganador (ML), spread y total, y si acertó.
+"""Registro de lo que MOSTRÓ LA PÁGINA en ganador (ML), spread y total, y si acertó.
 
-Dos fuentes:
-- "en vivo": lo que la página mostraba antes del partido (se guarda en data/registro.json cada
-  vez que se genera la página; la última versión antes del inicio es la que cuenta).
-- "reconstruido": partidos de la temporada jugados antes de existir el registro.
-
-Regla de "en vivo": se conserva la PRIMERA predicción hecha cuando ambos equipos ya jugaron su
-partido anterior (antes de eso es "preliminar" y se reemplaza). Solo se reemplaza después si
-cambia el QB titular de alguno de los dos equipos. Se predicen con
-  un modelo entrenado SOLO con temporadas anteriores y los ratings previos a cada semana,
-  contra la línea de cierre: el modelo no conocía esos resultados.
+Regla (26-dic-2026): cuenta la ÚLTIMA versión publicada antes del inicio del partido, tal como se vio
+(casa FanDuel, ancla Pinnacle), calculada por nflmodel/pagina.py. Al empezar el partido queda congelada.
+- `exacto: true`  = es lo que mostró la página. Solo estos cuentan en los récords y en el análisis.
+- `exacto: false` = semanas de las que no se conserva la versión publicada (9, 10, 12 y partes de otras):
+  se guardaron contra la línea de consenso y pueden diferir de lo que se vio.
+- "reconstruido"  = antes de existir el registro: modelo entrenado solo con temporadas anteriores, contra el cierre.
+- `primera` = la primera versión de la semana; solo se usa para medir el CLV y mostrar si el pick cambió.
 """
 from __future__ import annotations
 
@@ -94,6 +91,8 @@ def grade(rec: dict, g: pd.Series) -> dict:
     for k in ("ml", "sp", "tot"):
         if k in rec:
             rec[k].update(close_side(k, rec[k]["pick"]))
+        if k in rec.get("primera", {}):
+            rec["primera"][k].update(close_side(k, rec["primera"][k]["pick"]))
     for v in rec.get("valor", []):
         v.update(close_side(v["mercado"], v["pick"]))
     m = rec["ml"]
@@ -122,24 +121,6 @@ def grade(rec: dict, g: pd.Series) -> dict:
     return rec
 
 
-def import_snapshot(tbl: pd.DataFrame, ts: str, games: pd.DataFrame, path=PATH) -> int:
-    """Agrega predicciones guardadas antes (p. ej. salidas/predicciones_*.csv) como "en vivo".
-    Reemplaza lo registrado después para esos partidos (gana la más antigua)."""
-    reg = load(path)
-    t = tbl.copy()
-    t["gameday"] = pd.to_datetime(t["gameday"])
-    n = 0
-    for gid, rec in picks(t, games=games).items():
-        old = reg.get(gid)
-        if old is not None and old.get("registrado", "9999") <= ts:
-            continue
-        rec.update(fuente="en vivo", registrado=ts, preliminar=False)
-        reg[gid] = rec
-        n += 1
-    save(reg, path)
-    return n
-
-
 def load(path=PATH) -> dict:
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
@@ -152,33 +133,53 @@ def save(reg: dict, path=PATH):
         json.dump(reg, f, ensure_ascii=False, indent=0)
 
 
-def update(games: pd.DataFrame, long: pd.DataFrame, live_tbl: pd.DataFrame | None, season: int, line_cols) -> list:
-    """Actualiza el registro y devuelve la lista para la página (temporada `season`)."""
+def _inicio(g) -> pd.Timestamp:
+    hora = str(g.gametime)[:5] if pd.notna(g.get("gametime")) else "13:00"
+    return pd.Timestamp(f"{pd.Timestamp(g.gameday):%Y-%m-%d} {hora}", tz="America/New_York").tz_convert("UTC")
+
+
+def _resumen(rec: dict) -> dict:
+    return json.loads(json.dumps({k: rec[k] for k in ("ml", "sp", "tot", "registrado") if k in rec}))
+
+
+def anota(reg: dict, rec: dict, ts: pd.Timestamp, preliminar: bool):
+    """Guarda en el registro lo que mostró la página en `ts` (antes del inicio)."""
+    rec = dict(rec, fuente="en vivo", exacto=True, preliminar=preliminar, registrado=ts.strftime("%Y-%m-%dT%H:%MZ"))
+    old = reg.get(rec["id"])
+    prim = old.get("primera") if old and old.get("exacto") and not old.get("preliminar") else None
+    if not preliminar:
+        rec["primera"] = prim or _resumen(rec)
+    if old and old.get("qb") and rec.get("qb") and not old.get("preliminar") and old["qb"] != rec["qb"]:
+        rec["nota"] = "cambió el QB titular"
+    elif old and old.get("nota") == "cambió el QB titular":
+        rec["nota"] = old["nota"]
+    reg[rec["id"]] = rec
+
+
+def es_preliminar(games_pend: pd.DataFrame, g) -> bool:
+    """True si alguno de los dos equipos todavía tiene un partido antes de este."""
+    b = games_pend[(games_pend.gameday < g.gameday) & (games_pend.game_id != g.game_id)]
+    eq = [g.home_team, g.away_team]
+    return bool((b.home_team.isin(eq) | b.away_team.isin(eq)).any())
+
+
+def update(games: pd.DataFrame, long: pd.DataFrame, mostrados: dict, season: int, line_cols) -> list:
+    """`mostrados`: {game_id: picks de la página} (nflmodel.pagina). Devuelve la lista para la página."""
     from .model import NFLModel
 
     reg = load()
     played = games[games.home_score.notna()].set_index("game_id")
     pend = games[games.home_score.isna()]
-    # 1) guarda las predicciones en vivo de partidos aún no jugados
-    if live_tbl is not None and len(live_tbl):
-        now = pd.Timestamp.now("UTC").strftime("%Y-%m-%dT%H:%MZ")
-        for gid, rec in picks(live_tbl, games=games).items():
-            if gid in played.index:
-                continue  # ya se jugó: se conserva lo registrado antes
-            g = pend[pend.game_id == gid].iloc[0]
-            before = pend[(pend.gameday < g.gameday) & (pend.game_id != gid)]
-            prelim = bool(((before.home_team.isin([g.home_team, g.away_team])) |
-                           (before.away_team.isin([g.home_team, g.away_team]))).any())
-            rec.update(fuente="en vivo", registrado=now, preliminar=prelim)
-            old = reg.get(gid)
-            if old is None or old.get("preliminar"):
-                reg[gid] = rec
-            elif old.get("qb") != rec.get("qb"):
-                rec["nota"] = "actualizado por cambio de QB"
-                reg[gid] = rec
+    now = pd.Timestamp.now("UTC")
+    # 1) lo que muestra la página ahora, solo de partidos que no han empezado
+    for g in pend[pend.game_id.isin(set(mostrados))].to_dict("records"):
+        g = pd.Series(g)
+        if now < _inicio(g):
+            anota(reg, mostrados[g.game_id], now, es_preliminar(pend, g))
     save(reg)
     # 2) reconstruye los partidos de la temporada sin registro en vivo (walk-forward)
-    miss = [gid for gid in played.index if gid.startswith(f"{season}_") and (gid not in reg or reg[gid].get("preliminar"))]
+    sirve = lambda gid: gid in reg and (reg[gid].get("exacto") or not reg[gid].get("preliminar"))
+    miss = [gid for gid in played.index if gid.startswith(f"{season}_") and not sirve(gid)]
     retro = {}
     if miss:
         lines = games[line_cols]
@@ -190,13 +191,8 @@ def update(games: pd.DataFrame, long: pd.DataFrame, live_tbl: pd.DataFrame | Non
             r["fuente"] = "reconstruido"
     out = []
     for gid in sorted(set(reg) | set(retro)):
-        rec = reg.get(gid) or retro.get(gid)
         if not gid.startswith(f"{season}_"):
             continue
-        if rec.get("preliminar") and gid in played.index and rec.get("fuente") == "en vivo":
-            rec = retro.get(gid) or rec
-        if gid in played.index:
-            out.append(grade(rec, played.loc[gid]))
-        else:
-            out.append(rec)  # pendiente (se muestra sin resultado)
+        rec = reg[gid] if sirve(gid) or gid not in played.index else retro.get(gid) or reg[gid]
+        out.append(grade(rec, played.loc[gid]) if gid in played.index else rec)
     return sorted(out, key=lambda r: (r["sem"], r["fecha"], r["id"]))

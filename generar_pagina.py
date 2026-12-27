@@ -527,14 +527,6 @@ def main():
     snapshot(snap[["game_id"] + LCOLS])
     add_closings(games)
 
-    # registro de predicciones (ML, spread, total): en vivo + reconstruido
-    from nflmodel.registro import update as reg_update
-    season_now = int(weeks.iloc[0].season)
-    m_mkt = NFLModel().fit(train, games[LINE_COLS])
-    live_rows = long[long.game_id.isin(pend.merge(weeks, on=["season", "week"]).game_id)]
-    live_tbl = m_mkt.game_table(live_rows, games[LINE_COLS]) if len(live_rows) else None
-    registro = reg_update(games, long, live_tbl, season_now, LINE_COLS)
-
     props = calib = mets = None
     if os.path.exists("data/jugadores.csv"):
         from nflmodel.props import load_trimmed, run_props
@@ -561,7 +553,7 @@ def main():
         "ranking": ratings(tt, teams, games, int(weeks.iloc[0].season), pd.Timestamp("2100-01-01")),
         "backtest": backtest_summary(),
         "props": props, "props_calib": calib, "props_met": mets,
-        "registro": registro,
+        "registro": [],
         "casas": momios.for_page([p["id"] for p in partidos]),
         "casas_nombres": momios.NOMBRES,
         "analisis": analisis_historico(),
@@ -569,6 +561,10 @@ def main():
         "ediciones_semilla": semillas([p["id"] for p in partidos]),
         "logos": logos(),
     }
+    # registro: se guarda EXACTAMENTE lo que esta página va a mostrar (mismos datos, mismo cálculo)
+    from nflmodel.pagina import picks_de_pagina
+    from nflmodel.registro import update as reg_update
+    data["registro"] = reg_update(games, long, picks_de_pagina(data), int(weeks.iloc[0].season), LINE_COLS)
     tpl = open(os.path.join(os.path.dirname(__file__) or ".", "web", "plantilla.html"), encoding="utf-8").read()
     html = tpl.replace("/*__DATOS__*/null", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     os.makedirs(os.path.dirname(a.salida), exist_ok=True)

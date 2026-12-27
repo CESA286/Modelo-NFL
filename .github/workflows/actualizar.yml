@@ -53,6 +53,9 @@ jobs:
       - name: Generar la página
         run: python generar_pagina.py ${{ inputs.sin_momios && '--sin-momios' || '' }}
 
+      - name: Verificar que el registro coincide con la página
+        run: python verificar_registro.py web/modelo_nfl.html
+
       - name: Generar datos de equipos (pestaña Equipos)
         run: python generar_equipos.py --raw ../raw_players --salida web/equipos.json
 

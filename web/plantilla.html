@@ -184,7 +184,7 @@ section[data-tab="modelo"] + section[data-tab="modelo"] { border-top: 1px solid 
 .shd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 section > .wrap > h2, .shd h2 { font-size: 30px; text-transform: uppercase; letter-spacing: .02em; }
 .lead { color: var(--muted); max-width: 78ch; margin: 0; font-size: 14px; line-height: 1.6; }
-details.help { margin: -4px 0 16px; }
+details.help { margin: 6px 0 16px; }
 details.help > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; font-weight: 500; padding: 4px 10px 4px 5px; border: 1px solid var(--line); border-radius: 999px; user-select: none; }
 details.help > summary::-webkit-details-marker { display: none; }
 details.help > summary::before { content: "?"; width: 18px; height: 18px; border-radius: 50%; background: var(--card2); color: var(--ink); display: grid; place-items: center; font: 700 12px var(--font-mono); }
@@ -1027,9 +1027,10 @@ window.TEMA = (() => {
   <div class="wrap">
     <nav class="subnav" aria-label="Dentro de Modelo" style="margin-bottom:18px"><a href="#registro">Registro</a><a href="#analisis">Análisis</a><a href="#backtest">Backtest</a><a href="#metodo">Cómo funciona</a></nav>
     <h2>Registro del modelo</h2>
-    <details class="help"><summary>Cómo leer esta sección</summary><p class="lead">Lo que predijo el modelo antes de cada partido en ganador, spread y total, y si acertó. Ojo: en modo anclado al mercado, las elecciones de spread y total son casi un 50/50, así que esperar ~50% de aciertos ahí es lo normal. Lo que importa es el resultado de las marcadas <strong>con valor</strong>. <span class="src live">en vivo</span> = la primera predicción guardada cuando ambos equipos ya habían jugado su partido anterior (solo se reemplaza si cambia el QB titular), con la línea de ese momento, la de cierre y el CLV; <span class="src">reconstruido</span> = semanas anteriores a este registro, predichas con un modelo entrenado solo con temporadas pasadas y la línea de cierre.</p></details>
+    <details class="help"><summary>Cómo leer esta sección</summary><p class="lead">Lo que predijo el modelo antes de cada partido en ganador, spread y total, y si acertó. Ojo: en modo anclado al mercado, las elecciones de spread y total son casi un 50/50, así que esperar ~50% de aciertos ahí es lo normal. Lo que importa es el resultado de las marcadas <strong>con valor</strong>. <span class="src live">visto</span> = lo que mostró esta página en su última versión antes del partido (casa FanDuel); es lo único que cuenta en los récords. <span class="src">aprox.</span> = semanas de las que no se conserva esa versión: se calcularon con otra línea y pueden diferir de lo que viste. <span class="src">reconstruido</span> = antes de existir el registro. El CLV compara la primera versión de la semana contra la línea de cierre.</p></details>
     <div class="gamepick" id="regweeks" role="group" aria-label="Semana del registro"></div>
     <div class="tiles" id="regtiles"></div>
+    <p class="note" id="regaprox" style="margin:10px 0 14px"></p>
     <div class="logwrap"><table class="log reg" id="regtab"></table></div>
   </div>
 </section>
@@ -2390,10 +2391,12 @@ function renderRegistro() {
   document.getElementById("regweeks").innerHTML = `<button type="button" data-regw="all" aria-pressed="${REGW === "all"}">Temporada</button>` +
     weeks.map(w => `<button type="button" data-regw="${w}" aria-pressed="${REGW === w}">Sem ${w}</button>`).join("");
   const rows = R.filter(r => REGW === "all" || r.sem === REGW);
-  const rec = k => { let w = 0, l = 0, p = 0; rows.forEach(r => { const x = r[k]; if (!x || !("ok" in x)) return; if (x.ok === true) w++; else if (x.ok === false) l++; else p++; }); return { w, l, p }; };
+  // los récords solo cuentan lo que de verdad mostró la página; lo aproximado se enseña aparte
+  const jug = rows.filter(r => "pl" in r), exa = jug.filter(r => r.exacto), base = exa.length ? exa : jug, resto = exa.length ? jug.filter(r => !r.exacto) : [];
+  const rec = (k, de = base) => { let w = 0, l = 0, p = 0; de.forEach(r => { const x = r[k]; if (!x || !("ok" in x)) return; if (x.ok === true) w++; else if (x.ok === false) l++; else p++; }); return { w, l, p }; };
   const fmtRec = o => `${o.w}-${o.l}${o.p ? "-" + o.p : ""}`;
   const pc = o => o.w + o.l ? pct(o.w / (o.w + o.l)) : "—";
-  const vb = rows.flatMap(r => (r.valor || []).filter(v => "ok" in v));
+  const vb = base.flatMap(r => (r.valor || []).filter(v => "ok" in v));
   const vw = vb.filter(v => v.ok === true).length, vl = vb.filter(v => v.ok === false).length, vp = vb.length - vw - vl;
   const units = vb.reduce((a, v) => a + v.ganancia, 0);
   const tile = (k, v, c) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="c">${c}</div></div>`;
@@ -2403,26 +2406,31 @@ function renderRegistro() {
     tile("Spread", pc(sp), `${fmtRec(sp)} · necesitas 52.4% para ganar a −110`) +
     tile("Total (O/U)", pc(tt), `${fmtRec(tt)}`) +
     (() => {
-      const live = rows.filter(r => r.fuente === "en vivo" && "pl" in r);
+      const live = exa;
       const cv = live.flatMap(r => (r.valor || []).map(v => clvReg(v.mercado, v))).filter(ok);
-      const ca = live.flatMap(r => ["ml", "sp", "tot"].map(k => clvReg(k, r[k]))).filter(ok);
+      const ca = live.flatMap(r => ["ml", "sp", "tot"].map(k => clvReg(k, (r.primera || r)[k]))).filter(ok);
       if (!ca.length) return tile("CLV (en vivo)", "—", "Aparece cuando se juegan partidos registrados en vivo");
       const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
       return tile("CLV (en vivo)", cv.length ? `${sgn(100 * avg(cv))} pts` : `${sgn(100 * avg(ca))} pts`,
         (cv.length ? `con valor: ${cv.filter(x => x > 0.0005).length} de ${cv.length} mejores que el cierre · ` : "") + `todas: ${sgn(100 * avg(ca))} pts (${ca.filter(x => x > 0.0005).length} mejores, ${ca.filter(x => x < -0.0005).length} peores, ${ca.filter(x => Math.abs(x) <= 0.0005).length} igual)`);
     })() +
     tile("Con valor (EV ≥ 3%)", vb.length ? `${units >= 0 ? "+" : "−"}${Math.abs(units).toFixed(2)} u` : "—", vb.length ? `${vw}-${vl}${vp ? "-" + vp : ""} · ROI ${sgn(100 * units / vb.length)}% en ${vb.length} apuestas` : "Ninguna apuesta con valor en este periodo");
+  const na = document.getElementById("regaprox");
+  na.innerHTML = !jug.length ? "" : exa.length
+    ? `Cuenta los <strong>${exa.length} partidos</strong> de los que se conserva lo que mostró la página.` + (resto.length ? ` Los otros ${resto.length} son aproximados y no se suman: ganador ${fmtRec(rec("ml", resto))}, spread ${fmtRec(rec("sp", resto))}, totales ${fmtRec(rec("tot", resto))}.` : "")
+    : `<strong>Semana aproximada:</strong> no se conserva lo que mostró la página, así que estos resultados pueden diferir de lo que viste.`;
   const mark = x => !x || !("ok" in x) ? `<span class="pu">·</span>` : x.ok === true ? `<span class="ok" title="Acertó">✓</span>` : x.ok === false ? `<span class="ko" title="Falló">✗</span>` : `<span class="pu" title="Push">=</span>`;
   const mkName = { moneyline: "ML", spread: "Spread", total: "Total" };
   document.getElementById("regtab").innerHTML = `<thead><tr><th>Sem</th><th>Partido</th><th>Resultado</th><th>Ganador</th><th>Spread</th><th>Total</th><th>Con valor</th><th>Fuente</th></tr></thead><tbody>` +
     rows.slice().reverse().map(r => {
       const res = "pl" in r ? `<span class="mono">${r.visita} ${r.pv} – ${r.pl} ${r.local}</span>` : `<span class="sub">pendiente</span>`;
-      const live = r.fuente === "en vivo";
+      const live = !!r.exacto;
       const ml_ = `${mark(r.ml)} <span class="pick">${r.ml.pick}</span><span class="pp">${pct(r.ml.p, 0)}</span>${clvLine("ml", r.ml, live)}`;
       const sp_ = r.sp ? `${mark(r.sp)} <span class="pick">${r.sp.pick} ${hcap(r.sp.linea)}</span><span class="pp">${pct(r.sp.p, 0)}</span>${clvLine("sp", r.sp, live)}` : "—";
       const tt_ = r.tot ? `${mark(r.tot)} <span class="pick">${r.tot.pick} ${r.tot.linea}</span><span class="pp">${pct(r.tot.p, 0)}</span>${clvLine("tot", r.tot, live)}` : "—";
+      const P = r.primera || {}, cam = live && P.registrado !== r.registrado ? [P.sp && r.sp && P.sp.pick !== r.sp.pick ? `${P.sp.pick} ${hcap(P.sp.linea)}` : "", P.tot && r.tot && P.tot.pick !== r.tot.pick ? `${P.tot.pick} ${P.tot.linea}` : "", P.ml && P.ml.pick !== r.ml.pick ? `gana ${P.ml.pick}` : ""].filter(Boolean) : [];
       const vv = (r.valor || []).length ? r.valor.map(v => `${mark(v)} ${mkName[v.mercado] || v.mercado} ${v.pick}${v.mercado === "spread" ? " " + hcap(v.linea) : v.mercado === "total" ? " " + v.linea : ""} <span class="pp">${odd(v.momio)} · EV ${sgn(100 * v.ev)}%${"ganancia" in v ? ` · ${v.ganancia >= 0 ? "+" : "−"}${Math.abs(v.ganancia).toFixed(2)}u` : ""}</span>${clvLine(v.mercado, v, live)}`).join("") : `<span class="sub">—</span>`;
-      return `<tr><td class="mono">${r.sem}</td><td>${badge(r.visita)} @ ${badge(r.local)}</td><td>${res}</td><td>${ml_}</td><td>${sp_}</td><td>${tt_}</td><td style="white-space:normal;min-width:220px">${vv}</td><td><span class="src${live ? " live" : ""}">${r.fuente}</span>${live && r.registrado ? `<div class="cl">${tsLabel(r.registrado)}</div>` : ""}${r.nota ? `<div class="cl">${r.nota}</div>` : ""}</td></tr>`;
+      return `<tr><td class="mono">${r.sem}</td><td>${badge(r.visita)} @ ${badge(r.local)}</td><td>${res}</td><td>${ml_}</td><td>${sp_}</td><td>${tt_}</td><td style="white-space:normal;min-width:220px">${vv}</td><td><span class="src${live ? " live" : ""}">${live ? "visto" : r.fuente === "en vivo" ? "aprox." : r.fuente}</span>${live && r.registrado ? `<div class="cl">${tsLabel(r.registrado)}</div>` : ""}${cam.length ? `<div class="cl">antes decía: ${cam.join(", ")} (${tsLabel(P.registrado)})</div>` : ""}${r.nota ? `<div class="cl">${r.nota}</div>` : ""}</td></tr>`;
     }).join("") + `</tbody>`;
 }
 
@@ -2430,9 +2438,9 @@ function renderRegistro() {
 function renderAnalisis() {
   const A = DATA.analisis, sec = document.getElementById("analisis");
   if (!A) { sec.remove(); return; }
-  const R = (DATA.registro || []).filter(r => "pl" in r);
+  const R = (DATA.registro || []).filter(r => "pl" in r && r.exacto);   // solo lo que de verdad mostró la página
   const temp = R.length ? R[0].temp : "";
-  document.getElementById("anlead").innerHTML = `Patrones del modelo en dos muestras: <strong>temporada ${temp}</strong> (${R.length} partidos, se actualiza sola cada semana) y el <strong>histórico ${A.desde}–${A.hasta}</strong> (backtest walk-forward con líneas de cierre, ~3,800 partidos). Con pocos partidos, la temporada puede desviarse mucho por azar: el histórico es la referencia más confiable.`;
+  document.getElementById("anlead").innerHTML = `Patrones del modelo en dos muestras: <strong>temporada ${temp}</strong> (${R.length} partidos de los que se conserva lo que mostró la página; se actualiza sola cada semana) y el <strong>histórico ${A.desde}–${A.hasta}</strong> (backtest walk-forward con líneas de cierre, ~3,800 partidos). Con pocos partidos, la temporada puede desviarse mucho por azar: el histórico es la referencia más confiable.`;
   const fr = (a, n) => n ? `${a}/${n}` : "—";
   const pc = (w, n) => n ? pct(w / n) : "";
   // --- temporada: cálculos
@@ -3592,6 +3600,15 @@ document.addEventListener("keydown", e => { if (AZ.open && e.key === "Escape") {
   const count = () => { const n = vals.querySelectorAll(".vbet").length; cnt.textContent = n ? n : ""; };
   new MutationObserver(count).observe(vals, { childList: true, subtree: true }); count();
 })();
+// Para verificar_registro.py: con #verificar la página escribe los picks que muestra, y se comparan con el registro.
+if (location.hash === "#verificar") {
+  S.lines = {}; EDITS.lines = {};
+  const out = DATA.partidos.map(g => { const r = compute(g), L = r.L, pa = 1 - r.pc - r.pcp, pu = 1 - r.po - r.pop, H = r.pw >= 0.5;
+    return { id: g.id, inicio: kickoff(g) ? kickoff(g).getTime() : 0, ml: { pick: H ? g.local : g.visita, p: Math.max(r.pw, 1 - r.pw) },
+      sp: ok(r.pc) ? { pick: r.pc >= pa ? g.local : g.visita, linea: r.pc >= pa ? -L.spread_line : L.spread_line, p: Math.max(r.pc, pa) } : null,
+      tot: ok(r.po) ? { pick: r.po >= pu ? "Over" : "Under", linea: L.total_line, p: Math.max(r.po, pu) } : null }; });
+  document.body.innerHTML = '<pre id="verif">' + btoa(JSON.stringify({ casa: S.casa, picks: out })) + "</pre>";
+}
 </script>
 <div id="az" class="az" hidden role="dialog" aria-modal="true" aria-labelledby="az-t"></div>
 </body>
