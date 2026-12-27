@@ -1,0 +1,260 @@
+{
+"id": "fanduel_2026-12-27T07:31:58Z_2026_16_NE_NYJ_42",
+"game_id": "2026_16_NE_NYJ",
+"ts": "2026-12-27T07:31:58Z",
+"props": {
+"2026_16_NE_NYJ|00-0041511|anytd": {
+"L": null,
+"oo": 430,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0040556|anytd": {
+"L": null,
+"oo": 650,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0036875|anytd": {
+"L": null,
+"oo": -125,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0039794|anytd": {
+"L": null,
+"oo": 155,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0038120|anytd": {
+"L": null,
+"oo": 155,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0037740|anytd": {
+"L": null,
+"oo": 190,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0033090|anytd": {
+"L": null,
+"oo": 340,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0033555|anytd": {
+"L": null,
+"oo": 360,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0040736|anytd": {
+"L": null,
+"oo": 420,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0041032|anytd": {
+"L": null,
+"oo": 450,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0037816|anytd": {
+"L": null,
+"oo": 500,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0038621|anytd": {
+"L": null,
+"oo": 650,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0039890|anytd": {
+"L": null,
+"oo": 370,
+"ou": null,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0030565|passing_tds": {
+"L": 1.5,
+"oo": 134,
+"ou": -176.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0030565|passing_yards": {
+"L": 211.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0039794|rushing_yards": {
+"L": 58.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0036875|rushing_yards": {
+"L": 66.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0041511|receptions": {
+"L": 2.5,
+"oo": 114,
+"ou": -152.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0038621|receptions": {
+"L": 2.5,
+"oo": -102,
+"ou": -130.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0038120|receptions": {
+"L": 2.5,
+"oo": 116,
+"ou": -154.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0039890|receptions": {
+"L": 2.5,
+"oo": 124,
+"ou": -166.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0033090|receptions": {
+"L": 3.5,
+"oo": 124,
+"ou": -166.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0036875|receptions": {
+"L": 2.5,
+"oo": -188,
+"ou": 140.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0037816|receptions": {
+"L": 2.5,
+"oo": 144,
+"ou": -194.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0041032|receptions": {
+"L": 2.5,
+"oo": 106,
+"ou": -140.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0038476|passing_tds": {
+"L": 1.5,
+"oo": 185,
+"ou": -250.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0033555|receptions": {
+"L": 3.5,
+"oo": 102,
+"ou": -136.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0040736|receptions": {
+"L": 2.5,
+"oo": -102,
+"ou": -130.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0038120|receiving_yards": {
+"L": 15.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0041511|receiving_yards": {
+"L": 25.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0038621|receiving_yards": {
+"L": 26.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0033090|receiving_yards": {
+"L": 32.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0039890|receiving_yards": {
+"L": 29.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0037816|receiving_yards": {
+"L": 24.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0036875|receiving_yards": {
+"L": 19.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0033555|receiving_yards": {
+"L": 31.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0041032|receiving_yards": {
+"L": 20.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0040736|receiving_yards": {
+"L": 20.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0037740|receiving_yards": {
+"L": 52.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0038476|passing_yards": {
+"L": 188.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0037740|receptions": {
+"L": 4.5,
+"oo": -118,
+"ou": -112.0,
+"edit": true
+},
+"2026_16_NE_NYJ|00-0038120|rushing_yards": {
+"L": 42.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+}
+},
+"faltan": []
+}

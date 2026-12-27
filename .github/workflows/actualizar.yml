@@ -60,6 +60,9 @@ jobs:
       - name: Verificar que el registro coincide con la página
         run: python verificar_registro.py web/modelo_nfl.html
 
+      - name: Registro de props con la proyección publicada (sin créditos)
+        run: python bajar_props.py --recalcula
+
       - name: Generar datos de equipos (pestaña Equipos)
         run: python generar_equipos.py --raw ../raw_players --salida web/equipos.json
 

@@ -18,6 +18,10 @@ import os
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression, RidgeCV
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 from .data import norm_team
 from .roles import F_C, F_T, rol
@@ -200,7 +204,33 @@ class _Promedio:
         return np.mean([m.predict_proba(X) for m in self.modelos], axis=0)
 
 
-def _fit(kind, X, y):
+class _Lineal:
+    """Regresión lineal regularizada (logística si es sí/no). Nunca proyecta por debajo de casi cero."""
+
+    def __init__(self, kind, X, y):
+        m = LogisticRegression(C=0.01, max_iter=500) if kind == "bin" else RidgeCV(alphas=[30, 100, 300, 1000, 3000])
+        self.m = make_pipeline(SimpleImputer(strategy="median", keep_empty_features=True), StandardScaler(), m).fit(X, y)
+
+    def predict(self, X):
+        return np.clip(self.m.predict(X), 0.05, None)
+
+    def predict_proba(self, X):
+        return self.m.predict_proba(X)
+
+
+def _fit(kind, X, y, grp=None):
+    """QB: modelo lineal. RB y WR/TE: promedio del lineal y los árboles.
+    Los árboles solos estaban sobreajustados: a un QB en racha lo proyectaban en 212 yardas y lanzaba 230.
+    Prueba 27-dic-2026 (2021-2026): yardas de pase 59.7 -> 57.6 de error medio; mejora en las 6 props de QB, y en
+    RB y WR/TE el promedio gana en 5 o 6 de 6 temporadas."""
+    if grp == "QB":
+        return _Lineal(kind, X, y)
+    if grp in ("RB", "WR"):
+        return _Promedio([_Lineal(kind, X, y), _arboles(kind, X, y)])
+    return _arboles(kind, X, y)
+
+
+def _arboles(kind, X, y):
     """Con más de 10,000 filas scikit-learn aparta una muestra al azar para saber cuándo parar, y la
     proyección cambiaba entre corridas (hasta 10 yardas). Se promedian 5 semillas fijas: en 2022-2026
     baja el error de WR/TE en las 5 temporadas y no empeora RB (prueba 26-dic-2026)."""
@@ -237,14 +267,14 @@ def fit_all(d, games, eval_seasons=(2022, 2023, 2024, 2025), verbose=True):
         parts = []
         for s in eval_seasons:  # walk-forward: entrena con temporadas anteriores
             tr, te = r[r.season < s], r[r.season == s]
-            m = _fit(kind, tr[feats], tr[stat])
+            m = _fit(kind, tr[feats], tr[stat], grp)
             parts.append(te.assign(pred=_pred(m, kind, te[feats])))
         o = pd.concat(parts)
         o["base"] = o[f"e4_{stat}"].fillna(o[stat].mean())
         rk = o.groupby(["game_id", "team"]).pred.rank(ascending=False, method="first")
         o["mkt"] = (rk <= TOP_N[grp]) & (o.pred >= MIN_MERCADO.get((grp, stat), 0))
         oos[(grp, stat)] = o[["pred", stat, "season", "base", "mkt"]].rename(columns={stat: "y"})
-        models[(grp, stat)] = (_fit(kind, r[feats], r[stat]), feats, kind)
+        models[(grp, stat)] = (_fit(kind, r[feats], r[stat], grp), feats, kind)
         base = o[f"e4_{stat}"].fillna(o[stat].mean())
         if kind == "bin":
             met = {"brier": float(np.mean((o.pred - o[stat]) ** 2)), "brier_base": float(np.mean((base - o[stat]) ** 2))}

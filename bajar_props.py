@@ -56,12 +56,15 @@ def tabla(J, gid, props):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("partidos", nargs="+")
+    ap.add_argument("partidos", nargs="*")
+    ap.add_argument("--recalcula", action="store_true", help="actualiza el registro con las proyecciones actuales, sin créditos")
     ap.add_argument("--json")
     a = ap.parse_args()
     g = load_games("data/games.csv")
     h = open("web/modelo_nfl.html", encoding="utf-8").read()
     D = json.JSONDecoder().raw_decode(h[h.index("const DATA =") + 12:].lstrip())[0]
+    if a.recalcula:
+        return recalcula(D, g)
     pend = g[g.home_score.isna()]
     ev = None
     for q in a.partidos:
@@ -81,14 +84,43 @@ def main():
         f = "data/props_lineas.csv"
         old = pd.read_csv(f) if os.path.exists(f) else pd.DataFrame()
         pd.concat([old, T], ignore_index=True).drop_duplicates(["game_id", "ts", "book", "stat", "jugador", "linea"], keep="last").to_csv(f, index=False)
-        F = T[(T.book == "fanduel") & T.proyeccion.notna()]
-        pr = {f"{r.game_id}|{x.player_id}|{x.stat}": {"L": None if x.stat == "anytd" else x.linea, "oo": x.over,
-              "ou": None if pd.isna(x.under) else x.under, "edit": True} for x in F.itertuples()}
-        ts = F.ts.max()
-        os.makedirs("data/semillas", exist_ok=True)
-        json.dump({"id": f"fanduel_{ts}_{q}_{len(pr)}", "game_id": r.game_id, "ts": ts, "props": pr, "faltan": []},
-                  open(f"data/semillas/{r.game_id}.semilla.json", "w"), indent=0)
-        print(r.game_id, len(T), "líneas ·", len(pr), "de FanDuel en la página")
+        guarda_semilla(T, r.game_id)
+
+
+def guarda_semilla(T, gid):
+    """Momios de FanDuel de un partido, para la página."""
+    F = T[(T.book == "fanduel") & T.proyeccion.notna()]
+    pr = {f"{gid}|{x.player_id}|{x.stat}": {"L": None if x.stat == "anytd" else x.linea, "oo": x.over,
+          "ou": None if pd.isna(x.under) else x.under, "edit": True} for x in F.itertuples()}
+    ts = F.ts.max()
+    os.makedirs("data/semillas", exist_ok=True)
+    json.dump({"id": f"fanduel_{ts}_{gid}_{len(pr)}", "game_id": gid, "ts": ts, "props": pr, "faltan": []},
+              open(f"data/semillas/{gid}.semilla.json", "w"), indent=0)
+    print(gid, len(T), "líneas ·", len(pr), "de FanDuel en la página")
+
+
+def recalcula(D, g, f="data/props_lineas.csv"):
+    """Vuelve a poner en el registro lo que proyecta la página actual, solo en partidos que no han empezado (sin créditos)."""
+    from nflmodel.registro import _inicio
+    if not os.path.exists(f):
+        return
+    T, now = pd.read_csv(f), pd.Timestamp.now("UTC")
+    ko = {r["game_id"]: _inicio(pd.Series(r)) for r in g[g.game_id.isin(set(T.game_id))].to_dict("records")}
+    P = {(gid, norm(p["nombre"])): (t, p) for gid, x in D["props"].items() for t, L in x.items() for p in L}
+    for i, x in T.iterrows():
+        if now >= ko[x.game_id]:
+            continue
+        t, p = P.get((x.game_id, norm(x.jugador)), (None, None))
+        e = next((q for q in p["props"] if q["stat"] == x.stat), None) if p else None
+        T.loc[i, ["player_id", "equipo", "proyeccion", "p_modelo"]] = [p["id"] if p else None, t, e["media"] if e else None,
+                                                                     round(p_over(e, x.linea), 4) if e else None]
+    T.to_csv(f, index=False)
+    for gid in ko:
+        if now < ko[gid]:
+            Z = T[T.game_id == gid]
+            guarda_semilla(Z.sort_values("ts").drop_duplicates(["book", "stat", "jugador"], keep="last"), gid)
+
+
 
 
 if __name__ == "__main__":
