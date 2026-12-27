@@ -1,0 +1,429 @@
+game_id,ts,book,stat,jugador,player_id,equipo,linea,over,under,p_justa,proyeccion,p_modelo,nota
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Kenneth Walker III,00-0038134,KC,0.5,-180,,,0.489,0.4659,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Christian McCaffrey,00-0033280,SF,0.5,-175,,,0.563,0.5304,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,George Kittle,00-0033288,SF,0.5,145,,,0.366,0.3783,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Travis Kelce,00-0030506,KC,0.5,180,,,0.284,0.2859,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Keenan Allen,00-0030279,SF,0.5,220,,,0.223,0.2185,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Rashee Rice,00-0039067,KC,0.5,295,,,0.219,0.2139,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Kaelon Black,00-0041052,SF,0.5,300,,,0.251,0.2598,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Josh Downs,00-0038997,KC,0.5,320,,,0.184,0.1759,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Jordan Watkins,,,0.5,320,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Demarcus Robinson,,,0.5,500,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,San Francisco 49ers D/ST,,,0.5,550,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Noah Gray,00-0036637,KC,0.5,600,,,0.115,0.1028,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Cyrus Allen,00-0040890,KC,0.5,600,,,0.122,0.1101,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Brock Purdy,00-0037834,SF,0.5,600,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Emmett Johnson,00-0041013,KC,0.5,650,,,0.266,0.2729,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Kansas City Chiefs D/ST,,,0.5,650,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Xavier Worthy,,,0.5,800,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Patrick Mahomes,00-0033873,KC,0.5,800,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Kyle Juszczyk,,,0.5,900,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Brandin Cooks,,,0.5,950,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Jacob Cowing,,,0.5,1200,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Luke Farrell,,,0.5,1700,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,James Jordan,,,0.5,2000,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Andrew Armstrong,,,0.5,2500,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Jake Briningstool,,,0.5,2500,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Brayden Willis,,,0.5,3000,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,anytd,Jaydn Ott,,,0.5,3500,,,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,passing_tds,Brock Purdy,00-0037834,SF,1.5,-135,106.0,0.542,1.644,0.5008,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,passing_tds,Patrick Mahomes,00-0033873,KC,1.5,105,-134.0,0.46,1.468,0.4722,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,passing_yards,Brock Purdy,00-0037834,SF,255.5,-112,-111.0,0.5011,238.403,0.3889,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,passing_yards,Patrick Mahomes,00-0033873,KC,243.5,-112,-112.0,0.5,241.21,0.4677,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,George Kittle,00-0033288,SF,64.5,-112,-112.0,0.5,48.137,0.2827,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Travis Kelce,00-0030506,KC,59.5,-110,-114.0,0.4958,54.18,0.394,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Keenan Allen,00-0030279,SF,43.5,-109,-115.0,0.4937,35.94,0.337,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Christian McCaffrey,00-0033280,SF,40.5,-112,-112.0,0.5,40.53,0.4098,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Rashee Rice,00-0039067,KC,37.5,-109,-115.0,0.4937,41.466,0.4762,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Josh Downs,00-0038997,KC,36.5,-111,-113.0,0.4979,33.94,0.4025,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Jordan Watkins,,,31.5,-111,-113.0,0.4979,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Demarcus Robinson,,,17.5,-112,-112.0,0.5,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Cyrus Allen,00-0040890,KC,17.5,-111,-113.0,0.4979,22.899,0.4704,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Kenneth Walker III,00-0038134,KC,16.5,-111,-113.0,0.4979,22.081,0.4883,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Noah Gray,00-0036637,KC,14.5,-112,-112.0,0.5,21.791,0.5051,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Xavier Worthy,,,12.5,-111,-113.0,0.4979,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Emmett Johnson,00-0041013,KC,9.5,-114,-110.0,0.5042,15.322,0.5703,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Brandin Cooks,,,7.5,-111,-113.0,0.4979,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receiving_yards,Kyle Juszczyk,,,7.5,-111,-113.0,0.4979,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,George Kittle,00-0033288,SF,5.5,106,-136.0,0.4572,3.995,0.2492,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Travis Kelce,00-0030506,KC,5.5,120,-153.0,0.4291,4.76,0.366,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Christian McCaffrey,00-0033280,SF,4.5,111,-142.0,0.4468,4.825,0.4998,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Keenan Allen,00-0030279,SF,4.5,118,-151.0,0.4326,3.577,0.2942,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Rashee Rice,00-0039067,KC,3.5,-121,-105.0,0.5167,4.18,0.5846,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Josh Downs,00-0038997,KC,3.5,117,-150.0,0.4344,2.994,0.3457,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Kenneth Walker III,00-0038134,KC,2.5,-146,114.0,0.5595,2.962,0.529,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Jordan Watkins,,,2.5,104,-132.0,0.4628,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Noah Gray,00-0036637,KC,1.5,-152,119.0,0.5691,2.139,0.5668,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Demarcus Robinson,,,1.5,-116,-109.0,0.5073,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Cyrus Allen,00-0040890,KC,1.5,-107,-119.0,0.4875,1.718,0.4698,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Emmett Johnson,00-0041013,KC,1.5,120,-153.0,0.4291,2.377,0.6511,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Xavier Worthy,,,1.5,123,-157.0,0.4233,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Kyle Juszczyk,,,1.5,158,-203.0,0.3665,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,receptions,Brandin Cooks,,,0.5,-215,166.0,0.6448,,,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,rushing_yards,Kenneth Walker III,00-0038134,KC,79.5,-114,-110.0,0.5042,78.925,0.419,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,rushing_yards,Christian McCaffrey,00-0033280,SF,58.5,-113,-111.0,0.5021,56.804,0.4975,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,rushing_yards,Kaelon Black,00-0041052,SF,28.5,-108,-116.0,0.4916,28.229,0.383,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,rushing_yards,Brock Purdy,00-0037834,SF,17.5,-108,-116.0,0.4916,27.487,0.6038,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,rushing_yards,Patrick Mahomes,00-0033873,KC,12.5,-113,-111.0,0.5021,17.713,0.4966,
+2026_16_SF_KC,2026-12-27T06:26:55Z,draftkings,rushing_yards,Emmett Johnson,00-0041013,KC,11.5,-111,-113.0,0.4979,37.455,0.8362,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Kenneth Walker III,00-0038134,KC,0.5,-180,,,0.489,0.4659,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Christian McCaffrey,00-0033280,SF,0.5,-175,,,0.563,0.5304,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,George Kittle,00-0033288,SF,0.5,140,,,0.366,0.3783,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Travis Kelce,00-0030506,KC,0.5,180,,,0.284,0.2859,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Keenan Allen,00-0030279,SF,0.5,210,,,0.223,0.2185,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Josh Downs,00-0038997,KC,0.5,310,,,0.184,0.1759,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Rashee Rice,00-0039067,KC,0.5,320,,,0.219,0.2139,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Jordan Watkins,,,0.5,320,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Kaelon Black,00-0041052,SF,0.5,340,,,0.251,0.2598,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Demarcus Robinson,,,0.5,420,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Noah Gray,00-0036637,KC,0.5,550,,,0.115,0.1028,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Brock Purdy,00-0037834,SF,0.5,600,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Cyrus Allen,00-0040890,KC,0.5,600,,,0.122,0.1101,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Xavier Worthy,,,0.5,700,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Emmett Johnson,00-0041013,KC,0.5,700,,,0.266,0.2729,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Patrick Mahomes,00-0033873,KC,0.5,750,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Kansas City Chiefs Defense,,,0.5,800,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Brandin Cooks,,,0.5,900,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,San Francisco 49ers Defense,,,0.5,1000,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Kyle Juszczyk,,,0.5,1000,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Jacob Cowing,,,0.5,1100,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Jake Briningstool,,,0.5,1800,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Luke Farrell,,,0.5,1900,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Andrew Armstrong,,,0.5,2200,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,James Jordan,,,0.5,3500,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Brayden Willis,,,0.5,4000,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,anytd,Jaydn Ott,,,0.5,4500,,,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,passing_tds,Brock Purdy,00-0037834,SF,1.5,-130,100.0,0.5306,1.644,0.5008,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,passing_tds,Patrick Mahomes,00-0033873,KC,1.5,110,-144.0,0.4466,1.468,0.4722,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,passing_yards,Brock Purdy,00-0037834,SF,255.5,-113,-113.0,0.5,238.403,0.3889,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,passing_yards,Patrick Mahomes,00-0033873,KC,242.5,-113,-113.0,0.5,241.21,0.4738,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,George Kittle,00-0033288,SF,65.5,-113,-113.0,0.5,48.137,0.2755,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Christian McCaffrey,00-0033280,SF,42.5,-113,-113.0,0.5,40.53,0.3822,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Kenneth Walker III,00-0038134,KC,16.5,-113,-113.0,0.5,22.081,0.4883,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Jordan Watkins,,,31.5,-113,-113.0,0.5,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Emmett Johnson,00-0041013,KC,8.5,-120,-106.0,0.5146,15.322,0.5976,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Keenan Allen,00-0030279,SF,43.5,-113,-113.0,0.5,35.94,0.337,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Xavier Worthy,,,12.5,-106,-120.0,0.4854,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Travis Kelce,00-0030506,KC,58.5,-113,-113.0,0.5,54.18,0.4041,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Cyrus Allen,00-0040890,KC,17.5,-113,-113.0,0.5,22.899,0.4704,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Noah Gray,00-0036637,KC,14.5,-113,-113.0,0.5,21.791,0.5051,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Rashee Rice,00-0039067,KC,37.5,-113,-113.0,0.5,41.466,0.4762,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Brandin Cooks,,,8.5,-113,-113.0,0.5,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Josh Downs,00-0038997,KC,36.5,-113,-113.0,0.5,33.94,0.4025,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Demarcus Robinson,,,19.5,-113,-113.0,0.5,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receiving_yards,Kyle Juszczyk,,,6.5,-113,-113.0,0.5,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,George Kittle,00-0033288,SF,5.5,-114,-114.0,0.5,3.995,0.2492,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Christian McCaffrey,00-0033280,SF,4.5,120,-160.0,0.4248,4.825,0.4998,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Jordan Watkins,,,2.5,-102,-130.0,0.4718,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Xavier Worthy,,,1.5,140,-188.0,0.3896,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Kenneth Walker III,00-0038134,KC,2.5,-140,106.0,0.5458,2.962,0.529,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Emmett Johnson,00-0041013,KC,1.5,118,-158.0,0.4283,2.377,0.6511,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Keenan Allen,00-0030279,SF,4.5,112,-148.0,0.4415,3.577,0.2942,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Travis Kelce,00-0030506,KC,5.5,134,-180.0,0.3993,4.76,0.366,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Cyrus Allen,00-0040890,KC,1.5,-108,-122.0,0.4858,1.718,0.4698,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Brandin Cooks,,,1.5,178,-245.0,0.3362,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Noah Gray,00-0036637,KC,1.5,-138,104.0,0.5419,2.139,0.5668,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Demarcus Robinson,,,1.5,-130,-102.0,0.5282,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Josh Downs,00-0038997,KC,3.5,120,-160.0,0.4248,2.994,0.3457,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Rashee Rice,00-0039067,KC,3.5,-118,-112.0,0.5061,4.18,0.5846,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,receptions,Kyle Juszczyk,,,1.5,152,-205.0,0.3712,,,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,rushing_yards,Kenneth Walker III,00-0038134,KC,80.5,-113,-113.0,0.5,78.925,0.4082,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,rushing_yards,Patrick Mahomes,00-0033873,KC,11.5,-113,-113.0,0.5,17.713,0.538,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,rushing_yards,Kaelon Black,00-0041052,SF,27.5,-113,-113.0,0.5,28.229,0.4007,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,rushing_yards,Christian McCaffrey,00-0033280,SF,58.5,-113,-113.0,0.5,56.804,0.4975,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,rushing_yards,Brock Purdy,00-0037834,SF,17.5,-113,-113.0,0.5,27.487,0.6038,
+2026_16_SF_KC,2026-12-27T06:29:47Z,fanduel,rushing_yards,Emmett Johnson,00-0041013,KC,9.5,-113,-113.0,0.5,37.455,0.8566,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Travis Kelce,00-0030506,KC,0.5,180,,,0.284,0.2859,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Jake Briningstool,,,0.5,1700,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Jaydn Ott,,,0.5,2900,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Kenneth Walker III,00-0038134,KC,0.5,-200,,,0.489,0.4659,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Andrew Armstrong,,,0.5,1900,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Cyrus Allen,00-0040890,KC,0.5,550,,,0.122,0.1101,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Emmett Johnson,00-0041013,KC,0.5,550,,,0.266,0.2729,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Patrick Mahomes,00-0033873,KC,0.5,700,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Noah Gray,00-0036637,KC,0.5,550,,,0.115,0.1028,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Xavier Worthy,,,0.5,700,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Rashee Rice,00-0039067,KC,0.5,290,,,0.219,0.2139,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Josh Downs,00-0038997,KC,0.5,280,,,0.184,0.1759,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,George Kittle,00-0033288,SF,0.5,120,,,0.366,0.3783,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Brayden Willis,,,0.5,2900,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Kyle Juszczyk,,,0.5,900,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Luke Farrell,,,0.5,1300,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Jordan Watkins,,,0.5,300,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Demarcus Robinson,,,0.5,400,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,James Jordan,,,0.5,1900,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Brock Purdy,00-0037834,SF,0.5,550,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Kaelon Black,00-0041052,SF,0.5,300,,,0.251,0.2598,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Christian McCaffrey,00-0033280,SF,0.5,-200,,,0.563,0.5304,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Keenan Allen,00-0030279,SF,0.5,190,,,0.223,0.2185,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Brandin Cooks,,,0.5,900,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,anytd,Jacob Cowing,,,0.5,1100,,,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,passing_tds,Brock Purdy,00-0037834,SF,1.5,-135,104.0,0.5396,1.644,0.5008,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,passing_tds,Patrick Mahomes,00-0033873,KC,1.5,107,-139.0,0.4537,1.468,0.4722,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,passing_yards,Patrick Mahomes,00-0033873,KC,243.5,-115,-112.0,0.5031,241.21,0.4677,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,passing_yards,Brock Purdy,00-0037834,SF,255.5,-114,-114.0,0.5,238.403,0.3889,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Xavier Worthy,,,12.5,-111,-116.0,0.4948,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Kenneth Walker III,00-0038134,KC,16.5,-114,-114.0,0.5,22.081,0.4883,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Cyrus Allen,00-0040890,KC,17.5,-112,-115.0,0.4969,22.899,0.4704,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Josh Downs,00-0038997,KC,36.5,-114,-114.0,0.5,33.94,0.4025,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Travis Kelce,00-0030506,KC,58.5,-114,-114.0,0.5,54.18,0.4041,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Noah Gray,00-0036637,KC,14.5,-112,-115.0,0.4969,21.791,0.5051,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Rashee Rice,00-0039067,KC,37.5,-112,-115.0,0.4969,41.466,0.4762,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,George Kittle,00-0033288,SF,65.5,-114,-114.0,0.5,48.137,0.2755,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Christian McCaffrey,00-0033280,SF,40.5,-112,-115.0,0.4969,40.53,0.4098,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Keenan Allen,00-0030279,SF,44.5,-114,-114.0,0.5,35.94,0.3252,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Brandin Cooks,,,8.5,-108,-120.0,0.4877,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Demarcus Robinson,,,19.5,-114,-114.0,0.5,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Jordan Watkins,,,31.5,-115,-112.0,0.5031,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,receiving_yards,Emmett Johnson,00-0041013,KC,9.5,-115,-112.0,0.5031,15.322,0.5703,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Xavier Worthy,,,1.5,128,-167.0,0.4122,,,
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Cyrus Allen,00-0040890,KC,1.5,-106,-122.0,0.4836,1.718,0.4698,
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Emmett Johnson,00-0041013,KC,1.5,120,-156.0,0.4272,2.377,0.6511,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Kenneth Walker III,00-0038134,KC,2.5,-145,111.0,0.5553,2.962,0.529,
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Rashee Rice,00-0039067,KC,3.5,-118,-110.0,0.5082,4.18,0.5846,
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Christian McCaffrey,00-0033280,SF,4.5,109,-141.0,0.4499,4.825,0.4998,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Josh Downs,00-0038997,KC,3.5,118,-154.0,0.4307,2.994,0.3457,
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Travis Kelce,00-0030506,KC,5.5,130,-169.0,0.409,4.76,0.366,
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,George Kittle,00-0033288,SF,5.5,-103,-125.0,0.4773,3.995,0.2492,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Noah Gray,00-0036637,KC,1.5,-149,115.0,0.5627,2.139,0.5668,
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Keenan Allen,00-0030279,SF,4.5,100,-130.0,0.4694,3.577,0.2942,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Jordan Watkins,,,2.5,103,-133.0,0.4632,,,
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Demarcus Robinson,,,1.5,-128,-101.0,0.5277,,,
+2026_16_SF_KC,2026-12-27T06:27:19Z,betonlineag,receptions,Brandin Cooks,,,1.5,182,-244.0,0.3333,,,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,rushing_yards,Patrick Mahomes,00-0033873,KC,11.5,-115,-112.0,0.5031,17.713,0.538,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,rushing_yards,Christian McCaffrey,00-0033280,SF,58.5,-114,-114.0,0.5,56.804,0.4975,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,rushing_yards,Kenneth Walker III,00-0038134,KC,79.5,-115,-112.0,0.5031,78.925,0.419,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,rushing_yards,Brock Purdy,00-0037834,SF,17.5,-111,-116.0,0.4948,27.487,0.6038,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,rushing_yards,Kaelon Black,00-0041052,SF,28.5,-109,-119.0,0.4897,28.229,0.383,
+2026_16_SF_KC,2026-12-27T06:28:33Z,betonlineag,rushing_yards,Emmett Johnson,00-0041013,KC,9.5,-114,-114.0,0.5,37.455,0.8566,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Brandin Cooks,,,0.5,700,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Emmett Johnson,00-0041013,KC,0.5,600,,,0.266,0.2729,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,George Kittle,00-0033288,SF,0.5,128,,,0.366,0.3783,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Kyle Juszczyk,,,0.5,750,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Travis Kelce,00-0030506,KC,0.5,160,,,0.284,0.2859,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Josh Downs,00-0038997,KC,0.5,250,,,0.184,0.1759,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Kaelon Black,00-0041052,SF,0.5,285,,,0.251,0.2598,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Xavier Worthy,,,0.5,550,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Rashee Rice,00-0039067,KC,0.5,225,,,0.219,0.2139,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Andrew Armstrong,,,0.5,1300,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,James Jordan,,,0.5,2800,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Cyrus Allen,00-0040890,KC,0.5,540,,,0.122,0.1101,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Christian McCaffrey,00-0033280,SF,0.5,-182,,,0.563,0.5304,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Keenan Allen,00-0030279,SF,0.5,185,,,0.223,0.2185,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Brayden Willis,,,0.5,2500,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Noah Gray,00-0036637,KC,0.5,475,,,0.115,0.1028,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Jacob Cowing,,,0.5,750,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Luke Farrell,,,0.5,1200,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Patrick Mahomes,00-0033873,KC,0.5,575,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Jake Briningstool,,,0.5,1600,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Jordan Watkins,,,0.5,290,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Jaydn Ott,,,0.5,1500,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Kenneth Walker III,00-0038134,KC,0.5,-200,,,0.489,0.4659,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Demarcus Robinson,,,0.5,375,,,,,
+2026_16_SF_KC,2026-12-27T06:29:18Z,betrivers,anytd,Brock Purdy,00-0037834,SF,0.5,600,,,,,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,passing_tds,Patrick Mahomes,00-0033873,KC,1.5,115,-152.0,0.4354,1.468,0.4722,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,passing_tds,Brock Purdy,00-0037834,SF,1.5,-129,-104.0,0.5249,1.644,0.5008,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,passing_yards,Brock Purdy,00-0037834,SF,252.5,-115,-115.0,0.5,238.403,0.4051,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,passing_yards,Patrick Mahomes,00-0033873,KC,239.5,-115,-115.0,0.5,241.21,0.4922,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receiving_yards,George Kittle,00-0033288,SF,67.5,-115,-115.0,0.5,48.137,0.2605,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receiving_yards,Josh Downs,00-0038997,KC,37.5,-115,-115.0,0.5,33.94,0.3918,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receiving_yards,Keenan Allen,00-0030279,SF,42.5,-117,-114.0,0.503,35.94,0.3514,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receiving_yards,Noah Gray,00-0036637,KC,15.5,-117,-113.0,0.504,21.791,0.4837,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receiving_yards,Travis Kelce,00-0030506,KC,60.5,-115,-115.0,0.5,54.18,0.383,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receiving_yards,Rashee Rice,00-0039067,KC,38.5,-115,-115.0,0.5,41.466,0.4622,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receiving_yards,Christian McCaffrey,00-0033280,SF,41.5,-115,-115.0,0.5,40.53,0.3949,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receiving_yards,Cyrus Allen,00-0040890,KC,17.5,-113,-118.0,0.495,22.899,0.4704,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receiving_yards,Kenneth Walker III,00-0038134,KC,15.5,-115,-115.0,0.5,22.081,0.5138,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receptions,Travis Kelce,00-0030506,KC,5.5,120,,,4.76,0.366,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receptions,Josh Downs,00-0038997,KC,3.5,114,,,2.994,0.3457,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receptions,George Kittle,00-0033288,SF,5.5,-103,,,3.995,0.2492,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receptions,Keenan Allen,00-0030279,SF,4.5,112,,,3.577,0.2942,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receptions,Christian McCaffrey,00-0033280,SF,4.5,107,,,4.825,0.4998,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receptions,Kenneth Walker III,00-0038134,KC,2.5,-141,,,2.962,0.529,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receptions,Noah Gray,00-0036637,KC,1.5,-175,,,2.139,0.5668,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receptions,Cyrus Allen,00-0040890,KC,1.5,-109,,,1.718,0.4698,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,receptions,Rashee Rice,00-0039067,KC,3.5,-132,,,4.18,0.5846,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,rushing_yards,Patrick Mahomes,00-0033873,KC,11.5,-112,-120.0,0.492,17.713,0.538,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,rushing_yards,Christian McCaffrey,00-0033280,SF,52.5,-118,-113.0,0.505,56.804,0.5495,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,rushing_yards,Emmett Johnson,00-0041013,KC,10.5,-110,-120.0,0.4899,37.455,0.8475,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,rushing_yards,Brock Purdy,00-0037834,SF,15.5,-114,-117.0,0.497,27.487,0.6397,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,rushing_yards,Kaelon Black,00-0041052,SF,26.5,-117,-114.0,0.503,28.229,0.4108,
+2026_16_SF_KC,2026-12-27T06:29:17Z,betrivers,rushing_yards,Kenneth Walker III,00-0038134,KC,79.5,-115,-114.0,0.501,78.925,0.419,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Demarcus Robinson,,,0.5,475,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Xavier Worthy,,,0.5,700,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Emmett Johnson,00-0041013,KC,0.5,450,,,0.266,0.2729,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Cyrus Allen,00-0040890,KC,0.5,550,,,0.122,0.1101,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Rashee Rice,00-0039067,KC,0.5,320,,,0.219,0.2139,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Travis Kelce,00-0030506,KC,0.5,155,,,0.284,0.2859,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Josh Downs,00-0038997,KC,0.5,333,,,0.184,0.1759,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Kaelon Black,00-0041052,SF,0.5,310,,,0.251,0.2598,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Kenneth Walker III,00-0038134,KC,0.5,-160,,,0.489,0.4659,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,George Kittle,00-0033288,SF,0.5,125,,,0.366,0.3783,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Christian McCaffrey,00-0033280,SF,0.5,-160,,,0.563,0.5304,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Brock Purdy,00-0037834,SF,0.5,450,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Luke Farrell,,,0.5,1600,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Noah Gray,00-0036637,KC,0.5,625,,,0.115,0.1028,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Patrick Mahomes,00-0033873,KC,0.5,700,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Keenan Allen,00-0030279,SF,0.5,225,,,0.223,0.2185,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Jordan Watkins,,,0.5,375,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Kyle Juszczyk,,,0.5,900,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Kansas City Chiefs D/ST,,,0.5,525,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,San Francisco 49ers D/ST,,,0.5,550,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Andrew Armstrong,,,0.5,2800,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Jake Briningstool,,,0.5,2200,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Brayden Willis,,,0.5,4000,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Jaydn Ott,,,0.5,3500,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Jacob Cowing,,,0.5,1100,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,Brandin Cooks,,,0.5,1250,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,anytd,James Jordan,,,0.5,2200,,,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,passing_tds,Patrick Mahomes,00-0033873,KC,1.5,-105,-130.0,0.4754,1.468,0.4722,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,passing_tds,Brock Purdy,00-0037834,SF,1.5,-135,100.0,0.5347,1.644,0.5008,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,passing_yards,Brock Purdy,00-0037834,SF,252.5,-115,-115.0,0.5,238.403,0.4051,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,passing_yards,Patrick Mahomes,00-0033873,KC,244.5,-115,-115.0,0.5,241.21,0.4625,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receiving_yards,Xavier Worthy,,,11.5,-120,-110.0,0.5101,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receiving_yards,Travis Kelce,00-0030506,KC,57.5,-115,-115.0,0.5,54.18,0.4142,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receiving_yards,Josh Downs,00-0038997,KC,36.5,-115,-115.0,0.5,33.94,0.4025,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receiving_yards,Noah Gray,00-0036637,KC,15.5,105,-140.0,0.4554,21.791,0.4837,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receiving_yards,Christian McCaffrey,00-0033280,SF,40.5,-115,-115.0,0.5,40.53,0.4098,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receiving_yards,Rashee Rice,00-0039067,KC,37.5,-115,-115.0,0.5,41.466,0.4762,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receiving_yards,Demarcus Robinson,,,19.5,-115,-115.0,0.5,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receiving_yards,Kenneth Walker III,00-0038134,KC,18.5,-115,-115.0,0.5,22.081,0.4605,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receiving_yards,Jordan Watkins,,,30.5,-135,100.0,0.5347,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receiving_yards,Keenan Allen,00-0030279,SF,43.5,-115,-115.0,0.5,35.94,0.337,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receiving_yards,George Kittle,00-0033288,SF,67.5,-115,-115.0,0.5,48.137,0.2605,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receiving_yards,Cyrus Allen,00-0040890,KC,17.5,-115,-115.0,0.5,22.899,0.4704,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receptions,Xavier Worthy,,,1.5,125,-165.0,0.4165,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receptions,Josh Downs,00-0038997,KC,3.5,110,-150.0,0.4425,2.994,0.3457,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receptions,Noah Gray,00-0036637,KC,1.5,-155,115.0,0.5665,2.139,0.5668,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receptions,Travis Kelce,00-0030506,KC,5.5,130,-175.0,0.4059,4.76,0.366,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receptions,Rashee Rice,00-0039067,KC,3.5,-118,-111.0,0.5071,4.18,0.5846,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receptions,Kenneth Walker III,00-0038134,KC,2.5,-135,100.0,0.5347,2.962,0.529,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receptions,Cyrus Allen,00-0040890,KC,1.5,-105,-125.0,0.4797,1.718,0.4698,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receptions,George Kittle,00-0033288,SF,5.5,-105,-125.0,0.4797,3.995,0.2492,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receptions,Keenan Allen,00-0030279,SF,4.5,100,-135.0,0.4653,3.577,0.2942,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receptions,Demarcus Robinson,,,1.5,-150,110.0,0.5575,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,receptions,Jordan Watkins,,,2.5,105,-145.0,0.4518,,,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,rushing_yards,Patrick Mahomes,00-0033873,KC,10.5,-115,-115.0,0.5,17.713,0.5575,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,rushing_yards,Brock Purdy,00-0037834,SF,16.5,-115,-115.0,0.5,27.487,0.6217,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,rushing_yards,Kaelon Black,00-0041052,SF,28.5,-110,-120.0,0.4899,28.229,0.383,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,rushing_yards,Kenneth Walker III,00-0038134,KC,76.5,-115,-115.0,0.5,78.925,0.445,
+2026_16_SF_KC,2026-12-27T06:29:51Z,betmgm,rushing_yards,Christian McCaffrey,00-0033280,SF,56.5,-115,-115.0,0.5,56.804,0.5129,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,George Kittle,00-0033288,SF,0.5,145,,,0.366,0.3783,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Brandin Cooks,,,0.5,900,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Kyle Juszczyk,,,0.5,900,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Keenan Allen,00-0030279,SF,0.5,220,,,0.223,0.2185,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Brock Purdy,00-0037834,SF,0.5,600,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Demarcus Robinson,,,0.5,500,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Luke Farrell,,,0.5,1700,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Jordan Watkins,,,0.5,320,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Kaelon Black,00-0041052,SF,0.5,300,,,0.251,0.2598,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Jacob Cowing,,,0.5,1200,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Brayden Willis,,,0.5,2800,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Christian McCaffrey,00-0033280,SF,0.5,-176,,,0.563,0.5304,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,San Francisco 49ers Defense,,,0.5,525,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Jaydn Ott,,,0.5,3300,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Patrick Mahomes,00-0033873,KC,0.5,800,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Jake Briningstool,,,0.5,2500,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Noah Gray,00-0036637,KC,0.5,600,,,0.115,0.1028,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Cyrus Allen,00-0040890,KC,0.5,600,,,0.122,0.1101,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Emmett Johnson,00-0041013,KC,0.5,625,,,0.266,0.2729,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Andrew Armstrong,,,0.5,2500,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Travis Kelce,00-0030506,KC,0.5,180,,,0.284,0.2859,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Josh Downs,00-0038997,KC,0.5,320,,,0.184,0.1759,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Kenneth Walker III,00-0038134,KC,0.5,-182,,,0.489,0.4659,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Rashee Rice,00-0039067,KC,0.5,295,,,0.219,0.2139,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Xavier Worthy,,,0.5,800,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,Kansas City Chiefs Defense,,,0.5,625,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,anytd,James Jordan,,,0.5,2000,,,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_tds,Brock Purdy,00-0037834,SF,1.5,-135,105.0,0.5408,1.644,0.5008,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_tds,Patrick Mahomes,00-0033873,KC,1.5,105,-135.0,0.4592,1.468,0.4722,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Brock Purdy,00-0037834,SF,225.5,-250,185.0,0.6706,238.403,0.5595,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Brock Purdy,00-0037834,SF,235.5,-190,145.0,0.6161,238.403,0.5045,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Brock Purdy,00-0037834,SF,245.5,-145,110.0,0.5541,238.403,0.4464,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Brock Purdy,00-0037834,SF,255.5,-115,-115.0,0.5,238.403,0.3889,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Brock Purdy,00-0037834,SF,265.5,110,-145.0,0.4459,238.403,0.3417,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Brock Purdy,00-0037834,SF,275.5,140,-185.0,0.3909,238.403,0.2858,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Brock Purdy,00-0037834,SF,285.5,170,-230.0,0.347,238.403,0.2456,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Patrick Mahomes,00-0033873,KC,213.5,-250,185.0,0.6706,241.21,0.6262,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Patrick Mahomes,00-0033873,KC,223.5,-190,145.0,0.6161,241.21,0.5823,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Patrick Mahomes,00-0033873,KC,233.5,-145,110.0,0.5541,241.21,0.5236,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Patrick Mahomes,00-0033873,KC,243.5,-115,-115.0,0.5,241.21,0.4677,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Patrick Mahomes,00-0033873,KC,253.5,110,-145.0,0.4459,241.21,0.4112,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Patrick Mahomes,00-0033873,KC,263.5,140,-185.0,0.3909,241.21,0.3613,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,passing_yards,Patrick Mahomes,00-0033873,KC,273.5,170,-230.0,0.347,241.21,0.3112,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Brandin Cooks,,,7.5,-115,-115.0,0.5,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Christian McCaffrey,00-0033280,SF,30.5,-215,160.0,0.6396,40.53,0.5542,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Christian McCaffrey,00-0033280,SF,35.5,-150,115.0,0.5633,40.53,0.4733,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Christian McCaffrey,00-0033280,SF,40.5,-115,-115.0,0.5,40.53,0.4098,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Christian McCaffrey,00-0033280,SF,45.5,115,-150.0,0.4367,40.53,0.3265,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Christian McCaffrey,00-0033280,SF,50.5,145,-190.0,0.3839,40.53,0.2927,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Cyrus Allen,00-0040890,KC,17.5,-115,-115.0,0.5,22.899,0.4704,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Demarcus Robinson,,,17.5,-115,-115.0,0.5,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Emmett Johnson,00-0041013,KC,9.5,-115,-115.0,0.5,15.322,0.5703,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,George Kittle,00-0033288,SF,54.5,-180,135.0,0.6017,48.137,0.3629,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,George Kittle,00-0033288,SF,59.5,-145,110.0,0.5541,48.137,0.3219,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,George Kittle,00-0033288,SF,64.5,-115,-115.0,0.5,48.137,0.2827,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,George Kittle,00-0033288,SF,69.5,110,-145.0,0.4459,48.137,0.2456,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,George Kittle,00-0033288,SF,74.5,130,-170.0,0.4085,48.137,0.2061,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Jordan Watkins,,,21.5,-240,175.0,0.66,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Jordan Watkins,,,26.5,-160,120.0,0.5752,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Jordan Watkins,,,31.5,-115,-115.0,0.5,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Jordan Watkins,,,36.5,115,-150.0,0.4367,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Jordan Watkins,,,41.5,155,-210.0,0.3666,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Josh Downs,00-0038997,KC,26.5,-220,165.0,0.6456,33.94,0.5288,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Josh Downs,00-0038997,KC,31.5,-160,120.0,0.5752,33.94,0.4612,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Josh Downs,00-0038997,KC,36.5,-115,-115.0,0.5,33.94,0.4025,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Josh Downs,00-0038997,KC,41.5,115,-150.0,0.4367,33.94,0.3342,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Josh Downs,00-0038997,KC,46.5,150,-200.0,0.375,33.94,0.2739,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Keenan Allen,00-0030279,SF,33.5,-200,150.0,0.625,35.94,0.46,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Keenan Allen,00-0030279,SF,38.5,-145,110.0,0.5541,35.94,0.3997,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Keenan Allen,00-0030279,SF,43.5,-110,-120.0,0.4899,35.94,0.337,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Keenan Allen,00-0030279,SF,48.5,115,-150.0,0.4367,35.94,0.2772,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Keenan Allen,00-0030279,SF,53.5,150,-200.0,0.375,35.94,0.2395,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Kenneth Walker III,00-0038134,KC,16.5,-115,-115.0,0.5,22.081,0.4883,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Kyle Juszczyk,,,7.5,-115,-115.0,0.5,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Noah Gray,00-0036637,KC,14.5,-115,-115.0,0.5,21.791,0.5051,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Rashee Rice,00-0039067,KC,27.5,-210,155.0,0.6334,41.466,0.611,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Rashee Rice,00-0039067,KC,32.5,-150,115.0,0.5633,41.466,0.5454,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Rashee Rice,00-0039067,KC,37.5,-110,-120.0,0.4899,41.466,0.4762,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Rashee Rice,00-0039067,KC,42.5,120,-160.0,0.4248,41.466,0.4121,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Rashee Rice,00-0039067,KC,47.5,155,-210.0,0.3666,41.466,0.3616,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Travis Kelce,00-0030506,KC,49.5,-185,140.0,0.6091,54.18,0.5055,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Travis Kelce,00-0030506,KC,54.5,-145,110.0,0.5541,54.18,0.453,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Travis Kelce,00-0030506,KC,59.5,-115,-115.0,0.5,54.18,0.394,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Travis Kelce,00-0030506,KC,64.5,110,-145.0,0.4459,54.18,0.3503,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Travis Kelce,00-0030506,KC,69.5,135,-180.0,0.3983,54.18,0.3115,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receiving_yards,Xavier Worthy,,,12.5,-115,-115.0,0.5,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Brandin Cooks,,,0.5,-220,165.0,0.6456,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Christian McCaffrey,00-0033280,SF,4.5,110,-145.0,0.4459,4.825,0.4998,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Cyrus Allen,00-0040890,KC,1.5,-110,-120.0,0.4899,1.718,0.4698,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Demarcus Robinson,,,1.5,-120,-110.0,0.5101,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Emmett Johnson,00-0041013,KC,1.5,120,-160.0,0.4248,2.377,0.6511,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,George Kittle,00-0033288,SF,5.5,105,-135.0,0.4592,3.995,0.2492,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Jordan Watkins,,,2.5,105,-135.0,0.4592,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Josh Downs,00-0038997,KC,3.5,115,-150.0,0.4367,2.994,0.3457,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Keenan Allen,00-0030279,SF,4.5,115,-150.0,0.4367,3.577,0.2942,sin Mike Evans ni Deebo Samuel: el modelo no le suma suficientes pases
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Kenneth Walker III,00-0038134,KC,2.5,-150,115.0,0.5633,2.962,0.529,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Kyle Juszczyk,,,1.5,155,-210.0,0.3666,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Noah Gray,00-0036637,KC,1.5,-160,120.0,0.5752,2.139,0.5668,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Rashee Rice,00-0039067,KC,3.5,-125,-105.0,0.5203,4.18,0.5846,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Travis Kelce,00-0030506,KC,5.5,120,-160.0,0.4248,4.76,0.366,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,receptions,Xavier Worthy,,,1.5,120,-160.0,0.4248,,,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Brock Purdy,00-0037834,SF,17.5,-110,-120.0,0.4899,27.487,0.6038,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Christian McCaffrey,00-0033280,SF,48.5,-210,155.0,0.6334,56.804,0.594,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Christian McCaffrey,00-0033280,SF,53.5,-150,115.0,0.5633,56.804,0.5351,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Christian McCaffrey,00-0033280,SF,58.5,-115,-115.0,0.5,56.804,0.4975,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Christian McCaffrey,00-0033280,SF,63.5,115,-150.0,0.4367,56.804,0.4382,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Christian McCaffrey,00-0033280,SF,68.5,145,-190.0,0.3839,56.804,0.3766,sin Mike Evans ni Deebo Samuel: puede recibir más pases de lo proyectado
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Emmett Johnson,00-0041013,KC,11.5,-115,-115.0,0.5,37.455,0.8362,volvió Kenneth Walker III: la proyección incluye partidos en que Johnson fue titular
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Kaelon Black,00-0041052,SF,18.5,-280,205.0,0.6921,28.229,0.5296,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Kaelon Black,00-0041052,SF,23.5,-170,130.0,0.5915,28.229,0.4545,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Kaelon Black,00-0041052,SF,28.5,-110,-120.0,0.4899,28.229,0.383,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Kaelon Black,00-0041052,SF,33.5,130,-170.0,0.4085,28.229,0.318,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Kaelon Black,00-0041052,SF,38.5,185,-250.0,0.3294,28.229,0.265,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Kenneth Walker III,00-0038134,KC,59.5,-350,245.0,0.7285,78.925,0.6026,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Kenneth Walker III,00-0038134,KC,69.5,-190,145.0,0.6161,78.925,0.5088,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Kenneth Walker III,00-0038134,KC,79.5,-115,-115.0,0.5,78.925,0.419,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Kenneth Walker III,00-0038134,KC,89.5,135,-180.0,0.3983,78.925,0.3373,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Kenneth Walker III,00-0038134,KC,99.5,210,-290.0,0.3026,78.925,0.2471,
+2026_16_SF_KC,2026-12-27T06:29:33Z,bovada,rushing_yards,Patrick Mahomes,00-0033873,KC,12.5,-115,-115.0,0.5,17.713,0.4966,

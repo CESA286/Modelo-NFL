@@ -1,0 +1,254 @@
+{
+"id": "fanduel_2026-12-27T06:29:47Z_SF_KC",
+"game_id": "2026_16_SF_KC",
+"ts": "2026-12-27T06:29:47Z",
+"props": {
+"2026_16_SF_KC|00-0038134|anytd": {
+"L": null,
+"oo": -180,
+"ou": null,
+"edit": true
+},
+"2026_16_SF_KC|00-0033280|anytd": {
+"L": null,
+"oo": -175,
+"ou": null,
+"edit": true
+},
+"2026_16_SF_KC|00-0033288|anytd": {
+"L": null,
+"oo": 140,
+"ou": null,
+"edit": true
+},
+"2026_16_SF_KC|00-0030506|anytd": {
+"L": null,
+"oo": 180,
+"ou": null,
+"edit": true
+},
+"2026_16_SF_KC|00-0030279|anytd": {
+"L": null,
+"oo": 210,
+"ou": null,
+"edit": true
+},
+"2026_16_SF_KC|00-0038997|anytd": {
+"L": null,
+"oo": 310,
+"ou": null,
+"edit": true
+},
+"2026_16_SF_KC|00-0039067|anytd": {
+"L": null,
+"oo": 320,
+"ou": null,
+"edit": true
+},
+"2026_16_SF_KC|00-0041052|anytd": {
+"L": null,
+"oo": 340,
+"ou": null,
+"edit": true
+},
+"2026_16_SF_KC|00-0036637|anytd": {
+"L": null,
+"oo": 550,
+"ou": null,
+"edit": true
+},
+"2026_16_SF_KC|00-0040890|anytd": {
+"L": null,
+"oo": 600,
+"ou": null,
+"edit": true
+},
+"2026_16_SF_KC|00-0041013|anytd": {
+"L": null,
+"oo": 700,
+"ou": null,
+"edit": true
+},
+"2026_16_SF_KC|00-0037834|passing_tds": {
+"L": 1.5,
+"oo": -130,
+"ou": 100.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0033873|passing_tds": {
+"L": 1.5,
+"oo": 110,
+"ou": -144.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0037834|passing_yards": {
+"L": 255.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0033873|passing_yards": {
+"L": 242.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0033288|receiving_yards": {
+"L": 65.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0033280|receiving_yards": {
+"L": 42.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0038134|receiving_yards": {
+"L": 16.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0041013|receiving_yards": {
+"L": 8.5,
+"oo": -120,
+"ou": -106.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0030279|receiving_yards": {
+"L": 43.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0030506|receiving_yards": {
+"L": 58.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0040890|receiving_yards": {
+"L": 17.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0036637|receiving_yards": {
+"L": 14.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0039067|receiving_yards": {
+"L": 37.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0038997|receiving_yards": {
+"L": 36.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0033288|receptions": {
+"L": 5.5,
+"oo": -114,
+"ou": -114.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0033280|receptions": {
+"L": 4.5,
+"oo": 120,
+"ou": -160.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0038134|receptions": {
+"L": 2.5,
+"oo": -140,
+"ou": 106.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0041013|receptions": {
+"L": 1.5,
+"oo": 118,
+"ou": -158.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0030279|receptions": {
+"L": 4.5,
+"oo": 112,
+"ou": -148.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0030506|receptions": {
+"L": 5.5,
+"oo": 134,
+"ou": -180.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0040890|receptions": {
+"L": 1.5,
+"oo": -108,
+"ou": -122.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0036637|receptions": {
+"L": 1.5,
+"oo": -138,
+"ou": 104.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0038997|receptions": {
+"L": 3.5,
+"oo": 120,
+"ou": -160.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0039067|receptions": {
+"L": 3.5,
+"oo": -118,
+"ou": -112.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0038134|rushing_yards": {
+"L": 80.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0033873|rushing_yards": {
+"L": 11.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0041052|rushing_yards": {
+"L": 27.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0033280|rushing_yards": {
+"L": 58.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0037834|rushing_yards": {
+"L": 17.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_SF_KC|00-0041013|rushing_yards": {
+"L": 9.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+}
+},
+"faltan": []
+}

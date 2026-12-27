@@ -163,3 +163,7 @@ Apuesta solo lo que puedas perder. Ningún modelo garantiza ganancias.
 - `nflmodel/lesiones.py`: cada titular Out (o Doubtful, x0.8) del reporte de la semana resta 0.64 puntos por su % de jugadas; se reparte entre los dos equipos y el total no cambia. `aj` y `bajas` van en cada partido.
 - `data/uso_titulares.csv`: últimas 6 apariciones de cada jugador; la Action lo actualiza.
 - Las señales tempranas usan la proyección sin este ajuste.
+
+## Props contra líneas reales (desde el 27-dic-2026)
+- `python bajar_props.py SF_KC` baja 6 mercados de un partido (6 créditos), SOLO cuando el usuario lo pide. Guarda todas las casas en `data/props_lineas.csv` con la proyección y la probabilidad del modelo, y FanDuel en `data/semillas/` para la página.
+- Sin monto sugerido hasta medir resultados. `config/bajas_manual.json` ("rol_nuevo") marca proyecciones no confiables.

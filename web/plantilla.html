@@ -1193,14 +1193,14 @@ function pruneEdits() {
   for (const k of Object.keys(EDITS.props)) if (!ids.has(k.split("|")[0])) delete EDITS.props[k];
 }
 function applySeed() {
-  // momios precargados desde capturas: cada carga se aplica una sola vez y nunca pisa lo que ya escribiste
+  // momios precargados: una carga nueva reemplaza a la anterior, pero nunca lo que tú escribiste
   const raw = DATA.ediciones_semilla; if (!raw) return false;
   const seeds = Array.isArray(raw) ? raw : [raw];
   EDITS.seeds = EDITS.seeds || [];
   let changed = false;
   for (const sd of seeds) {
     if (!sd || !sd.id || EDITS.seeds.includes(sd.id)) continue;
-    for (const [k, v] of Object.entries(sd.props || {})) if (!EDITS.props[k]) EDITS.props[k] = { ...v };
+    for (const [k, v] of Object.entries(sd.props || {})) if (!EDITS.props[k] || EDITS.props[k].seed) EDITS.props[k] = { ...v, seed: true };
     for (const [k, v] of Object.entries(sd.lines || {})) if (!EDITS.lines[k]) EDITS.lines[k] = { ...v };
     EDITS.seeds.push(sd.id); changed = true;
   }
@@ -2132,19 +2132,16 @@ function renderValues() {
       <div class="vtop"><span class="meta"><a href="#partidos" data-goto="${b.g.id}" title="Ir al partido">${nick(b.g.visita)} @ ${nick(b.g.local)}</a>${b.g.div ? ' <span class="divtag">DIV</span>' : ""}<br>${b.market} · ${shortTime(b.g)}</span>
         <span class="ev">${sgn(100 * b.ev)}%<small>Valor esperado</small></span></div>
       <div class="pick">${b.pick}${line} <span class="mono">${odd(b.odds)}</span>${casa}${b.prop ? `<button type="button" class="lnk azq" data-az="${b.pid}|${b.stat}">Analizar</button>` : ""}</div>${largo}
-      <div class="vfoot"><span class="vk">Prob.<b>${pct(b.pw)}</b></span>${b.pp > 0.001 ? `<span class="vk">Push<b>${pct(b.pp)}</b></span>` : ""}<span class="vk stake">Apostar<b>$${(b.k * S.bank).toFixed(2)}</b></span>
+      <div class="vfoot"><span class="vk">Prob.<b>${pct(b.pw)}</b></span>${b.pp > 0.001 ? `<span class="vk">Push<b>${pct(b.pp)}</b></span>` : ""}
         <button class="btn${done ? " done" : ""}" type="button" ${b.prop ? `data-padd="${b.gid}|${b.key}"` : b.book ? `data-addb="${b.g.id}|${b.key}|${b.book}"` : `data-add="${b.g.id}|${b.key}"`}>${done ? "✓ Registrada" : "+ Registrar"}</button></div></div>`;
   };
-  const expo = xs => xs.reduce((a, b) => a + b.k * S.bank, 0);
-  const tot = expo(all);
   const group = (title, xs, empty) => {
-    const e = expo(xs);
-    return `<h3 class="vgroup">${title} <span class="sub">${xs.length} apuesta${xs.length === 1 ? "" : "s"}${xs.length ? ` · $${e.toFixed(2)} (${pct(S.bank ? e / S.bank : 0)} del bankroll)` : ""}</span></h3>` +
-      (xs.length ? `<div class="value-list">${xs.map(card).join("")}</div>` : `<div class="empty" style="margin-bottom:6px">${empty}</div>`);
+    return `<h3 class="vgroup">${title} <span class="sub">${xs.length} donde el modelo difiere de la casa</span></h3>` +
+      (xs.length ? `<p class="sub" style="margin:0 0 10px">Todavía no sabemos si el modelo le gana a las líneas de props: apenas se empezaron a guardar para medirlo. Por eso no llevan monto sugerido.</p><div class="value-list">${xs.map(card).join("")}</div>` : `<div class="empty" style="margin-bottom:6px">${empty}</div>`);
   };
   const props = all;
-  el.innerHTML = senalesHTML() + dog + (all.length ? `<div class="expo"><div class="tile"><div class="k">Props con valor</div><div class="v">${all.length}</div></div><div class="tile"><div class="k">Exposición sugerida</div><div class="v">$${tot.toFixed(2)}</div><div class="c">${pct(S.bank ? tot / S.bank : 0)} del bankroll</div></div></div>${S.bank && tot / S.bank > 0.15 ? `<p class="note" style="margin:0 0 12px"><strong>Es mucho para una semana:</strong> considera quedarte solo con las de mayor EV.</p>` : ""}` : "") +
-    group("Props de jugadores", props, "Ninguna prop supera el EV mínimo. Solo cuentan las props donde escribiste la línea o el momio de tu casa.") +
+  el.innerHTML = senalesHTML() + dog +
+    group("Props de jugadores · en prueba", props, "Ninguna prop supera el EV mínimo. Solo cuentan las props donde escribiste la línea o el momio de tu casa.") +
     (() => { const sp = suspectProps(); return sp.length ? `<p class="sub" style="margin:6px 0 0">⚠ ${sp.length} prop${sp.length === 1 ? "" : "s"} con EV mayor a +${Math.round(100 * PROP_EV_MAX)}% no se cuentan: casi siempre es un cambio de rol, lesión o noticia que el modelo no ve. Aparecen marcadas como "revisar" en la sección de props.</p>` : ""; })();
 }
 
@@ -2350,7 +2347,7 @@ const SEEDED = (() => {
     const gid = sd.game_id || (Object.keys(sd.props || {})[0] || "").split("|")[0]; if (!gid) continue;
     const o = out[gid] = out[gid] || { keys: new Set(), faltan: [] };
     for (const k of Object.keys(sd.props || {})) o.keys.add(k);
-    o.faltan.push(...(sd.faltan || []));
+    o.faltan.push(...(sd.faltan || [])); if (sd.ts) o.ts = sd.ts;
   }
   return out;
 })();
@@ -2360,7 +2357,7 @@ function noFD(gid, pid, stat) {
   return !sd.keys.has(k) && !(PSTATE[k] && PSTATE[k].edit);
 }
 const AZICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M3 8.5h18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2.5"/></svg>';
-const NOFD = `<span class="nofd" title="No venía en tus capturas de FanDuel: tiene el momio por defecto y no cuenta para el valor">*</span>`;
+const NOFD = `<span class="nofd" title="FanDuel no la tenía en la última carga: tiene el momio por defecto y no cuenta para el valor">*</span>`;
 function playerHTML(gid, pl, team) {
   const bets = Object.fromEntries(propBets(gid).filter(b => b.pid === pl.id).map(b => [b.stat + "|" + b.side, b]));
   const rows = pl.props.map(e => {
@@ -2378,7 +2375,7 @@ function playerHTML(gid, pl, team) {
   }).join("");
   const inj = pl.estado ? `<span class="inj">${INJ[pl.estado] || pl.estado}${pl.lesion ? " · " + pl.lesion : ""}</span>` : "";
   const allNo = SEEDED[gid] && pl.props.every(e => noFD(gid, pl.id, e.stat));
-  return `<div class="player" style="--tc:${color(team)}" id="pl-${gid}-${pl.id}"><div class="ph"><strong>${pl.nombre}</strong><button type="button" class="azbtn" data-az="${pl.id}|${MAIN[pl.grp] || ""}" title="Historial con línea movible, filtros, rival y uso">${AZICON}Analizar</button>${allNo ? `<span class="nofd-p" title="Ninguna de sus props venía en tus capturas de FanDuel">* sin momios de FanDuel</span>` : ""}${pl.rol_nuevo ? `<span class="rolnuevo" title="El modelo lo proyecta con su uso anterior; no cuenta para las apuestas con valor">⚠ Rol nuevo: ${pl.rol_nuevo}. Proyección no confiable</span>` : ""}<span class="pos">${pl.pos}</span>${inj}${matchupLine(pl)}</div>
+  return `<div class="player" style="--tc:${color(team)}" id="pl-${gid}-${pl.id}"><div class="ph"><strong>${pl.nombre}</strong><button type="button" class="azbtn" data-az="${pl.id}|${MAIN[pl.grp] || ""}" title="Historial con línea movible, filtros, rival y uso">${AZICON}Analizar</button>${allNo ? `<span class="nofd-p" title="FanDuel no tenía sus props en la última carga">* sin momios de FanDuel</span>` : ""}${pl.rol_nuevo ? `<span class="rolnuevo" title="El modelo lo proyecta con su uso anterior; no se toma en cuenta">⚠ Proyección no confiable: ${pl.rol_nuevo}</span>` : ""}<span class="pos">${pl.pos}</span>${inj}${matchupLine(pl)}</div>
     <div class="tblwrap"><table class="mk pt"><thead><tr><th>Prop</th><th title="Promedio esperado. La mediana (50/50) suele ser menor porque los partidos grandes jalan el promedio hacia arriba.">Media</th><th>Línea</th><th>Over · momio · prob · EV</th><th>Under · momio · prob · EV</th><th>Últimos 5</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 function renderProps() {
@@ -2395,7 +2392,7 @@ function renderProps() {
   document.getElementById("ppos").innerHTML = [["QB", "QB"], ["RB", "RB"], ["WR", "WR / TE"]].map(([k, lab]) =>
     `<button type="button" data-ppos="${k}" aria-pressed="${PPOS === k}">${lab}<span class="c">${cnt(k)}</span></button>`).join("");
   const sd = PGAME && SEEDED[PGAME];
-  const note = !sd ? "" : `<div class="fdnote"><strong>Momios de FanDuel cargados desde tus capturas.</strong> <span class="nofd">*</span> = esa prop no venía en las capturas: conserva el momio por defecto y no cuenta para el valor hasta que la escribas.` +
+  const note = !sd ? "" : `<div class="fdnote"><strong>Momios de FanDuel cargados${sd.ts ? " el " + polyTs(Date.parse(sd.ts) / 1000).replace(/\.$/, "") : ""}.</strong> <span class="nofd">*</span> = esa prop no venía en la carga: conserva el momio por defecto y no cuenta para el valor hasta que la escribas.` +
     (sd.faltan.length ? `<details><summary>${sd.faltan.length} props de FanDuel que no se cargaron (el modelo no las proyecta)</summary><p>${sd.faltan.join(" · ")}</p></details>` : "") + `</div>`;
   document.getElementById("pcols").innerHTML = !P ? `<div class="empty">No hay jugadores proyectados para esta semana.</div>` :
     note + [g.visita, g.local].map(t => {
@@ -2692,7 +2689,7 @@ function setup() {
     const st = pstate(t.dataset.pg, t.dataset.pp, ep);
     st[t.dataset.pf] = isOddField(t.dataset.pf) ? oddParse(t.value) : (t.value === "" ? null : +t.value);
     st.edit = true;
-    EDITS.props[`${t.dataset.pg}|${t.dataset.pp}|${t.dataset.ps}`] = { ...st };
+    EDITS.props[`${t.dataset.pg}|${t.dataset.pp}|${t.dataset.ps}`] = { ...st, seed: false };
     persistEdits();
     const focusId = document.activeElement && document.activeElement.id;
     renderProps(); renderValues();
@@ -3582,7 +3579,7 @@ document.addEventListener("click", e => {
   if (se) { azSetL(+se.dataset.azset); return; }
   if (e.target.closest("[data-azapply]")) {
     const m = azModel(); if (!m) return;
-    m.st.L = AZ.L; m.st.edit = true; EDITS.props[`${m.gid}|${AZ.pid}|${AZ.stat}`] = { ...m.st }; persistEdits();
+    m.st.L = AZ.L; m.st.edit = true; EDITS.props[`${m.gid}|${AZ.pid}|${AZ.stat}`] = { ...m.st, seed: false }; persistEdits();
     if (typeof renderProps === "function") renderProps(); renderValues(); azRender(); toast(`Línea de ${AZ.name} guardada en Props: ${AZ.L}.`); return;
   }
 });
@@ -3597,7 +3594,7 @@ document.addEventListener("change", e => {
   if (t.id === "az-comp") { if (!t.value) AZ.comp = null; else { const [m, id] = t.value.split("|"); AZ.comp = { id, con: m === "con" }; if (AZ.rango === "u5" || AZ.rango === "u10") AZ.rango = "temp"; } azRender(); return; }
   if (t.id === "az-oo" || t.id === "az-ou") {
     const f = t.id === "az-oo" ? "oo" : "ou", v = oddParse(t.value), m = azModel();
-    if (m) { m.st[f] = v; m.st.edit = true; EDITS.props[`${m.gid}|${AZ.pid}|${AZ.stat}`] = { ...m.st }; persistEdits(); if (typeof renderProps === "function") renderProps(); renderValues(); }
+    if (m) { m.st[f] = v; m.st.edit = true; EDITS.props[`${m.gid}|${AZ.pid}|${AZ.stat}`] = { ...m.st, seed: false }; persistEdits(); if (typeof renderProps === "function") renderProps(); renderValues(); }
     else { const o = AZ.odds[AZ.stat] = AZ.odds[AZ.stat] || { oo: -114, ou: -114 }; o[f] = v; }
     azUpdateLine();
   }
