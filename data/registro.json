@@ -5977,7 +5977,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T05:08Z",
+"registrado": "2026-12-27T05:20Z",
 "primera": {
 "ml": {
 "pick": "NO",
@@ -6114,7 +6114,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T05:08Z",
+"registrado": "2026-12-27T05:20Z",
 "primera": {
 "ml": {
 "pick": "CAR",
@@ -6251,7 +6251,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T05:08Z",
+"registrado": "2026-12-27T05:20Z",
 "primera": {
 "ml": {
 "pick": "BAL",
@@ -6456,7 +6456,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T05:08Z",
+"registrado": "2026-12-27T05:20Z",
 "primera": {
 "ml": {
 "pick": "JAX",
@@ -6493,12 +6493,12 @@
 "visita": "LAC",
 "fecha": "2026-12-27",
 "qb": {
-"local": "Kyle McCord",
+"local": "Malik Willis",
 "visita": "Justin Herbert"
 },
 "ml": {
 "pick": "LAC",
-"p": 0.6711,
+"p": 0.6648,
 "fav_mercado": "LAC",
 "local": false,
 "momio": -220.0
@@ -6506,26 +6506,26 @@
 "sp": {
 "pick": "LAC",
 "linea": -3.5,
-"p": 0.5267,
+"p": 0.5199,
 "push": 0.0,
 "momio": -120.0,
-"dif": 1.46,
+"dif": 0.07,
 "linea_fav": 3.5
 },
 "tot": {
 "pick": "Over",
 "linea": 41.5,
-"p": 0.5132,
+"p": 0.5141,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.56
+"dif": 0.09
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T05:08Z",
+"registrado": "2026-12-27T05:20Z",
 "primera": {
 "ml": {
 "pick": "LAC",
@@ -6552,7 +6552,8 @@
 "dif": 0.19
 },
 "registrado": "2026-12-23T00:01Z"
-}
+},
+"nota": "cambió el QB titular"
 },
 "2026_16_LA_SEA": {
 "id": "2026_16_LA_SEA",
@@ -6662,7 +6663,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T05:08Z",
+"registrado": "2026-12-27T05:20Z",
 "primera": {
 "ml": {
 "pick": "NYJ",
@@ -6731,7 +6732,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T05:08Z",
+"registrado": "2026-12-27T05:20Z",
 "primera": {
 "ml": {
 "pick": "DET",
@@ -6800,7 +6801,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T05:08Z",
+"registrado": "2026-12-27T05:20Z",
 "primera": {
 "ml": {
 "pick": "SF",
@@ -6869,7 +6870,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T05:08Z",
+"registrado": "2026-12-27T05:20Z",
 "primera": {
 "ml": {
 "pick": "TB",
@@ -6938,7 +6939,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T05:08Z",
+"registrado": "2026-12-27T05:20Z",
 "primera": {
 "ml": {
 "pick": "LV",
@@ -7085,7 +7086,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_BUF_MIA": {
 "id": "2026_17_BUF_MIA",
@@ -7095,12 +7096,12 @@
 "visita": "BUF",
 "fecha": "2027-01-03",
 "qb": {
-"local": "Kyle McCord",
+"local": "Malik Willis",
 "visita": "Josh Allen"
 },
 "ml": {
 "pick": "BUF",
-"p": 0.9036,
+"p": 0.9013,
 "fav_mercado": "BUF",
 "local": false,
 "momio": -1800.0
@@ -7108,26 +7109,26 @@
 "sp": {
 "pick": "MIA",
 "linea": 16.5,
-"p": 0.5229,
+"p": 0.5274,
 "push": 0.0,
 "momio": -115.0,
-"dif": 1.19,
+"dif": 3.03,
 "linea_fav": 16.5
 },
 "tot": {
 "pick": "Under",
 "linea": 47.5,
-"p": 0.5339,
+"p": 0.5316,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.93
+"dif": 0.25
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_DEN_NE": {
 "id": "2026_17_DEN_NE",
@@ -7169,7 +7170,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_DET_CHI": {
 "id": "2026_17_DET_CHI",
@@ -7211,7 +7212,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_HOU_GB": {
 "id": "2026_17_HOU_GB",
@@ -7263,7 +7264,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T05:08Z",
+"registrado": "2026-12-27T05:20Z",
 "primera": {
 "ml": {
 "pick": "GB",
@@ -7332,7 +7333,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_KC_LAC": {
 "id": "2026_17_KC_LAC",
@@ -7374,7 +7375,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_LA_TB": {
 "id": "2026_17_LA_TB",
@@ -7416,7 +7417,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_LV_ARI": {
 "id": "2026_17_LV_ARI",
@@ -7458,7 +7459,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_MIN_NYJ": {
 "id": "2026_17_MIN_NYJ",
@@ -7500,7 +7501,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_NO_ATL": {
 "id": "2026_17_NO_ATL",
@@ -7542,7 +7543,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_NYG_DAL": {
 "id": "2026_17_NYG_DAL",
@@ -7584,7 +7585,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_PHI_SF": {
 "id": "2026_17_PHI_SF",
@@ -7626,7 +7627,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_PIT_TEN": {
 "id": "2026_17_PIT_TEN",
@@ -7668,7 +7669,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_SEA_CAR": {
 "id": "2026_17_SEA_CAR",
@@ -7710,7 +7711,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_17_WAS_JAX": {
 "id": "2026_17_WAS_JAX",
@@ -7752,7 +7753,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T05:08Z"
+"registrado": "2026-12-27T05:20Z"
 },
 "2026_01_NE_SEA": {
 "id": "2026_01_NE_SEA",
