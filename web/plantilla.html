@@ -882,6 +882,33 @@ tr.les td { background: var(--warn-bg); }
 .vivo{display:inline-block;font:700 12px var(--font-body);padding:2px 7px;border-radius:999px;background:var(--bad-bg,var(--card2));color:var(--bad);vertical-align:middle}
 .vivo.fin{background:var(--card2);color:var(--muted)}
 .juegonota{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--card2);font-size:13px;color:var(--ink)}
+/* props: la etiqueta del rival va debajo del nombre para que quepan los momios; en celular cada prop es una ficha */
+.pt .mchip{display:block;width:max-content;max-width:100%;margin:4px 0 0}
+@media (max-width:1260px){
+  .player .tblwrap{overflow:visible}
+  table.pt,table.pt tbody{display:block;width:100%;min-width:0}table.pt thead{display:none}
+  table.pt tr{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px 18px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+  table.pt tr td,table.mk.pt tr td:first-child{display:block;padding:0;border:0;min-width:0;white-space:normal}
+  table.pt td:nth-child(1){grid-column:1/3}
+  table.pt td:nth-child(2)::before,table.pt td:nth-child(3)::before{content:"Media";display:inline-block;margin-right:8px;font:500 12px var(--font-body);color:var(--muted)}
+  table.pt td:nth-child(3)::before{content:"Línea"}
+  table.pt tr.bin td:nth-child(2)::before{content:"Modelo"}table.pt tr.bin td:nth-child(3){visibility:hidden}
+  table.pt td:nth-child(4){grid-column:1/3}table.pt td:nth-child(5){grid-column:3/5}
+  table.pt td:nth-child(6),table.pt tr.bin td:nth-child(5){grid-column:1/-1}
+  table.pt .side{display:grid;grid-template-columns:44px 80px 50px auto 44px;justify-content:start;gap:8px;align-items:center}
+  table.pt .side .lbl{min-width:0}table.pt .side input{width:100%;min-width:0}
+  table.pt .side .chip{justify-self:start;white-space:normal}table.pt .side .fair{grid-column:2/-1}
+  table.pt .ul{justify-content:flex-start}
+}
+@media (max-width:760px){
+  table.pt tr{grid-template-columns:1fr auto auto;gap:9px 14px;padding:14px 16px}
+  table.pt td:nth-child(1){grid-column:1}
+  table.pt .side{grid-template-columns:42px 72px 46px 1fr 40px;justify-content:stretch;gap:6px}
+  table.pt td:nth-child(2),table.pt td:nth-child(3){text-align:center}
+  table.pt td:nth-child(2)::before,table.pt td:nth-child(3)::before{display:block;margin:0 0 3px}
+  table.pt tr.bin td:nth-child(3){display:none}
+  table.pt td:nth-child(n+4),table.pt td:nth-child(5){grid-column:1/-1}
+}
 .bajas{margin:14px 0 2px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .bajas h4{margin:0 0 12px;font:700 17px var(--font-display);letter-spacing:.02em}.bajas h4 span{display:inline-block;margin-left:6px;font:400 13px var(--font-body);letter-spacing:0;color:var(--muted)}
 .bjg{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.bjt{display:flex;align-items:center;gap:8px;font-size:14px}.bjt .mono{margin-left:auto;font-size:13px;color:var(--muted)}
@@ -2366,7 +2393,7 @@ function playerHTML(gid, pl, team) {
     const inpP = (f, v, step, lab) => `<input type="number" id="${id}-${f}" data-pg="${gid}" data-pp="${pl.id}" data-ps="${e.stat}" data-pf="${f}" step="${isOddField(f) ? oddStep(step) : step}" value="${isOddField(f) ? oddIn(v) : (ok(v) ? v : "")}" aria-label="${lab}">`;
     const mark = noFD(gid, pl.id, e.stat) ? NOFD : "";
     const nm = `<button type="button" class="azname" data-az="${pl.id}|${e.stat}" title="Abrir en el analizador">${e.nombre}</button>`;
-    if (e.tipo === "bin") return `<tr><td>${nm}${mark}${matchupChip(e, pl.rival)}</td><td class="proj">${pct(e.p, 0)}</td><td>—</td>
+    if (e.tipo === "bin") return `<tr class="bin"><td>${nm}${mark}${matchupChip(e, pl.rival)}</td><td class="proj">${pct(e.p, 0)}</td><td>—</td>
       <td colspan="2"><div class="side"><span class="lbl">Sí</span>${inpP("oo", st.oo, 5, "Momio anota TD")}<span class="p">${pct(pr.po)}</span>${propChip(bets[e.stat + "|o"])}<span class="fair">justo ${odd(fairOdds(pr.po))}</span></div></td><td>${ul}</td></tr>`;
     return `<tr><td>${nm}${mark}${matchupChip(e, pl.rival)}</td><td class="proj">${e.media.toFixed(1)}</td><td>${inpP("L", st.L, e.tipo === "yards" ? 0.5 : 0.5, "Línea " + e.nombre)}</td>
       <td><div class="side"><span class="lbl">Over</span>${inpP("oo", st.oo, 1, "Momio over")}<span class="p">${pct(pr.po)}</span>${propChip(bets[e.stat + "|o"])}</div></td>
