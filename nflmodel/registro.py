@@ -6,6 +6,10 @@ Regla (26-dic-2026): cuenta la ÚLTIMA versión publicada antes del inicio del p
 - `exacto: false` = semanas de las que no se conserva la versión publicada (9, 10, 12 y partes de otras):
   se guardaron contra la línea de consenso y pueden diferir de lo que se vio.
 - "reconstruido"  = antes de existir el registro: modelo entrenado solo con temporadas anteriores, contra el cierre.
+- `senal` = señales tempranas (desde el 26-dic-2026): la proyección difiere 2+ puntos de la línea en una versión
+  publicada con los dos equipos ya sin partidos pendientes y a más tardar el martes anterior al juego.
+  Se guardan una sola vez, con la línea y el momio de ese momento, y ya no se tocan aunque la línea se mueva.
+- `valor` = regla anterior (EV >= 3%); se conserva en las semanas en que se mostró, ya no se generan nuevas.
 - `primera` = la primera versión de la semana; solo se usa para medir el CLV y mostrar si el pick cambió.
 """
 from __future__ import annotations
@@ -93,7 +97,7 @@ def grade(rec: dict, g: pd.Series) -> dict:
             rec[k].update(close_side(k, rec[k]["pick"]))
         if k in rec.get("primera", {}):
             rec["primera"][k].update(close_side(k, rec["primera"][k]["pick"]))
-    for v in rec.get("valor", []):
+    for v in rec.get("valor", []) + rec.get("senal", []):
         v.update(close_side(v["mercado"], v["pick"]))
     m = rec["ml"]
     m["ok"] = None if hs == as_ else (pts[m["pick"]] > pts[a if m["pick"] == h else h])
@@ -106,7 +110,10 @@ def grade(rec: dict, g: pd.Series) -> dict:
         t = rec["tot"]
         x = (hs + as_) - t["linea"]
         t["ok"] = None if x == 0 else (x > 0) == (t["pick"] == "Over")
-    for v in rec.get("valor", []):
+    for v in rec.get("senal", []):      # puntos que se movió la línea a favor de la señal
+        if v.get("cierre_linea") is not None:
+            v["mov"] = round((v["linea"] - v["cierre_linea"]) * (-1 if v["pick"] == "Over" else 1), 1)
+    for v in rec.get("valor", []) + rec.get("senal", []):
         if v["mercado"] == "moneyline":
             other = a if v["pick"] == h else h
             x = pts[v["pick"]] - pts[other]
@@ -138,14 +145,27 @@ def _inicio(g) -> pd.Timestamp:
     return pd.Timestamp(f"{pd.Timestamp(g.gameday):%Y-%m-%d} {hora}", tz="America/New_York").tz_convert("UTC")
 
 
+def es_temprana(g, ts: pd.Timestamp) -> bool:
+    """True hasta el final del martes (hora del Este) anterior al partido."""
+    d = pd.Timestamp(g.gameday).tz_localize(None).normalize()
+    martes = d - pd.Timedelta(days=((d.weekday() - 1) % 7) or 7)
+    return ts.tz_convert("America/New_York").tz_localize(None) < martes + pd.Timedelta(days=1)
+
+
 def _resumen(rec: dict) -> dict:
     return json.loads(json.dumps({k: rec[k] for k in ("ml", "sp", "tot", "registrado") if k in rec}))
 
 
-def anota(reg: dict, rec: dict, ts: pd.Timestamp, preliminar: bool):
+def anota(reg: dict, rec: dict, ts: pd.Timestamp, preliminar: bool, temprana: bool = False):
     """Guarda en el registro lo que mostró la página en `ts` (antes del inicio)."""
     rec = dict(rec, fuente="en vivo", exacto=True, preliminar=preliminar, registrado=ts.strftime("%Y-%m-%dT%H:%MZ"))
     old = reg.get(rec["id"])
+    hoy, rec["senal"] = rec.get("senal", []), list((old or {}).get("senal", []))
+    if temprana and not preliminar:
+        ya = {x["mercado"] for x in rec["senal"]}
+        rec["senal"] += [dict(x, ts=rec["registrado"]) for x in hoy if x["mercado"] not in ya]
+    if old and old.get("valor") and not old.get("preliminar"):
+        rec["valor"] = old["valor"]      # lo que sí se mostró con la regla anterior no se borra
     prim = old.get("primera") if old and old.get("exacto") and not old.get("preliminar") else None
     if not preliminar:
         rec["primera"] = prim or _resumen(rec)
@@ -163,6 +183,12 @@ def es_preliminar(games_pend: pd.DataFrame, g) -> bool:
     return bool((b.home_team.isin(eq) | b.away_team.isin(eq)).any())
 
 
+def datos_completos(long: pd.DataFrame, g) -> bool:
+    """True si ya están las estadísticas (EPA) del último partido de los dos equipos."""
+    x = long[long.team.isin([g.home_team, g.away_team]) & long.points.notna()].sort_values("t").groupby("team").tail(1)
+    return len(x) == 2 and bool(x.off_epa.notna().all())
+
+
 def update(games: pd.DataFrame, long: pd.DataFrame, mostrados: dict, season: int, line_cols) -> list:
     """`mostrados`: {game_id: picks de la página} (nflmodel.pagina). Devuelve la lista para la página."""
     from .model import NFLModel
@@ -175,7 +201,7 @@ def update(games: pd.DataFrame, long: pd.DataFrame, mostrados: dict, season: int
     for g in pend[pend.game_id.isin(set(mostrados))].to_dict("records"):
         g = pd.Series(g)
         if now < _inicio(g):
-            anota(reg, mostrados[g.game_id], now, es_preliminar(pend, g))
+            anota(reg, mostrados[g.game_id], now, es_preliminar(pend, g), es_temprana(g, now) and datos_completos(long, g))
     save(reg)
     # 2) reconstruye los partidos de la temporada sin registro en vivo (walk-forward)
     sirve = lambda gid: gid in reg and (reg[gid].get("exacto") or not reg[gid].get("preliminar"))

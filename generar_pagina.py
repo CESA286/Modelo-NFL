@@ -415,6 +415,7 @@ def main():
     ap.add_argument("--semanas", type=int, default=2)
     ap.add_argument("--salida", default="web/modelo_nfl.html")
     ap.add_argument("--sin-momios", action="store_true", help="no descargar momios por casa (ahorra créditos)")
+    ap.add_argument("--solo-lineas", action="store_true", help="solo ganador, spread y total (3 créditos): sin totales por equipo")
     a = ap.parse_args()
 
     games = load_games("data/games.csv")
@@ -514,7 +515,7 @@ def main():
             casas_info = momios.update(games, pd.Timestamp.now("UTC").strftime("%Y-%m-%dT%H:%MZ"))
             if casas_info:
                 w0 = pend.merge(weeks.head(1), on=["season", "week"])
-                tti = momios.update_team_totals(games, list(w0.game_id))
+                tti = None if a.solo_lineas else momios.update_team_totals(games, list(w0.game_id))
                 if tti:
                     print(f"Totales por equipo FanDuel: {tti.get('partidos')} partidos · créditos restantes {tti.get('restantes')}")
                 print(f"Momios por casa: {casas_info.get('partidos')} partidos · créditos restantes {casas_info.get('restantes')}")

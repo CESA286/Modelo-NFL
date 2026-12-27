@@ -1,7 +1,7 @@
 """Los picks EXACTOS que muestra la página (mismo cálculo que `compute()` en web/plantilla.html).
 
-El registro guarda lo que sale de aquí, no un cálculo aparte. Si cambias `compute`, `refOf`, `fairMedian`
-o `bestAcrossBooks` en la plantilla, cambia también este archivo: `verificar_registro.py` compara los dos
+El registro guarda lo que sale de aquí, no un cálculo aparte. Si cambias `compute`, `refOf` o
+`fairMedian` en la plantilla, cambia también este archivo: `verificar_registro.py` compara los dos
 con un navegador real en cada actualización y, si no coinciden, detiene la publicación.
 """
 from __future__ import annotations
@@ -10,11 +10,8 @@ import math
 
 import numpy as np
 
-W_SPREAD, W_TOTAL, MIN_EV, CASA = 0.15, 0.10, 0.03, "fanduel"     # valores con que abre la página
-MERCADO = {"mlh": "moneyline", "mla": "moneyline", "sph": "spread", "spa": "spread", "ov": "total", "un": "total"}
-REQ = {"mlh": ("home_moneyline", "away_moneyline"), "mla": ("home_moneyline", "away_moneyline"),
-       "sph": ("spread_line", "home_spread_odds"), "spa": ("spread_line", "away_spread_odds"),
-       "ov": ("total_line", "over_odds"), "un": ("total_line", "under_odds")}
+W_SPREAD, W_TOTAL, CASA = 0.15, 0.10, "fanduel"     # valores con que abre la página
+DIF_SENAL = 2.0     # puntos de diferencia entre la proyección y la línea para que haya señal
 
 
 def ok(v) -> bool:
@@ -167,16 +164,19 @@ class Pagina:
             s = R["po"] >= pu
             out["tot"] = {"pick": "Over" if s else "Under", "linea": float(tl), "p": round(R["po"] if s else pu, 4),
                           "push": round(R["pop"], 4), "momio": float(L["over_odds" if s else "under_odds"]), "dif": round(abs(tot - tl), 2)}
-        # apuestas con valor: tu casa o la que mejor pague
-        mejor = {k: dict(b, casa=self.casa) for k, b in B.items()}
-        for bk, c in self.casas.get(gid, {}).items():
-            for k, b in self.calcula(g, self.lineas(g, bk), ref)[1].items():
-                if all(ok(c.get(f)) for f in REQ[k]) and k in mejor and b["ev"] > mejor[k]["ev"] + 1e-9:
-                    mejor[k] = dict(b, casa=bk)
-        lado = {"mlh": h, "sph": h, "mla": a, "spa": a, "ov": "Over", "un": "Under"}
-        out["valor"] = [{"mercado": MERCADO[k], "pick": lado[k], "linea": None if b["linea"] is None else float(b["linea"]),
-                         "momio": b["momio"], "p": round(b["p"], 4), "ev": round(b["ev"], 4), "casa": b["casa"]}
-                        for k, b in mejor.items() if b["ev"] >= MIN_EV]
+        out["valor"] = []      # la regla anterior (EV >= 3%) se retiró el 26-dic-2026
+        # señal: la proyección propia difiere 2+ puntos de la línea (se congela en registro.py si es temprana)
+        out["senal"] = []
+        if ok(sl) and abs(m - sl) >= DIF_SENAL:
+            s = m > sl
+            out["senal"].append({"mercado": "spread", "pick": h if s else a, "linea": float(-sl if s else sl),
+                                 "momio": float(L["home_spread_odds" if s else "away_spread_odds"]), "dif": round(abs(m - sl), 2)})
+        if ok(tl) and abs(tot - tl) >= DIF_SENAL:
+            s = tot > tl
+            out["senal"].append({"mercado": "total", "pick": "Over" if s else "Under", "linea": float(tl),
+                                 "momio": float(L["over_odds" if s else "under_odds"]), "dif": round(abs(tot - tl), 2)})
+        for x in out["senal"]:
+            x["casa"] = self.casa if ok((self.casas.get(gid, {}).get(self.casa) or {}).get("spread_line" if x["mercado"] == "spread" else "total_line")) else "consenso"
         return out
 
 

@@ -39,6 +39,16 @@ for p in v["picks"]:
             n += 1
             if p[k]["pick"] != r[k]["pick"] or abs((p[k].get("linea") or 0) - (r[k].get("linea") or 0)) > 1e-6 or abs(p[k]["p"] - r[k]["p"]) > 0.005:
                 mal.append(f"{p['id']} {k}: página {p[k]} / registro {r[k]['pick']} {r[k].get('linea')} {r[k]['p']}")
+    # señales recién registradas: mismo lado, misma línea y 2+ puntos en la página
+    for x in r.get("senal", []):
+        if x["ts"] != r["registrado"]:
+            continue
+        n += 1
+        d = p["m"] - p["sl"] if x["mercado"] == "spread" else p["t"] - p["tl"]
+        lado = (r["local"] if d > 0 else r["visita"]) if x["mercado"] == "spread" else ("Over" if d > 0 else "Under")
+        linea = (-p["sl"] if d > 0 else p["sl"]) if x["mercado"] == "spread" else p["tl"]
+        if lado != x["pick"] or abs(linea - x["linea"]) > 1e-6 or abs(abs(d) - x["dif"]) > 0.02:
+            mal.append(f"{p['id']} señal {x['mercado']}: página {lado} {linea} / registro {x['pick']} {x['linea']}")
 if mal:
     sys.exit("EL REGISTRO NO COINCIDE CON LA PÁGINA:\n" + "\n".join(mal))
 print(f"Registro verificado: {n} de {n} picks coinciden con la página ({v['casa']})")

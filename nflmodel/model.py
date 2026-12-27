@@ -14,7 +14,7 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from .features import FEATURES, QB_FEATURES
+from .features import FEATURES, MARKET_FEATURES, QB_FEATURES
 
 
 class KernelDist:
@@ -94,14 +94,14 @@ class NFLModel:
 
     def __init__(self, alpha: float = 10.0, features=None, mode: str = "mercado",
                  peso_spread: float = 0.15, peso_total: float = 0.10, peso_tt: float = 0.10):
-        self.features = features  # None => FEATURES + QB_FEATURES si existen
+        self.features = features  # None => FEATURES + QB_FEATURES + MARKET_FEATURES si existen
         self.alpha = alpha
         self.mode = mode
         self.w = dict(spread=peso_spread, total=peso_total, tt=peso_tt)
 
     def _resolve(self, df):
         if self.features is None:
-            self.features = FEATURES + [c for c in QB_FEATURES if c in df.columns]
+            self.features = FEATURES + [c for c in QB_FEATURES + MARKET_FEATURES if c in df.columns]
 
     def _prep(self, df: pd.DataFrame) -> pd.DataFrame:
         X = df[self.features].astype(float).copy()

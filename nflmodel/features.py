@@ -51,12 +51,13 @@ def _qb_change(long: pd.DataFrame) -> pd.Series:
 
 
 def sequential_ratings(long: pd.DataFrame, half_life: float = 10.0, alpha: float = 4.0,
-                       window: float = 90.0) -> pd.DataFrame:
+                       window: float = 90.0, targets=None) -> pd.DataFrame:
     """Ratings ofensivos y defensivos pre-partido para cada fila de `long`.
 
     half_life y window están en 'unidades de semana' (t = temporada*30 + semana, así la
     pretemporada cuenta como ~8-10 semanas de decaimiento y se regresa a la media).
     """
+    targets = targets or RATING_TARGETS
     teams = sorted(set(long["team"]) | set(long["opp"]))
     idx = {t: i for i, t in enumerate(teams)}
     n = len(teams)
@@ -72,9 +73,9 @@ def sequential_ratings(long: pd.DataFrame, half_life: float = 10.0, alpha: float
         X[:, -1] = home[rows]
         return X
 
-    out = {f"r_{c}": np.full(len(long), np.nan) for c in RATING_TARGETS}
-    out.update({f"r_off_{c}": np.full(len(long), np.nan) for c in RATING_TARGETS})
-    out.update({f"r_def_{c}": np.full(len(long), np.nan) for c in RATING_TARGETS})
+    out = {f"r_{c}": np.full(len(long), np.nan) for c in targets}
+    out.update({f"r_off_{c}": np.full(len(long), np.nan) for c in targets})
+    out.update({f"r_def_{c}": np.full(len(long), np.nan) for c in targets})
     played = long["points"].notna().to_numpy()
 
     for t in np.unique(tt):
@@ -85,7 +86,7 @@ def sequential_ratings(long: pd.DataFrame, half_life: float = 10.0, alpha: float
         w_all = 0.5 ** ((t - tt[train]) / half_life)
         Xtr = design(train)
         Xte = design(target_rows)
-        for c in RATING_TARGETS:
+        for c in targets:
             y = long[c].to_numpy()[train]
             ok = ~np.isnan(y)
             if ok.sum() < 200:
@@ -95,6 +96,18 @@ def sequential_ratings(long: pd.DataFrame, half_life: float = 10.0, alpha: float
             out[f"r_off_{c}"][target_rows] = m.coef_[ti[target_rows]]
             out[f"r_def_{c}"][target_rows] = m.coef_[n + oi[target_rows]]
     return pd.DataFrame(out, index=long.index)
+
+
+def market_ratings(long: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:
+    """Puntos que el mercado le daría a cada equipo según las líneas de cierre de semanas ANTERIORES
+    (ajustadas por rival, igual que los demás ratings). `mk_c`: vida media de 4 semanas; `mk_l`: 10.
+    Nunca usa la línea del propio partido. Prueba 26-dic-2026: baja el error del margen en las 15
+    temporadas 2012-2026 (claude/modelo-nfl-prueba-ventaja.md)."""
+    ln = games.set_index("game_id")[["spread_line", "total_line"]]
+    sl, tl = long["game_id"].map(ln["spread_line"]), long["game_id"].map(ln["total_line"])
+    d = long.assign(imp=(tl + np.where(long["side"] == "home", 1, -1) * sl) / 2)
+    return pd.DataFrame({k: sequential_ratings(d, half_life=h, alpha=1.0, targets=["imp"])["r_imp"]
+                         for k, h in (("mk_c", 4.0), ("mk_l", 10.0))}, index=long.index)
 
 
 QB_PRIOR = -0.10   # EPA/dropback de un QB sin historial (nivel de reemplazo)
@@ -138,6 +151,8 @@ def build_features(games: pd.DataFrame, team_epa: pd.DataFrame | None, qbg: pd.D
                    **rating_kw) -> pd.DataFrame:
     long = to_long(games, team_epa)
     long = pd.concat([long, sequential_ratings(long, **rating_kw)], axis=1)
+    if {"spread_line", "total_line"} <= set(games.columns):
+        long = pd.concat([long, market_ratings(long, games)], axis=1)
     if qbg is not None:
         long = pd.concat([long, qb_ratings(long, qbg)], axis=1)
         o = long[["game_id", "team", "qb_rating"]].rename(columns={"team": "opp", "qb_rating": "opp_qb_rating"})
@@ -164,3 +179,4 @@ FEATURES = [
     "div_game", "postseason", "qb_change", "opp_qb_change",
 ]
 QB_FEATURES = ["qb_rating", "qb_delta", "opp_qb_rating"]
+MARKET_FEATURES = ["mk_c", "mk_l"]   # valoración previa del mercado

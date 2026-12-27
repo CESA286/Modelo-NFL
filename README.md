@@ -152,3 +152,9 @@ Apuesta solo lo que puedas perder. Ningún modelo garantiza ganancias.
 - El registro guarda lo que MOSTRÓ la página en su última versión antes del inicio (`nflmodel/pagina.py` hace el mismo cálculo que `compute()` en la plantilla).
 - `verificar_registro.py` abre la página en un navegador y compara pick por pick. Si algo no coincide, la Action falla y no se publica.
 - Solo los partidos con `exacto: true` cuentan en los récords; los demás son aproximados y se muestran aparte.
+
+## Señales tempranas y ratings de mercado (26-dic-2026)
+- Motor: `market_ratings()` en `nflmodel/features.py` agrega `mk_c` y `mk_l` (valoración del mercado en semanas anteriores, sin usar la línea del propio partido).
+- Señal: la proyección difiere 2+ puntos (`DIF_SENAL`) de la línea en una versión publicada a más tardar el martes anterior al partido, con los dos equipos sin partidos pendientes. Se guarda una vez en `registro.json` (`senal`) y no se modifica.
+- La regla anterior (EV >= 3%) se retiró; sus resultados hasta la semana 16 se conservan en `valor`.
+- Lunes: `solo_lineas=true` en la Action baja solo ganador, spread y total (3 créditos).

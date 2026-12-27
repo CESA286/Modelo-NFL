@@ -10,6 +10,10 @@ on:
         description: "Regenerar la página sin consultar The Odds API (usa los momios guardados, no gasta créditos)"
         type: boolean
         default: false
+      solo_lineas:
+        description: "Lunes: bajar solo ganador, spread y total (3 créditos), sin totales por equipo"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -51,7 +55,7 @@ jobs:
           python actualizar_sandbox.py "$TEMPORADA"
 
       - name: Generar la página
-        run: python generar_pagina.py ${{ inputs.sin_momios && '--sin-momios' || '' }}
+        run: python generar_pagina.py ${{ inputs.sin_momios && '--sin-momios' || '' }} ${{ inputs.solo_lineas && '--solo-lineas' || '' }}
 
       - name: Verificar que el registro coincide con la página
         run: python verificar_registro.py web/modelo_nfl.html
