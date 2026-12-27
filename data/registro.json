@@ -5977,7 +5977,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T03:58Z",
+"registrado": "2026-12-27T04:55Z",
 "primera": {
 "ml": {
 "pick": "NO",
@@ -6096,7 +6096,7 @@
 "pick": "PIT",
 "linea": 3.0,
 "p": 0.4933,
-"push": 0.0792,
+"push": 0.0791,
 "momio": -115.0,
 "dif": 1.27,
 "linea_fav": 3.0
@@ -6114,7 +6114,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T03:58Z",
+"registrado": "2026-12-27T04:55Z",
 "primera": {
 "ml": {
 "pick": "CAR",
@@ -6251,7 +6251,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T03:58Z",
+"registrado": "2026-12-27T04:55Z",
 "primera": {
 "ml": {
 "pick": "BAL",
@@ -6429,7 +6429,7 @@
 },
 "ml": {
 "pick": "JAX",
-"p": 0.6442,
+"p": 0.6443,
 "fav_mercado": "JAX",
 "local": false,
 "momio": -210.0
@@ -6440,23 +6440,23 @@
 "p": 0.5064,
 "push": 0.0,
 "momio": -115.0,
-"dif": 0.75,
+"dif": 0.74,
 "linea_fav": 3.5
 },
 "tot": {
 "pick": "Under",
 "linea": 55.5,
-"p": 0.5196,
+"p": 0.5197,
 "push": 0.0,
 "momio": -115.0,
-"dif": 1.95
+"dif": 1.96
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T03:58Z",
+"registrado": "2026-12-27T04:55Z",
 "primera": {
 "ml": {
 "pick": "JAX",
@@ -6518,14 +6518,14 @@
 "p": 0.5132,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.54
+"dif": 0.56
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T03:58Z",
+"registrado": "2026-12-27T04:55Z",
 "primera": {
 "ml": {
 "pick": "LAC",
@@ -6662,7 +6662,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T03:58Z",
+"registrado": "2026-12-27T04:55Z",
 "primera": {
 "ml": {
 "pick": "NYJ",
@@ -6721,17 +6721,17 @@
 "tot": {
 "pick": "Over",
 "linea": 49.5,
-"p": 0.529,
+"p": 0.5289,
 "push": 0.0,
 "momio": -115.0,
-"dif": 4.33
+"dif": 4.31
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T03:58Z",
+"registrado": "2026-12-27T04:55Z",
 "primera": {
 "ml": {
 "pick": "DET",
@@ -6773,7 +6773,7 @@
 },
 "ml": {
 "pick": "SF",
-"p": 0.5814,
+"p": 0.5813,
 "fav_mercado": "SF",
 "local": false,
 "momio": -158.0
@@ -6781,10 +6781,10 @@
 "sp": {
 "pick": "SF",
 "linea": -2.5,
-"p": 0.5064,
+"p": 0.5063,
 "push": 0.0,
 "momio": -120.0,
-"dif": 0.44,
+"dif": 0.45,
 "linea_fav": 2.5
 },
 "tot": {
@@ -6793,14 +6793,14 @@
 "p": 0.5143,
 "push": 0.0,
 "momio": -116.0,
-"dif": 1.46
+"dif": 1.45
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T03:58Z",
+"registrado": "2026-12-27T04:55Z",
 "primera": {
 "ml": {
 "pick": "SF",
@@ -6842,7 +6842,7 @@
 },
 "ml": {
 "pick": "TB",
-"p": 0.6152,
+"p": 0.6153,
 "fav_mercado": "TB",
 "local": false,
 "momio": -164.0
@@ -6850,10 +6850,10 @@
 "sp": {
 "pick": "TB",
 "linea": -3.0,
-"p": 0.479,
+"p": 0.4791,
 "push": 0.0793,
 "momio": -115.0,
-"dif": 0.15,
+"dif": 0.16,
 "linea_fav": 3.0
 },
 "tot": {
@@ -6862,14 +6862,14 @@
 "p": 0.5197,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.17
+"dif": 0.16
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T03:58Z",
+"registrado": "2026-12-27T04:55Z",
 "primera": {
 "ml": {
 "pick": "TB",
@@ -6938,7 +6938,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T03:58Z",
+"registrado": "2026-12-27T04:55Z",
 "primera": {
 "ml": {
 "pick": "LV",
@@ -7058,7 +7058,7 @@
 },
 "ml": {
 "pick": "CIN",
-"p": 0.7474,
+"p": 0.7473,
 "fav_mercado": "CIN",
 "local": true,
 "momio": -336.0
@@ -7066,10 +7066,10 @@
 "sp": {
 "pick": "BAL",
 "linea": 7.0,
-"p": 0.4767,
-"push": 0.0533,
+"p": 0.4768,
+"push": 0.0534,
 "momio": -115.0,
-"dif": 0.78,
+"dif": 0.77,
 "linea_fav": 7.0
 },
 "tot": {
@@ -7078,14 +7078,14 @@
 "p": 0.5034,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.86
+"dif": 0.85
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_BUF_MIA": {
 "id": "2026_17_BUF_MIA",
@@ -7108,26 +7108,26 @@
 "sp": {
 "pick": "MIA",
 "linea": 16.5,
-"p": 0.523,
+"p": 0.5229,
 "push": 0.0,
 "momio": -115.0,
-"dif": 1.22,
+"dif": 1.19,
 "linea_fav": 16.5
 },
 "tot": {
 "pick": "Under",
 "linea": 47.5,
-"p": 0.534,
+"p": 0.5339,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.94
+"dif": 0.93
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_DEN_NE": {
 "id": "2026_17_DEN_NE",
@@ -7162,14 +7162,14 @@
 "p": 0.5149,
 "push": 0.0,
 "momio": -110.0,
-"dif": 3.74
+"dif": 3.76
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_DET_CHI": {
 "id": "2026_17_DET_CHI",
@@ -7184,7 +7184,7 @@
 },
 "ml": {
 "pick": "CHI",
-"p": 0.6091,
+"p": 0.6088,
 "fav_mercado": "CHI",
 "local": true,
 "momio": -200.0
@@ -7192,26 +7192,26 @@
 "sp": {
 "pick": "DET",
 "linea": 3.5,
-"p": 0.5108,
+"p": 0.511,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.83,
+"dif": 0.85,
 "linea_fav": 3.5
 },
 "tot": {
 "pick": "Over",
 "linea": 51.5,
-"p": 0.5282,
+"p": 0.5283,
 "push": 0.0,
 "momio": -115.0,
-"dif": 1.23
+"dif": 1.27
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_HOU_GB": {
 "id": "2026_17_HOU_GB",
@@ -7237,16 +7237,16 @@
 "p": 0.5107,
 "push": 0.0,
 "momio": -110.0,
-"dif": 2.39,
+"dif": 2.41,
 "linea_fav": 4.5
 },
 "tot": {
 "pick": "Over",
 "linea": 45.5,
-"p": 0.5192,
+"p": 0.5193,
 "push": 0.0,
 "momio": -110.0,
-"dif": 1.17
+"dif": 1.13
 },
 "valor": [],
 "senal": [
@@ -7263,7 +7263,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": false,
-"registrado": "2026-12-27T03:58Z",
+"registrado": "2026-12-27T04:55Z",
 "primera": {
 "ml": {
 "pick": "GB",
@@ -7305,7 +7305,7 @@
 },
 "ml": {
 "pick": "CLE",
-"p": 0.7032,
+"p": 0.7031,
 "fav_mercado": "CLE",
 "local": true,
 "momio": -292.0
@@ -7313,10 +7313,10 @@
 "sp": {
 "pick": "IND",
 "linea": 6.5,
-"p": 0.5147,
+"p": 0.5148,
 "push": 0.0,
 "momio": -110.0,
-"dif": 2.57,
+"dif": 2.59,
 "linea_fav": 6.5
 },
 "tot": {
@@ -7332,7 +7332,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_KC_LAC": {
 "id": "2026_17_KC_LAC",
@@ -7347,7 +7347,7 @@
 },
 "ml": {
 "pick": "KC",
-"p": 0.7836,
+"p": 0.7837,
 "fav_mercado": "KC",
 "local": false,
 "momio": -460.0
@@ -7355,26 +7355,26 @@
 "sp": {
 "pick": "LAC",
 "linea": 8.5,
-"p": 0.5254,
+"p": 0.5253,
 "push": 0.0,
 "momio": -116.0,
-"dif": 0.81,
+"dif": 0.78,
 "linea_fav": 8.5
 },
 "tot": {
 "pick": "Under",
 "linea": 46.5,
-"p": 0.5289,
+"p": 0.529,
 "push": 0.0,
 "momio": -115.0,
-"dif": 2.65
+"dif": 2.68
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_LA_TB": {
 "id": "2026_17_LA_TB",
@@ -7389,7 +7389,7 @@
 },
 "ml": {
 "pick": "LA",
-"p": 0.6273,
+"p": 0.6274,
 "fav_mercado": "LA",
 "local": false,
 "momio": -162.0
@@ -7400,7 +7400,7 @@
 "p": 0.5105,
 "push": 0.0787,
 "momio": -110.0,
-"dif": 0.56,
+"dif": 0.57,
 "linea_fav": 3.0
 },
 "tot": {
@@ -7409,14 +7409,14 @@
 "p": 0.5341,
 "push": 0.0,
 "momio": -115.0,
-"dif": 4.1
+"dif": 4.09
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_LV_ARI": {
 "id": "2026_17_LV_ARI",
@@ -7431,7 +7431,7 @@
 },
 "ml": {
 "pick": "LV",
-"p": 0.5848,
+"p": 0.585,
 "fav_mercado": "LV",
 "local": false,
 "momio": -174.0
@@ -7439,10 +7439,10 @@
 "sp": {
 "pick": "ARI",
 "linea": 3.0,
-"p": 0.4728,
+"p": 0.4726,
 "push": 0.0794,
 "momio": -105.0,
-"dif": 1.12,
+"dif": 1.1,
 "linea_fav": 3.0
 },
 "tot": {
@@ -7451,14 +7451,14 @@
 "p": 0.505,
 "push": 0.0,
 "momio": -120.0,
-"dif": 2.02
+"dif": 2.04
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_MIN_NYJ": {
 "id": "2026_17_MIN_NYJ",
@@ -7473,34 +7473,34 @@
 },
 "ml": {
 "pick": "MIN",
-"p": 0.6321,
+"p": 0.6049,
 "fav_mercado": "MIN",
 "local": false,
 "momio": -190.0
 },
 "sp": {
-"pick": "MIN",
-"linea": -3.5,
-"p": 0.5021,
+"pick": "NYJ",
+"linea": 3.5,
+"p": 0.5291,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.48,
+"dif": 0.39,
 "linea_fav": 3.5
 },
 "tot": {
-"pick": "Over",
+"pick": "Under",
 "linea": 41.5,
-"p": 0.5007,
+"p": 0.5098,
 "push": 0.0,
-"momio": -115.0,
-"dif": 0.36
+"momio": -105.0,
+"dif": 0.01
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_NO_ATL": {
 "id": "2026_17_NO_ATL",
@@ -7515,7 +7515,7 @@
 },
 "ml": {
 "pick": "ATL",
-"p": 0.5222,
+"p": 0.5221,
 "fav_mercado": "ATL",
 "local": true,
 "momio": -124.0
@@ -7523,26 +7523,26 @@
 "sp": {
 "pick": "NO",
 "linea": 1.5,
-"p": 0.5053,
+"p": 0.5054,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.87,
+"dif": 0.84,
 "linea_fav": 1.5
 },
 "tot": {
 "pick": "Over",
 "linea": 44.5,
-"p": 0.5121,
+"p": 0.5122,
 "push": 0.0,
 "momio": -115.0,
-"dif": 1.19
+"dif": 1.14
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_NYG_DAL": {
 "id": "2026_17_NYG_DAL",
@@ -7557,7 +7557,7 @@
 },
 "ml": {
 "pick": "DAL",
-"p": 0.5963,
+"p": 0.596,
 "fav_mercado": "DAL",
 "local": true,
 "momio": -136.0
@@ -7565,10 +7565,10 @@
 "sp": {
 "pick": "DAL",
 "linea": -2.5,
-"p": 0.5433,
+"p": 0.5431,
 "push": 0.0,
 "momio": -110.0,
-"dif": 2.78,
+"dif": 2.76,
 "linea_fav": 2.5
 },
 "tot": {
@@ -7577,14 +7577,14 @@
 "p": 0.5294,
 "push": 0.0,
 "momio": -105.0,
-"dif": 1.82
+"dif": 1.84
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_PHI_SF": {
 "id": "2026_17_PHI_SF",
@@ -7599,7 +7599,7 @@
 },
 "ml": {
 "pick": "SF",
-"p": 0.904,
+"p": 0.9039,
 "fav_mercado": "SF",
 "local": true,
 "momio": -1800.0
@@ -7607,26 +7607,26 @@
 "sp": {
 "pick": "PHI",
 "linea": 17.5,
-"p": 0.5313,
+"p": 0.5314,
 "push": 0.0,
 "momio": -115.0,
-"dif": 0.79,
+"dif": 0.81,
 "linea_fav": 17.5
 },
 "tot": {
 "pick": "Over",
 "linea": 45.5,
-"p": 0.5221,
+"p": 0.5222,
 "push": 0.0,
 "momio": -110.0,
-"dif": 0.01
+"dif": 0.05
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_PIT_TEN": {
 "id": "2026_17_PIT_TEN",
@@ -7641,7 +7641,7 @@
 },
 "ml": {
 "pick": "PIT",
-"p": 0.5554,
+"p": 0.5555,
 "fav_mercado": "PIT",
 "local": false,
 "momio": -126.0
@@ -7649,10 +7649,10 @@
 "sp": {
 "pick": "PIT",
 "linea": -1.5,
-"p": 0.5239,
+"p": 0.524,
 "push": 0.0,
 "momio": -112.0,
-"dif": 0.83,
+"dif": 0.85,
 "linea_fav": 1.5
 },
 "tot": {
@@ -7668,7 +7668,7 @@
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_SEA_CAR": {
 "id": "2026_17_SEA_CAR",
@@ -7683,7 +7683,7 @@
 },
 "ml": {
 "pick": "SEA",
-"p": 0.6458,
+"p": 0.6459,
 "fav_mercado": "SEA",
 "local": false,
 "momio": -194.0
@@ -7691,10 +7691,10 @@
 "sp": {
 "pick": "SEA",
 "linea": -3.5,
-"p": 0.5089,
+"p": 0.509,
 "push": 0.0,
 "momio": -110.0,
-"dif": 2.0,
+"dif": 2.01,
 "linea_fav": 3.5
 },
 "tot": {
@@ -7703,14 +7703,14 @@
 "p": 0.5161,
 "push": 0.0,
 "momio": -120.0,
-"dif": 1.98
+"dif": 1.99
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_17_WAS_JAX": {
 "id": "2026_17_WAS_JAX",
@@ -7725,34 +7725,34 @@
 },
 "ml": {
 "pick": "JAX",
-"p": 0.7917,
+"p": 0.7736,
 "fav_mercado": "JAX",
 "local": true,
 "momio": -460.0
 },
 "sp": {
-"pick": "JAX",
-"linea": -7.5,
-"p": 0.5012,
+"pick": "WAS",
+"linea": 7.5,
+"p": 0.5076,
 "push": 0.0,
-"momio": -115.0,
-"dif": 0.31,
+"momio": -105.0,
+"dif": 0.2,
 "linea_fav": 7.5
 },
 "tot": {
 "pick": "Under",
 "linea": 46.5,
-"p": 0.5049,
+"p": 0.5058,
 "push": 0.0,
 "momio": -110.0,
-"dif": 1.99
+"dif": 2.36
 },
 "valor": [],
 "senal": [],
 "fuente": "en vivo",
 "exacto": true,
 "preliminar": true,
-"registrado": "2026-12-27T03:58Z"
+"registrado": "2026-12-27T04:55Z"
 },
 "2026_01_NE_SEA": {
 "id": "2026_01_NE_SEA",
