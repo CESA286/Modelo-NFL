@@ -167,3 +167,7 @@ Apuesta solo lo que puedas perder. Ningún modelo garantiza ganancias.
 ## Props contra líneas reales (desde el 27-dic-2026)
 - `python bajar_props.py SF_KC` baja 6 mercados de un partido (6 créditos), SOLO cuando el usuario lo pide. Guarda todas las casas en `data/props_lineas.csv` con la proyección y la probabilidad del modelo, y FanDuel en `data/semillas/` para la página.
 - Sin monto sugerido hasta medir resultados. `config/bajas_manual.json` ("rol_nuevo") marca proyecciones no confiables.
+
+## Props: uso según quién juega (27-dic-2026)
+- `nflmodel/roles.py` agrega a RB y WR/TE la participación repartida solo entre los que juegan hoy, la competencia activa, el último partido y el uso en partidos con el mismo líder o sin los que faltan. `activos_hoy()` y `ausentes()` en `props.py` deciden quién juega.
+- Los que no juegan ya no ocupan lugar en la lista: se proyecta al suplente.

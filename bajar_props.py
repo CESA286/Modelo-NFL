@@ -80,13 +80,13 @@ def main():
         T = tabla(J, r.game_id, D["props"])
         f = "data/props_lineas.csv"
         old = pd.read_csv(f) if os.path.exists(f) else pd.DataFrame()
-        pd.concat([old, T], ignore_index=True).drop_duplicates(["game_id", "ts", "book", "stat", "jugador", "linea"]).to_csv(f, index=False)
+        pd.concat([old, T], ignore_index=True).drop_duplicates(["game_id", "ts", "book", "stat", "jugador", "linea"], keep="last").to_csv(f, index=False)
         F = T[(T.book == "fanduel") & T.proyeccion.notna()]
         pr = {f"{r.game_id}|{x.player_id}|{x.stat}": {"L": None if x.stat == "anytd" else x.linea, "oo": x.over,
               "ou": None if pd.isna(x.under) else x.under, "edit": True} for x in F.itertuples()}
         ts = F.ts.max()
         os.makedirs("data/semillas", exist_ok=True)
-        json.dump({"id": f"fanduel_{ts}_{q}", "game_id": r.game_id, "ts": ts, "props": pr, "faltan": []},
+        json.dump({"id": f"fanduel_{ts}_{q}_{len(pr)}", "game_id": r.game_id, "ts": ts, "props": pr, "faltan": []},
                   open(f"data/semillas/{r.game_id}.semilla.json", "w"), indent=0)
         print(r.game_id, len(T), "líneas ·", len(pr), "de FanDuel en la página")
 

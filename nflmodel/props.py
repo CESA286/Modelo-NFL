@@ -20,6 +20,7 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
 
 from .data import norm_team
+from .roles import F_C, F_T, rol
 
 STATS_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{year}.csv"
 INJ_URL = "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_{year}.csv"
@@ -373,6 +374,9 @@ def candidates(pw: pd.DataFrame, games: pd.DataFrame, upcoming_games: pd.DataFra
             r6 = r6[r6.n >= 2]
             rb6 = r6[r6.grp == "RB"].assign(u=lambda x: x.car + 0.6 * x.tgt).sort_values("u", ascending=False)
             wr6 = r6[r6.grp == "WR"].sort_values("tgt", ascending=False)
+            # los que no juegan no ocupan lugar: entra el siguiente con más uso
+            no = {k for k, v in rep.get(int(gm.week), {}).items() if v[0] in ("Out", "Doubtful")}
+            rb, wr, rb6, wr6 = (x[~x.player_id.isin(no)] for x in (rb, wr, rb6, wr6))
             seen = set()
             for p_, g_ in ([(p_, "RB") for p_ in rb.player_id.head(2)] + [(p_, "RB") for p_ in rb6.player_id.head(2)] +
                            [(p_, "WR") for p_ in wr.player_id.head(4)] + [(p_, "WR") for p_ in wr6.player_id.head(4)]):
@@ -484,6 +488,54 @@ def _matchup(dt, grp, stat, opp):
     return {"rank": rank, "val": round(float(v[opp]), 2), "lab": lab, "n": int(v.notna().sum())}
 
 
+def ausentes(injuries: pd.DataFrame | None, season: int, week: int) -> set:
+    """Quiénes no juegan esa semana: su reporte (Out/Doubtful) y el estatus del roster. Si todavía no sale el
+    reporte de esa semana, los que estuvieron fuera la anterior. (Antes se tomaba el último reporte de cada
+    jugador, de cualquier semana, y quien ya había regresado podía seguir contando como ausente.)"""
+    if injuries is None or not len(injuries):
+        return set()
+    I = injuries[(injuries.season == season) & injuries.report_status.notna()]
+    fuera = I.report_status.isin(["Out", "Doubtful"])
+    hoy = set(I[fuera & (I.week == week)].gsis_id)
+    oficial = I.practice_status.notna() if "practice_status" in I else I.week.notna()
+    if not (oficial & (I.week == week)).any():
+        hoy |= set(I[fuera & oficial & (I.week == week - 1)].gsis_id)
+    return hoy
+
+
+def activos_hoy(pw: pd.DataFrame, upcoming_games: pd.DataFrame, absent: dict, ex: pd.DataFrame | None = None,
+                injuries: pd.DataFrame | None = None, roster: str = "data/roster_semanal_*.csv") -> dict:
+    """{(game_id, team): jugadores que juegan}, con la misma regla de la prueba: los que jugaron el último partido
+    del equipo o regresan hoy de una lesión, siguen en el roster activo y no están fuera en el reporte."""
+    fs = sorted(glob.glob(roster))
+    R = pd.read_csv(fs[-1], low_memory=False).dropna(subset=["gsis_id"]) if fs else None
+    sem = sorted(R.week.unique()) if R is not None else []
+    hoy = R[R.week == sem[-1]] if sem else None
+    ant = R[R.week == sem[-2]] if len(sem) > 1 else None
+    s = pw[["game_id", "team", "player_id", "t"]]
+    con_jugadas = ex[ex.snap_pct > 0].groupby("game_id").player_id.apply(set).to_dict() if ex is not None else {}
+    out = {}
+    for g in upcoming_games.itertuples():
+        t = g.season * 30 + g.week
+        for team in (g.home_team, g.away_team):
+            e = s[(s.team == team) & (s.t < t)]
+            if e.empty:
+                continue
+            ult = e.sort_values("t").game_id.iloc[-1]
+            act = set(hoy[(hoy.team == team) & (hoy.status == "ACT")].gsis_id) if hoy is not None else set(e[e.t >= t - 10].player_id)
+            juega = set(e[e.game_id == ult].player_id) | con_jugadas.get(ult, set())
+            # regresan: tenían uso con el equipo, no jugaron el último partido por lesión o reserva y hoy están disponibles
+            prev = set(e[e.t >= t - 34].player_id) - juega
+            fuera = set()
+            if injuries is not None and len(injuries):
+                fuera |= set(injuries[(injuries.season == g.season) & (injuries.week.isin([g.week - 1, g.week - 2]))
+                                      & injuries.report_status.isin(["Out", "Doubtful"])].gsis_id)
+            if ant is not None:
+                fuera |= set(ant[(ant.team == team) & (ant.status != "ACT")].gsis_id)
+            out[(g.game_id, team)] = ((juega | (prev & fuera)) & act) - absent.get(g.game_id, set())
+    return out
+
+
 def run_props(pw, games, upcoming_games, injuries, ex=None, proe=None, verbose=False, clima=None):
     """Entrena, calibra y proyecta. Devuelve (jugadores_por_partido, calibración, métricas)."""
     import warnings
@@ -493,11 +545,9 @@ def run_props(pw, games, upcoming_games, injuries, ex=None, proe=None, verbose=F
     cand = candidates(pw, games, upcoming_games, injuries)
     d = build(pw, games, cand.drop(columns=["estado", "lesion"]))
     if ex is not None and proe is not None:
-        absent = set()
-        if injuries is not None and len(injuries):
-            inj = injuries[injuries.report_status.notna()].sort_values("week").groupby("gsis_id").tail(1)
-            absent = set(inj[inj.report_status.isin(["Out", "Doubtful"])].gsis_id)
+        absent = {g.game_id: ausentes(injuries, int(g.season), int(g.week)) for g in upcoming_games.itertuples()}
         d = add_extras(d, pw, ex, proe, absent)
+        d = rol(pw, d, ex, activos_hoy(pw, upcoming_games, absent, ex, injuries))
     models, oos, metrics = fit_all(d, games, verbose=verbose)
     cal, tables = calibrate(oos)
     up = d[d[["game_id", "player_id"]].apply(tuple, axis=1).isin(set(zip(cand.game_id, cand.player_id))) & d["completions"].isna() & d["targets"].isna()]
@@ -599,7 +649,7 @@ def build_extras(pbp_dir: str, snaps_dir: str, players_csv: str, years):
     return ex, proe
 
 
-def vacated(pw: pd.DataFrame, rows: pd.DataFrame, absent_ids: set | None = None) -> pd.DataFrame:
+def vacated(pw: pd.DataFrame, rows: pd.DataFrame, absent_ids: set | dict | None = None) -> pd.DataFrame:
     """Targets/acarreos que dejan libres los compañeros que jugaron hace poco y no juegan hoy.
     Histórico: ausente = no aparece en el partido. Próximos partidos: ausente = Out/Doubtful."""
     share = pw.assign(ts=pw.targets / pw.groupby(["game_id", "team"]).targets.transform("sum"),
@@ -617,7 +667,8 @@ def vacated(pw: pd.DataFrame, rows: pd.DataFrame, absent_ids: set | None = None)
             if r.game_id in played:
                 gone = rec.index.difference(list(played[r.game_id]))
             else:
-                gone = rec.index.intersection(list(absent_ids or []))
+                aus = absent_ids.get(r.game_id, set()) if isinstance(absent_ids, dict) else absent_ids
+                gone = rec.index.intersection(list(aus or []))
             ts, cs = rec.loc[gone, "ts"], rec.loc[gone, "cs"]
             out.append((r.game_id, team, float(ts[ts >= 0.08].clip(0, 0.5).sum()), float(cs[cs >= 0.10].clip(0, 0.8).sum())))
     return pd.DataFrame(out, columns=["game_id", "team", "vac_tgt", "vac_car"])
@@ -639,8 +690,8 @@ def add_extras(d: pd.DataFrame, pw: pd.DataFrame, ex: pd.DataFrame, proe: pd.Dat
 
 
 EXTRA_FEATS = {"QB": ["e_proe", "vac_tgt"],
-               "RB": ["e4_snap_pct", "e12_snap_pct", "e4_rz_car", "e12_rz_car", "e4_rz_tgt", "e_proe", "vac_tgt", "vac_car"],
-               "WR": ["e4_snap_pct", "e12_snap_pct", "e4_rz_tgt", "e12_rz_tgt", "e_proe", "vac_tgt"]}
+               "RB": ["e4_snap_pct", "e12_snap_pct", "e4_rz_car", "e12_rz_car", "e4_rz_tgt", "e_proe", "vac_tgt", "vac_car"] + F_T + F_C,
+               "WR": ["e4_snap_pct", "e12_snap_pct", "e4_rz_tgt", "e12_rz_tgt", "e_proe", "vac_tgt"] + F_T}
 
 
 # ----------------------------------------------------------------------------- bajas (roster y manuales)
