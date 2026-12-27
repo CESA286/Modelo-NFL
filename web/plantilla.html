@@ -397,7 +397,7 @@ details.help[open] > .lead, details.help[open] > .sub { background: var(--card);
 .calbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--good); opacity: .8; }
 .calbar b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
 .cmpb { border-top: 1px solid var(--line); padding: 12px 18px 14px; }
-.cmpb h4, .lmove h4 { margin: 0 0 4px; font: 700 13px var(--font-display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.cmpb h4 { margin: 0 0 4px; font: 700 13px var(--font-display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .cmpt { width: 100%; border-collapse: collapse; font-size: 12px; }
 .cmpt th { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding: 6px 6px; text-align: right; white-space: nowrap; }
 .cmpt th:first-child, .cmpt td:first-child { text-align: left; }
@@ -408,7 +408,6 @@ details.help[open] > .lead, details.help[open] > .sub { background: var(--card);
 .cmpt td.best.val .e { color: var(--good-ink); }
 .cmpt tr.sel td:first-child { font-weight: 700; }
 .cmpt tr.fair td { color: var(--muted); font-style: italic; }
-.lmove { border-top: 1px solid var(--line); padding: 12px 18px 16px; }
 details.fold { padding-top: 0; padding-bottom: 0; }
 details.fold[open] { padding-bottom: 14px; }
 details.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 46px; user-select: none; }
@@ -419,17 +418,6 @@ details.fold > summary .fs .si { color: var(--good); }
 details.fold > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-2px); flex: 0 0 auto; transition: transform .15s; }
 details.fold[open] > summary::after { transform: rotate(225deg) translate(-2px, 0); }
 details.fold > summary:hover h4, details.fold > summary:hover .fs { color: var(--ink); }
-.lmove .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
-@media (max-width: 700px) { .lmove .grid3 { grid-template-columns: minmax(0, 1fr); } }
-.lmove .mini { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px 4px; background: var(--soft); }
-.lmove .mini .t { font: 600 12px var(--font-body); color: var(--muted); text-transform: uppercase; letter-spacing: .07em; display: flex; justify-content: space-between; gap: 6px; }
-.lmove .mini .t b { color: var(--ink); font-family: var(--font-mono); text-transform: none; letter-spacing: 0; }
-.lmove svg { display: block; width: 100%; height: auto; }
-.lmove svg .ln { fill: none; stroke: var(--accent); stroke-width: 2; }
-.lmove svg .pt { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
-.lmove svg .pt.cl { fill: var(--accent); }
-.lmove svg .gl { stroke: var(--line); stroke-width: 1; }
-.lmove svg .val { fill: var(--ink); font: 600 12px var(--font-mono); }
 
 /* ---------- registro / mis apuestas ---------- */
 .reg .cl { font: 12px var(--font-mono); color: var(--muted); margin-top: 2px; white-space: nowrap; }
@@ -896,12 +884,17 @@ tr.les td { background: var(--warn-bg); }
 .juegonota{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--card2);font-size:13px;color:var(--ink)}
 .pmbox{margin:14px 0 2px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .pmbox h4{margin:0;font:700 19px var(--font-display);letter-spacing:.02em}
+.pmhd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.pmtab{display:inline-flex;padding:3px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.pmtab button{font:600 14px var(--font-body);min-height:38px;padding:0 16px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+.pmtab button[aria-pressed="true"]{background:var(--card2);color:var(--ink);box-shadow:0 0 0 1px var(--line2)}
 .pmbox .pmsub{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .pmchart{position:relative;margin:14px 0 6px;height:270px}
 .pmchart svg{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
 .pmchart text{font:12px var(--font-body);fill:var(--muted);font-variant-numeric:tabular-nums}
 .pmchart .gl{stroke:var(--line);stroke-width:1}
 .pmchart .pl{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.pmchart .cas{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.pmchart .mod{stroke:var(--accent);stroke-width:2;stroke-dasharray:7 5}
 .pmchart .ab{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}
 .pmchart text.v{font:700 20px var(--font-display);fill:var(--ink)}
 .pmt{width:100%;border-collapse:collapse;font-size:14px}
@@ -909,7 +902,7 @@ tr.les td { background: var(--warn-bg); }
 .pmt th{font-weight:500;color:var(--muted);font-size:13px}.pmt th:first-child,.pmt td:first-child{text-align:left;font-weight:500}
 .pmt th i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .pmnote{margin-top:12px;font-size:13px;color:var(--muted)}.pmnote.av{padding:10px 12px;border-radius:10px;background:var(--accent-bg);color:var(--ink)}
-@media (max-width:640px){.pmbox{padding:16px 14px 14px}.pmchart{height:230px}}
+@media (max-width:640px){.pmtab{width:100%}.pmtab button{flex:1;min-height:44px;padding:0 6px}.pmbox{padding:16px 14px 14px}.pmchart{height:230px}}
 </style>
 <script>
 window.TEMA = (() => {
@@ -1565,27 +1558,6 @@ function verBitacora() { const b = document.querySelector('[data-tabgo="bitacora
 const weekGames = () => DATA.partidos.filter(g => g.semana === S.week).sort((x, y) => (x.fecha + (x.hora || "")).localeCompare(y.fecha + (y.hora || "")));
 
 const tsLabel = ts => { const d = new Date(ts.replace("Z", ":00Z")); return isNaN(d) ? ts : d.toLocaleDateString("es-MX", { weekday: "short", day: "numeric" }) + " " + d.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" }); };
-function miniChart(pts, fmt) {
-  // pts: [{v, ts, cierre}] en orden de tiempo; escalón (las líneas cambian por saltos)
-  const W = 300, H = 96, pl = 8, pr = 8, pt = 18, pb = 22;
-  const vals = pts.map(p => p.v), lo0 = Math.min(...vals), hi0 = Math.max(...vals);
-  const pad = Math.max(0.5, (hi0 - lo0) * 0.25), lo = lo0 - pad, hi = hi0 + pad;
-  const x = i => pts.length === 1 ? W / 2 : pl + i * (W - pl - pr) / (pts.length - 1);
-  const y = v => pt + (H - pt - pb) * (hi - v) / (hi - lo || 1);
-  let d = `M${x(0)},${y(pts[0].v)}`;
-  for (let i = 1; i < pts.length; i++) d += ` H${x(i)} V${y(pts[i].v)}`;
-  let sv = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Movimiento de la línea">`;
-  sv += `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${H - pb + 2}" y2="${H - pb + 2}"/>`;
-  sv += `<path class="ln" d="${d}"/>`;
-  pts.forEach((p, i) => {
-    const anchor = pts.length === 1 ? "middle" : i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle";
-    const show = i === 0 || i === pts.length - 1 || pts[i].v !== pts[i - 1].v;
-    sv += `<circle class="pt${p.cierre ? " cl" : ""}" cx="${x(i)}" cy="${y(p.v)}" r="3.5"><title>${tsLabel(p.ts)}${p.cierre ? " (cierre)" : ""}: ${fmt(p.v)}</title></circle>`;
-    if (show) sv += `<text class="val" x="${x(i)}" y="${y(p.v) - 7}" text-anchor="${anchor}">${fmt(p.v)}</text>`;
-    if (i === 0 || i === pts.length - 1) sv += `<text x="${x(i)}" y="${H - 6}" text-anchor="${anchor}">${p.cierre ? "cierre" : tsLabel(p.ts)}</text>`;
-  });
-  return sv + `</svg>`;
-}
 function compareHTML(g) {
   const C = CASAS[g.id]; if (!C) return "";
   const N = DATA.casas_nombres || {}, h = g.local, a = g.visita;
@@ -1619,28 +1591,6 @@ function compareHTML(g) {
 // secciones plegables abiertas (se recuerdan al recalcular una tarjeta)
 const OPENSEC = new Set();
 document.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details[data-sec]")) d.open ? OPENSEC.add(d.dataset.sec) : OPENSEC.delete(d.dataset.sec); }, true);
-function lineMoveHTML(g) {
-  const Hh = DATA.lineas && DATA.lineas[g.id];
-  if (!Hh || !Hh.length) return "";
-  const h = g.local;
-  const series = (f, fmt, title) => {
-    const pts = Hh.filter(x => ok(f(x))).map(x => ({ v: f(x), ts: x.ts, cierre: x.tipo === "cierre" }));
-    if (!pts.length) return "";
-    const first = pts[0].v, last = pts[pts.length - 1].v;
-    const mv = pts.length > 1 && last !== first ? `${fmt(first)} → ${fmt(last)}` : fmt(last);
-    return `<div class="mini"><div class="t"><span>${title}</span><b>${mv}</b></div>${miniChart(pts, fmt)}</div>`;
-  };
-  const n = Hh.length;
-  const note = n === 1 ? `Solo hay una foto (${tsLabel(Hh[0].ts)}). La gráfica se llena cada vez que se actualizan los datos.`
-    : `${n} fotos desde ${tsLabel(Hh[0].ts)}. Cada punto es una actualización de datos; el punto relleno es la línea de cierre.`;
-  const sp = Hh.filter(x => ok(x.spread_line)), mvs = sp.length > 1 && sp[0].spread_line !== sp[sp.length - 1].spread_line
-    ? `Spread ${h} ${hcap(-sp[0].spread_line)} → ${hcap(-sp[sp.length - 1].spread_line)}` : sp.length ? `Spread ${h} ${hcap(-sp[sp.length - 1].spread_line)} · sin cambios` : `${n} foto${n === 1 ? "" : "s"}`;
-  return `<details class="lmove fold" data-sec="mov|${g.id}"${OPENSEC.has("mov|" + g.id) ? " open" : ""}><summary><h4>Movimiento de líneas</h4><span class="fs">${mvs}</span></summary><p class="sub" style="margin:0;font-size:12px">${note}</p><div class="grid3">
-    ${series(x => ok(x.spread_line) ? -x.spread_line : null, v => `${h} ${hcap(v)}`, `Spread ${nick(h)}`)}
-    ${series(x => x.total_line, v => String(v), "Total")}
-    ${series(x => x.home_moneyline, v => odd(v), `Ganador ${nick(h)}`)}
-  </div></details>`;
-}
 function predHTML(g, R) {
   const L = R.L, h = g.local, a = g.visita, b = R.bets;
   const est = estadoTxt(g);
@@ -1715,7 +1665,6 @@ function cardHTML(g) {
     <div class="gfoot"><span>${finalTxt}${ok(R.pcp) && R.pcp > 0.001 ? ` · push spread ${pct(R.pcp)}` : ""}</span>
       <button class="btn" type="button" data-reset="${id}">Restablecer líneas</button></div>
     ${compareHTML(g)}
-    ${lineMoveHTML(g)}
     </div></div>
   </article>`;
 }
@@ -1921,30 +1870,92 @@ function pmCols(g) {
   return [a, d(a, b) < 90 ? (d(a, css("--ink")) < 90 ? css("--accent") : css("--ink")) : b];
 }
 const pmDia = s => new Date(s * 1000).toLocaleDateString("es-MX", { day: "numeric", month: "short" });
+let PMT = "gana";   // mercado elegido: gana | sp | tot (se conserva al cambiar de partido)
+const casaNom = g => S.casa !== "consenso" && CASAS[g.id] && CASAS[g.id][S.casa] ? ((DATA.casas_nombres || {})[S.casa] || S.casa) : "Casas";
+// historial de líneas de tu casa; si no hay, el de consenso. [[segundo, spread_line, total_line]]
+function histLineas(g) {
+  const v = (CASAS[g.id] || {})[S.casa], c = ((DATA.casas_hist || {})[g.id] || {})[S.casa]; if (v && ok(v.spread_line) && ok(v.total_line) && c && c.length) return { n: casaNom(g), H: c };
+  const H = ((DATA.lineas || {})[g.id] || []).filter(x => x.tipo !== "cierre" && ok(x.spread_line) && ok(x.total_line)).map(x => [Math.round(new Date(x.ts.replace("Z", ":00Z")) / 1000), x.spread_line, x.total_line]);
+  return { n: "Casas", H };
+}
+const favTxt = (g, sl) => Math.abs(sl) < 0.05 ? "partido parejo" : `${nick(sl > 0 ? g.local : g.visita)} ${hcap(-Math.abs(Math.round(10 * sl) / 10))}`;
+const pmVol = v => v >= 1e6 ? (v / 1e6).toFixed(1) + " millones de" : v >= 1000 ? Math.round(v / 1000) + " mil" : String(v);
+const pmTabla = (tit, a, b, filas) => `<table class="pmt"><thead><tr><th>${tit}</th><th>${a}</th><th>${b}</th></tr></thead><tbody>${filas.map(([n, x, y, tip]) => `<tr${tip ? ` title="${tip}"` : ""}><td>${n}</td><td>${(100 * x).toFixed(1)}%</td><td>${(100 * y).toFixed(1)}%</td></tr>`).join("")}</tbody></table>`;
+const SINCOM = "Quitando la comisión de la casa";
 function polyHTML(g, R) {
-  const P = g.poly; if (!P || !ok(P.p)) return "";
-  const L = R.L, H = P.h || [], [cl, cv] = pmCols(g), fmt = v => (100 * v).toFixed(1) + "%";
-  const hayCasa = ok(L.home_moneyline) && ok(L.away_moneyline), ca = hayCasa ? novig(L.home_moneyline, L.away_moneyline) : null;
-  const casaN = S.casa !== "consenso" && CASAS[g.id] && CASAS[g.id][S.casa] ? ((DATA.casas_nombres || {})[S.casa] || S.casa) : "Casas";
-  const fila = (n, p, tip) => `<tr${tip ? ` title="${tip}"` : ""}><td>${n}</td><td>${fmt(1 - p)}</td><td>${fmt(p)}</td></tr>`;
-  let frase = "", salto = "";
+  const P = g.poly, L = R.L, hayG = P && ok(P.p), hl = histLineas(g), tabs = [];
+  if (hayG) tabs.push(["gana", "Ganador"]);
+  if (ok(L.spread_line)) tabs.push(["sp", "Spread"]);
+  if (ok(L.total_line)) tabs.push(["tot", "Total"]);
+  if (!tabs.length) return "";
+  const t = tabs.some(x => x[0] === PMT) ? PMT : tabs[0][0], c = t === "gana" ? pmGana(g, R) : pmLinea(g, R, t, hl);
+  return `<div class="pmbox" id="pm-${g.id}"><div class="pmhd"><h4>Cómo se mueve el mercado</h4><div class="pmtab" role="group" aria-label="Mercado">${tabs.map(([k, n]) => `<button type="button" data-pmt="${k}" aria-pressed="${k === t}">${n}</button>`).join("")}</div></div>
+    ${c.frase ? `<p class="pmsub">${c.frase}</p>` : ""}${c.graf ? `<div class="pmchart" data-pm="${g.id}" data-t="${t}"></div>` : ""}${c.tabla}${c.extra || ""}<p class="pmnote">${c.nota}</p></div>`;
+}
+function pmGana(g, R) {
+  const P = g.poly, L = R.L, H = P.h || [], [cl, cv] = pmCols(g);
+  let frase = "", extra = "";
   if (H.length > 2) {
     const u = H[H.length - 1], c = u[1] - H[0][1], t = nick(c > 0 ? g.local : g.visita);
     frase = Math.abs(c) < 2 ? `En Polymarket casi no se ha movido desde el ${pmDia(H[0][0])}.` : `En Polymarket, ${t} subió ${Math.abs(c).toFixed(1)} puntos desde el ${pmDia(H[0][0])}.`;
     const ref = H.filter(z => z[0] <= u[0] - 86400).pop(), k = ref ? u[1] - ref[1] : 0;   // salto en las últimas 24 horas
-    if (Math.abs(k) >= 5) salto = `<div class="pmnote av"><b>${nick(k > 0 ? g.local : g.visita)} subió ${Math.abs(k).toFixed(1)} puntos en 24 horas.</b> Revisa si hubo una lesión o noticia.</div>`;
+    if (Math.abs(k) >= 5) extra = `<div class="pmnote av"><b>${nick(k > 0 ? g.local : g.visita)} subió ${Math.abs(k).toFixed(1)} puntos en 24 horas.</b> Revisa si hubo una lesión o noticia.</div>`;
   }
-  const d = 100 * (R.pw - P.p), ad = Math.abs(d), vol = P.vol >= 1e6 ? (P.vol / 1e6).toFixed(1) + " millones de" : P.vol >= 1000 ? Math.round(P.vol / 1000) + " mil" : P.vol;
+  const filas = [["Polymarket", 1 - P.p, P.p]], d = 100 * (R.pw - P.p), ad = Math.abs(d);
+  if (ok(L.home_moneyline) && ok(L.away_moneyline)) { const ca = novig(L.home_moneyline, L.away_moneyline); filas.push([casaNom(g), 1 - ca, ca, SINCOM]); }
+  filas.push(["Modelo", 1 - R.pw, R.pw]);
   const nota = ad < 3 ? "El modelo y Polymarket casi coinciden." : `El modelo le da ${ad.toFixed(1)} puntos más a ${nick(d > 0 ? g.local : g.visita)} que Polymarket. No es señal de apuesta: en 23 partidos así de esta temporada, el modelo no tuvo ventaja.`;
-  return `<div class="pmbox" id="pm-${g.id}"><h4>Cómo se mueve el mercado</h4>${frase ? `<p class="pmsub">${frase}</p>` : ""}
-    ${H.length > 2 ? `<div class="pmchart" data-pm="${g.id}"></div>` : ""}
-    <table class="pmt"><thead><tr><th>Probabilidad de ganar</th><th><i style="background:${cv}"></i>${nick(g.visita)}</th><th><i style="background:${cl}"></i>${nick(g.local)}</th></tr></thead><tbody>
-    ${fila("Polymarket", P.p)}${ok(ca) ? fila(casaN, ca, "Quitando la comisión de la casa") : ""}${fila("Modelo", R.pw)}</tbody></table>${salto}
-    <p class="pmnote">${nota} ${started(g) ? "Precio de antes del inicio" : "Precio del " + polyTs(P.ts)}${ok(P.vol) ? `; se han apostado ${vol} dólares${P.vol < 5000 ? " (poco: es menos confiable)" : ""}` : ""}. Es referencia: no cambia el modelo.</p></div>`;
+  return { frase, extra, graf: H.length > 2, tabla: pmTabla("Probabilidad de ganar", `<i style="background:${cv}"></i>${nick(g.visita)}`, `<i style="background:${cl}"></i>${nick(g.local)}`, filas),
+    nota: `${nota} ${started(g) ? "Precio de antes del inicio" : "Precio del " + polyTs(P.ts)}${ok(P.vol) ? `; se han apostado ${pmVol(P.vol)} dólares${P.vol < 5000 ? " (poco: es menos confiable)" : ""}` : ""}. Es referencia: no cambia el modelo.` };
+}
+function pmLinea(g, R, t, hl) {
+  const L = R.L, sp = t === "sp", k = sp ? 1 : 2, H = hl.H, Q = !started(g) && g.poly && g.poly[t], linea = sp ? L.spread_line : L.total_line, proy = sp ? R.m : R.tot;
+  const f = v => sp ? favTxt(g, v) : String(v), filas = [];
+  let frase = "";
+  if (H.length) { const a = H[0], b = H[H.length - 1];
+    frase = H.length < 2 ? `Solo hay una consulta, del ${pmDia(a[0])}: ${f(a[k])}.` : a[k] !== b[k] ? `En ${hl.n === "Casas" ? "las casas" : hl.n}, el ${pmDia(a[0])} estaba en ${f(a[k])} y ${started(g) ? "cerró" : "ahora está"} en ${f(b[k])}.`
+      : `En ${hl.n === "Casas" ? "las casas" : hl.n}, ${H.some(z => z[k] !== a[k]) ? "se movió y regresó a" : `no se ha movido desde el ${pmDia(a[0])}:`} ${f(b[k])}.`; }
+  if (Q && ok(Q.p)) { const n = Q.linea === linea ? "Polymarket" : `Polymarket (con ${f(Q.linea)})`; filas.push(sp ? [n, 1 - Q.p, Q.p] : [n, Q.p, 1 - Q.p]); }
+  const [o1, o2] = sp ? [L.home_spread_odds, L.away_spread_odds] : [L.over_odds, L.under_odds];
+  if (ok(o1) && ok(o2)) { const q = novig(o1, o2); filas.push(sp ? [casaNom(g), 1 - q, q, SINCOM] : [casaNom(g), q, 1 - q, SINCOM]); }
+  const pr = sp ? R.pc : R.po, pu = sp ? R.pcp : R.pop;      // sin contar el push, para comparar igual que los momios
+  if (ok(pr)) { const q = pr / (1 - pu); filas.push(sp ? ["Modelo", 1 - q, q] : ["Modelo", q, 1 - q]); }
+  const d = proy - linea, ad = Math.abs(d), sg = senalesDe(g).some(x => x.mercado === (sp ? "spread" : "total"));
+  const nota = `El modelo proyecta ${sp ? favTxt(g, proy) : proy.toFixed(1) + " puntos"}, ${ad < 0.05 ? "igual que la línea actual" : `a ${ad.toFixed(1)} de la línea actual`}.${sg ? " Este partido tiene señal temprana." : ""}`;
+  const poly = started(g) ? "" : Q && ok(Q.p) ? ` En ese mercado de Polymarket se han apostado ${pmVol(Q.vol)} dólares.` : ` Polymarket ${Q ? "tiene muy poco dinero" : "todavía no tiene precio útil"} en este ${sp ? "spread" : "total"}: se muestra solo la casa.`;
+  return { frase, graf: H.length > 1, nota: `${nota}${poly} Es referencia: no cambia el modelo.`,
+    tabla: pmTabla(sp ? "Probabilidad de cubrir" : "Probabilidad", sp ? `${nick(g.visita)} ${hcap(linea)}` : `Over ${linea}`, sp ? `${nick(g.local)} ${hcap(-linea)}` : `Under ${linea}`, filas) };
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-pmt]"); if (!b) return;
+  PMT = b.dataset.pmt; const act = b.closest(".pmbox").id;
+  document.querySelectorAll(".pmbox").forEach(x => { const g = DATA.partidos.find(q => "pm-" + q.id === x.id); if (g) x.outerHTML = polyHTML(g, compute(g)); });
+  const n = document.querySelector(`#${CSS.escape(act)} [data-pmt="${PMT}"]`); if (n) n.focus({ preventScroll: true });
+});
+// Línea de la casa (escalones: cambia de golpe) contra la proyección del modelo
+function pmDrawLinea(el, g) {
+  const W = Math.round(el.clientWidth), A = el.clientHeight, sp = el.dataset.t === "sp", R = compute(g), hl = histLineas(g), k = sp ? 1 : 2, movil = W < 520;
+  const loc = !sp || hl.H[hl.H.length - 1][1] >= 0, sig = loc ? 1 : -1, H = hl.H.map(z => [z[0], sig * z[k]]), mo = sig * (sp ? R.m : R.tot);   // en spread: puntos a favor del favorito actual
+  const x0 = sp ? 44 : 38, x1 = W - (movil ? 92 : 118), y0 = 14, y1 = A - 28, vs = H.map(z => z[1]).concat(mo);
+  let lo = Math.floor(Math.min(...vs) - 0.6), hi = Math.ceil(Math.max(...vs) + 0.6); while (hi - lo < 4) { hi++; if (hi - lo < 4) lo--; }
+  const paso = hi - lo > 12 ? 4 : hi - lo > 5 ? 2 : 1, a = H[0][0], b = H[H.length - 1][0], X = s => x0 + (s - a) / (b - a || 1) * (x1 - x0), Y = v => y1 - (v - lo) / (hi - lo) * (y1 - y0);
+  const f = v => sp ? (Math.abs(v) < 0.05 ? "PK" : hcap(-Math.round(10 * v) / 10)) : (Math.round(10 * v) / 10).toFixed(1);
+  let sv = ""; for (let v = Math.ceil(lo / paso) * paso; v <= hi; v += paso) sv += `<line class="gl" x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${x0 - 8}" y="${Y(v) + 4}" text-anchor="end">${sp ? f(v) : v}</text>`;
+  const n = movil ? 3 : 5; for (let i = 0; i < n; i++) sv += `<text x="${X(a + (b - a) * i / (n - 1))}" y="${A - 6}" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}">${pmDia(a + (b - a) * i / (n - 1))}</text>`;
+  const u = H[H.length - 1][1]; let yc = Y(u), ym = Y(mo);
+  if (Math.abs(yc - ym) < 48) { const m = Math.min(y1 - 40, Math.max(y0 + 40, (yc + ym) / 2)), s = yc <= ym ? -1 : 1; yc = m + s * 24; ym = m - s * 24; }
+  yc = Math.max(y0 + 8, Math.min(y1 - 14, yc)); ym = Math.max(y0 + 8, Math.min(y1 - 14, ym));
+  const path = H.map((z, i) => (i ? "H" + X(z[0]).toFixed(1) + "V" : "M" + X(z[0]).toFixed(1) + ",") + Y(z[1]).toFixed(1)).join(""), eq = sp ? nick(loc ? g.local : g.visita) : "";
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${A}" role="img" aria-label="${sp ? "Spread de " + eq : "Total"} en ${hl.n}: de ${f(H[0][1])} a ${f(u)}. Proyección del modelo: ${f(mo)}.">${sv}<line class="ab" x1="0" x2="0" y1="${y0}" y2="${y1}" visibility="hidden"/>
+    <line class="mod" x1="${x0}" x2="${x1}" y1="${Y(mo)}" y2="${Y(mo)}"/><path class="cas" d="${path}"/><circle data-k="c" cx="${X(b)}" cy="${Y(u)}" r="5" fill="var(--ink)"/>
+    <text x="${x1 + 14}" y="${yc - 4}">${hl.n}</text><text class="v" data-v="c" x="${x1 + 14}" y="${yc + 16}">${f(u)}</text>
+    <text x="${x1 + 14}" y="${ym - 4}" style="fill:var(--accent-tx)">Modelo</text><text class="v" x="${x1 + 14}" y="${ym + 16}">${f(mo)}</text><text class="cu" y="${y0 - 3}" text-anchor="middle"></text></svg>`;
+  el.pm = { H, X, Y, a, b, x0, x1, paso: true, S: [["c", z => z[1], f]] };
 }
 // Se dibuja al tamaño real de la tarjeta, para que ocupe todo el ancho y el texto no se deforme.
 function pmDraw(el) {
-  const g = DATA.partidos.find(x => x.id === el.dataset.pm), W = Math.round(el.clientWidth), A = el.clientHeight; if (!g || !g.poly || W < 120) return;
+  const g = DATA.partidos.find(x => x.id === el.dataset.pm), W = Math.round(el.clientWidth), A = el.clientHeight; if (!g || W < 120) return;
+  if (el.dataset.t !== "gana") return pmDrawLinea(el, g);
   const H = g.poly.h, [cl, cv] = pmCols(g), movil = W < 520, x0 = 34, x1 = W - (movil ? 92 : 118), y0 = 10, y1 = A - 28;
   const m = Math.max(...H.map(z => Math.max(z[1], 100 - z[1]))), hi = Math.min(100, Math.ceil((m + 2) / 10) * 10), lo = 100 - hi;
   const a = H[0][0], b = H[H.length - 1][0], X = s => x0 + (s - a) / (b - a || 1) * (x1 - x0), Y = v => y1 - (v - lo) / (hi - lo) * (y1 - y0);
@@ -1960,11 +1971,11 @@ function pmDraw(el) {
   const fin = (eq, c, v, yy, k) => `<circle data-k="${k}" cx="${X(b)}" cy="${Y(v)}" r="5" fill="${c}"/><text x="${x1 + 14}" y="${yy - 4}">${nick(eq)}</text><text class="v" data-v="${k}" x="${x1 + 14}" y="${yy + 16}">${v.toFixed(1)}%</text>`;
   el.innerHTML = `<svg viewBox="0 0 ${W} ${A}" role="img" aria-label="Polymarket: ${nick(g.local)} ${u.toFixed(1)}%, ${nick(g.visita)} ${(100 - u).toFixed(1)}%. Empezó en ${H[0][1].toFixed(1)}% y ${(100 - H[0][1]).toFixed(1)}%.">${sv}<line class="ab" x1="0" x2="0" y1="${y0}" y2="${y1}" visibility="hidden"/>
     <path class="pl" stroke="${cv}" d="${path(v => 100 - v)}"/><path class="pl" stroke="${cl}" d="${path(v => v)}"/>${fin(g.visita, cv, 100 - u, yv, "v")}${fin(g.local, cl, u, yl, "l")}<text class="cu" y="${y0 + 2}" text-anchor="middle"></text></svg>`;
-  el.pm = { H, X, Y, a, b, x0, x1 };
+  el.pm = { H, X, Y, a, b, x0, x1, S: [["l", z => z[1], v => v.toFixed(1) + "%"], ["v", z => 100 - z[1], v => v.toFixed(1) + "%"]] };
 }
 function pmMarca(el, z) {   // z = punto señalado; sin z vuelve al precio actual
   const M = el.pm; if (!M) return; const q = z || M.H[M.H.length - 1], x = M.X(q[0]), $ = k => el.querySelector(k);
-  for (const [k, v] of [["l", q[1]], ["v", 100 - q[1]]]) { const c = $(`[data-k="${k}"]`); c.setAttribute("cx", x); c.setAttribute("cy", M.Y(v)); $(`[data-v="${k}"]`).textContent = v.toFixed(1) + "%"; }
+  for (const [k, de, f] of M.S) { const v = de(q), c = $(`[data-k="${k}"]`); c.setAttribute("cx", x); c.setAttribute("cy", M.Y(v)); $(`[data-v="${k}"]`).textContent = f(v); }
   const l = $(".ab"), t = $(".cu"); l.setAttribute("x1", x); l.setAttribute("x2", x); l.setAttribute("visibility", z ? "visible" : "hidden");
   t.textContent = z ? polyTs(z[0]) : ""; t.setAttribute("x", Math.max(M.x0 + 60, Math.min(M.x1 - 60, x)));
 }
@@ -1973,7 +1984,7 @@ function pmTouch(e) {
   document.querySelectorAll(".pmchart").forEach(c => { if (c !== el && c.pmOn) { c.pmOn = false; pmMarca(c); } });
   if (!el || !el.pm) return;
   const M = el.pm, s = M.a + (e.clientX - el.getBoundingClientRect().left - M.x0) / (M.x1 - M.x0) * (M.b - M.a);
-  el.pmOn = true; pmMarca(el, M.H.reduce((p, q) => Math.abs(q[0] - s) < Math.abs(p[0] - s) ? q : p));
+  el.pmOn = true; pmMarca(el, M.paso ? [Math.max(M.a, Math.min(M.b, s)), (M.H.filter(z => z[0] <= s).pop() || M.H[0])[1]] : M.H.reduce((p, q) => Math.abs(q[0] - s) < Math.abs(p[0] - s) ? q : p));
 }
 document.addEventListener("pointermove", pmTouch);
 document.addEventListener("pointerdown", pmTouch);
@@ -1991,6 +2002,10 @@ async function polyVivo(g) {
     if (!(p > 0 && p < 1) || started(g)) return;
     const s = Math.round(Date.now() / 1000), H = g.poly.h, u = H[H.length - 1];
     g.poly.p = p; g.poly.ts = s; g.poly.vol = Math.round(+m.volume || g.poly.vol);
+    for (const k of ["sp", "tot"]) {   // spread y total del mismo mercado que se eligió al generar la página
+      const q = g.poly[k], w = q && q.slug && ev[0].markets.find(x => x.slug === q.slug); if (!w) continue;
+      const z = +JSON.parse(w.outcomePrices)[0]; if (z > 0 && z < 1) { q.p = q.slug.includes("-spread-away-") ? 1 - z : z; q.vol = Math.round(+w.volume || q.vol); }
+    }
     if (u && s - u[0] < 1800 && H.length > 1) u.splice(0, 2, s, Math.round(1000 * p) / 10); else H.push([s, Math.round(1000 * p) / 10]);
     const el = document.getElementById("pm-" + g.id); if (el) el.outerHTML = polyHTML(g, compute(g));
   } catch (e) {}

@@ -181,3 +181,21 @@ def update_team_totals(games: pd.DataFrame, game_ids, book: str = "fanduel") -> 
     df.to_csv(ACTUAL, index=False)
     info["partidos"] = n
     return info
+
+
+def historial(game_ids, games: pd.DataFrame) -> dict:
+    """{game_id: {casa: [[segundo, spread_line, total_line], ...]}}: solo los cambios y la última consulta, antes del inicio."""
+    from .registro import _inicio
+    if not os.path.exists(HIST):
+        return {}
+    d = pd.read_csv(HIST)
+    ko = {g["game_id"]: _inicio(pd.Series(g)) for g in games[games.game_id.isin(set(game_ids))].to_dict("records")}
+    d = d[d.game_id.isin(ko) & d.spread_line.notna() & d.total_line.notna()]
+    out = {}
+    for (gid, b), x in d.sort_values("ts").groupby(["game_id", "book"]):
+        P = [[int(pd.Timestamp(t).timestamp()), float(a), float(c)] for t, a, c in zip(x.ts, x.spread_line, x.total_line)
+             if pd.Timestamp(t) < ko[gid]]
+        K = [p for i, p in enumerate(P) if i in (0, len(P) - 1) or p[1:] != P[i - 1][1:]]
+        if K:
+            out.setdefault(gid, {})[b] = K
+    return out

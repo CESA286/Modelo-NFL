@@ -58,6 +58,35 @@ def _historia(tok: str, ini: int, fin: int, corte: int) -> list:
     return out
 
 
+def _linea(mk: list, tipo: str, linea, minimo: float = 5000) -> dict | None:
+    """Mercado de spread o total más cercano a la línea de la casa (a 1 punto o menos; si empatan, el de más dinero).
+    `p` = prob. de que cubra el LOCAL (spread) o de Over (total); `linea` en el formato de la página (> 0 = local favorito).
+    Con menos de `minimo` dólares el precio no es confiable y solo se devuelve el volumen."""
+    if linea is None or linea != linea:
+        return None
+    op = []
+    for m in mk:
+        if m.get("sportsMarketType") != tipo or m.get("closed") or m.get("line") is None:
+            continue
+        try:
+            p, x, v = float(json.loads(m["outcomePrices"])[0]), float(m["line"]), float(m.get("volume") or 0)
+        except Exception:
+            continue
+        if tipo == "spreads":           # la primera opción es el equipo del nombre, con su hándicap en `line`
+            if "-spread-home-" in m["slug"]:
+                x = -x
+            elif "-spread-away-" in m["slug"]:
+                p = 1 - p
+            else:
+                continue
+        if abs(x - linea) <= 1 and 0 < p < 1:
+            op.append((v < minimo, abs(x - linea), -v, {"slug": m["slug"], "linea": x, "p": round(p, 4), "vol": round(v)}))
+    if not op:
+        return None
+    b = min(op, key=lambda z: z[:3])
+    return {"vol": b[3]["vol"]} if b[0] else b[3]
+
+
 def _uno(r) -> tuple[str, dict | None]:
     try:
         ko = inicio(r.gameday, r.gametime)
@@ -93,12 +122,18 @@ def _uno(r) -> tuple[str, dict | None]:
                     pts.append([ahora, round(100 * p, 1)])
                 if not 0 < p < 1:
                     return r.game_id, None
-                return r.game_id, {"slug": slug, "p": round(p, 4), "h": pts, "vol": round(float(m.get("volume") or 0)), "ts": ahora}
+                out = {"slug": slug, "p": round(p, 4), "h": pts, "vol": round(float(m.get("volume") or 0)), "ts": ahora}
+                if ahora < k:      # al empezar, esos precios ya son en vivo
+                    for c, tipo, ln in (("sp", "spreads", r.spread_line), ("tot", "totals", r.total_line)):
+                        x = _linea(ev[0]["markets"], tipo, ln)
+                        if x:
+                            out[c] = x
+                return r.game_id, out
     return r.game_id, None
 
 
 def para_pagina(games: pd.DataFrame, game_ids) -> dict:
-    """{game_id: {p: prob. del LOCAL, h: [[segundo, % local], ...], vol, slug, ts}}"""
+    """{game_id: {p: prob. del LOCAL, h: [[segundo, % local], ...], vol, slug, ts, sp y tot: {slug, linea, p, vol}}}"""
     g = games[games.game_id.isin(set(game_ids))]
     with ThreadPoolExecutor(6) as ex:
         return {i: d for i, d in ex.map(_uno, g.itertuples(index=False)) if d}

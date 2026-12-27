@@ -557,6 +557,7 @@ def main():
         "registro": [],
         "casas": momios.for_page([p["id"] for p in partidos]),
         "casas_nombres": momios.NOMBRES,
+        "casas_hist": momios.historial([p["id"] for p in partidos], games),
         "analisis": analisis_historico(),
         "lineas": for_page([p["id"] for p in partidos]),
         "ediciones_semilla": semillas([p["id"] for p in partidos]),
