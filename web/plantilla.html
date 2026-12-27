@@ -934,6 +934,17 @@ tr.les td { background: var(--warn-bg); }
 .pmt th{font-weight:500;color:var(--muted);font-size:13px}.pmt th:first-child,.pmt td:first-child{text-align:left;font-weight:500}
 .pmt th i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .pmnote{margin-top:12px;font-size:13px;color:var(--muted)}.pmnote.av{padding:10px 12px;border-radius:10px;background:var(--accent-bg);color:var(--ink)}
+.adf{font-size:14px;font-weight:600;color:var(--muted)}
+.adg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 32px}
+.adm{padding:16px 0 14px;border-bottom:1px solid var(--line)}
+.adm .adh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+.adm h5{margin:0;font:700 16px var(--font-display);letter-spacing:.02em}.adm .adh span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.adl{display:flex;justify-content:space-between;gap:12px;margin:10px 0 4px;font-size:14px;font-weight:600}.adl span{display:inline-flex;align-items:center;gap:7px}.adl i{width:10px;height:10px;border-radius:50%;flex:none}
+.adb{display:grid;grid-template-columns:44px 1fr 44px;align-items:end;gap:10px;margin-top:8px}.adb>b{font-size:15px;line-height:14px}.adb>b:last-child{text-align:right}
+.adc span{display:block;margin-bottom:4px;text-align:center;font-size:12px;color:var(--muted)}
+.adt{display:flex;gap:3px;height:14px}.adt i{display:block;min-width:3px;border-radius:3px}
+.adt i:first-child{border-radius:7px 3px 3px 7px}.adt i:last-child{border-radius:3px 7px 7px 3px}
+.adbox ul{margin:6px 0 0;padding-left:18px}.adbox li{margin:3px 0}
 @media (max-width:640px){.pmtab{width:100%}.pmtab button{flex:1;min-height:44px;padding:0 6px}.pmbox{padding:16px 14px 14px}.pmchart{height:230px}}
 </style>
 <script>
@@ -1674,7 +1685,7 @@ function cardHTML(g) {
       <div class="bar"><i style="width:${(100 * (1 - R.pw)).toFixed(1)}%;background:${color(a)}"></i><i style="width:${(100 * R.pw).toFixed(1)}%;background:${color(h)}"></i></div>
       <div class="lab"><span>${a} ${pct(1 - R.pw, 0)}</span><span>Justo: ${nick(fav)} ${odd(fairOdds(pf))}</span><span>${h} ${pct(R.pw, 0)}</span></div>
     </div>
-    ${started(g) ? `<p class="juegonota">Este partido ya empezó. Los momios son los últimos de antes del inicio y ya no se puede apostar antes del juego.</p>` : ""}${predHTML(g, R)}${bajasHTML(g)}${climaHTML(g, R)}${polyHTML(g, R)}
+    ${started(g) ? `<p class="juegonota">Este partido ya empezó. Los momios son los últimos de antes del inicio y ya no se puede apostar antes del juego.</p>` : ""}${predHTML(g, R)}${bajasHTML(g)}${climaHTML(g, R)}${polyHTML(g, R)}${repartoHTML(g)}
     </div>${datosHTML(g, R)}<div class="gmk">
     <div class="tblwrap"><table class="mk">
       <thead><tr><th>Mercado</th><th>Línea</th><th>Lado A · momio · prob · EV</th><th>Lado B · momio · prob · EV</th></tr></thead>
@@ -1893,6 +1904,24 @@ setInterval(() => {   // al llegar la hora de inicio, la página se actualiza so
   if (EMPEZADOS !== null && n !== EMPEZADOS) renderGames();
   EMPEZADOS = n;
 }, 30000);
+
+// ---------- Apuestas y dinero por lado (BetMGM; solo informativo) ----------
+function repartoHTML(g) {
+  const D = g.reparto; if (!D) return "";
+  const [cl, cv] = pmCols(g), V = nick(g.visita), H = nick(g.local), mv = (a, b, f) => a === b ? `${f(b)}, sin cambio` : `${f(a)} → ${f(b)}`;
+  const M = [
+    ["Ganador", V, H, D.ml_b, D.ml_d, cv, cl, `${V} ${mv(D.mlv_ap, D.mlv, odd)}`, "a ganar"],
+    ["Spread", `${V} ${hcap(D.sp)}`, `${H} ${hcap(-D.sp)}`, D.sp_b, D.sp_d, cv, cl, `${V} ${mv(D.sp_ap, D.sp, hcap)}`, "en el spread"],
+    ["Total", `Over ${D.tot}`, `Under ${D.tot}`, D.ov_b, D.ov_d, "var(--accent)", "var(--muted)", mv(D.tot_ap, D.tot, String), "en el total"],
+  ].filter(m => ok(m[3]) && ok(m[4]));
+  const barra = (n, p, a, b, x, y) => `<div class="adb"><b class="mono">${p}%</b><div class="adc"><span>${n}</span><div class="adt" role="img" aria-label="${n}: ${x} ${p}%, ${y} ${100 - p}%"><i style="width:${p}%;background:${a}"></i><i style="width:${100 - p}%;background:${b}"></i></div></div><b class="mono">${100 - p}%</b></div>`;
+  // diferencia de 15 puntos o más entre dinero y apuestas: de ese lado las apuestas son en promedio más grandes
+  const gr = M.filter(m => Math.abs(m[4] - m[3]) >= 15).map(m => { const v = m[4] > m[3]; return `<li><b>${m[8] === "en el total" ? (v ? "Over" : "Under") : v ? V : H} ${m[8]}:</b> ${v ? m[4] : 100 - m[4]}% del dinero con ${v ? m[3] : 100 - m[3]}% de las apuestas.</li>`; });
+  return `<div class="pmbox adbox"><div class="pmhd"><h4>Apuestas y dinero</h4><span class="adf">${D.fuente}</span></div>
+    <div class="adg">${M.map(m => `<div class="adm"><div class="adh"><h5>${m[0]}</h5><span>Apertura y actual: ${m[7]}</span></div><div class="adl"><span><i style="background:${m[5]}"></i>${m[1]}</span><span>${m[2]}<i style="background:${m[6]}"></i></span></div>${barra("Apuestas", m[3], m[5], m[6], m[1], m[2])}${barra("Dinero", m[4], m[5], m[6], m[1], m[2])}</div>`).join("")}</div>
+    ${gr.length ? `<div class="pmnote av"><b>Dónde van las apuestas más grandes</b><ul>${gr.join("")}</ul></div>` : ""}
+    <p class="pmnote">Datos de ${D.fuente} recibidos el ${polyTs(Date.parse(D.ts) / 1000).replace(/\.$/, "")}. Son los clientes de una sola casa. Es referencia: no cambia el modelo.</p></div>`;
+}
 
 // ---------- Polymarket: probabilidad de ganar contra el modelo y la casa (solo informativo) ----------
 function polyTs(s) { const d = new Date(s * 1000); return d.toLocaleDateString("es-MX", { day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" }); }

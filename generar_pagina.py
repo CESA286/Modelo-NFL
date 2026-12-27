@@ -513,6 +513,13 @@ def main():
         print(f"Polymarket: {len(pm)} de {len(partidos)} partidos")
     except Exception as ex:
         print("No se pudo obtener Polymarket:", ex)
+    # reparto de apuestas y dinero (capturado a mano); solo informativo
+    from nflmodel import apuestas
+    ad = apuestas.para_pagina([p["id"] for p in partidos])
+    for p in partidos:
+        if ad.get(p["id"]):
+            p["reparto"] = ad[p["id"]]
+    print(f"Apuestas y dinero: {len(ad)} de {len(partidos)} partidos")
     # momios por casa (The Odds API), si hay clave en config/odds_api.json
     from nflmodel import momios
     casas_info = None
