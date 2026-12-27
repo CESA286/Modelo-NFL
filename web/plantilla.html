@@ -882,6 +882,11 @@ tr.les td { background: var(--warn-bg); }
 .vivo{display:inline-block;font:700 12px var(--font-body);padding:2px 7px;border-radius:999px;background:var(--bad-bg,var(--card2));color:var(--bad);vertical-align:middle}
 .vivo.fin{background:var(--card2);color:var(--muted)}
 .juegonota{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--card2);font-size:13px;color:var(--ink)}
+.bajas{margin:14px 0 2px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.bajas h4{margin:0 0 12px;font:700 17px var(--font-display);letter-spacing:.02em}.bajas h4 span{display:inline-block;margin-left:6px;font:400 13px var(--font-body);letter-spacing:0;color:var(--muted)}
+.bjg{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.bjt{display:flex;align-items:center;gap:8px;font-size:14px}.bjt .mono{margin-left:auto;font-size:13px;color:var(--muted)}
+.bjr p{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}.bjr small{opacity:.75}
+@media (max-width:640px){.bajas{padding:14px}.bjg{grid-template-columns:1fr}.bajas h4 span{display:block;margin:3px 0 0}}
 .pmbox{margin:14px 0 2px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .pmbox h4{margin:0;font:700 19px var(--font-display);letter-spacing:.02em}
 .pmhd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
@@ -1103,6 +1108,7 @@ window.TEMA = (() => {
       <p><strong>QB titular.</strong> Cada QB tiene su propio rating: EPA por dropback (pases, sacks y scrambles) con más peso en lo reciente, encogido hacia nivel de reemplazo si tiene pocas jugadas. Entra al modelo su rating, el del QB rival y cuánto cambia contra el titular de la semana anterior.</p>
       <p><strong>Valoración del mercado.</strong> Cuántos puntos le daban las líneas a cada equipo en semanas anteriores, ajustado por rival. Nunca usa la línea del propio partido. Bajó el error del margen en las 15 temporadas de 2012 a 2026.</p>
       <p><strong>Props.</strong> Uso del jugador (targets, acarreos, % de snaps, zona roja), volumen y tendencia de pase del equipo (PROE), defensa rival por posición, targets y acarreos que liberan compañeros lesionados, y total implícito y spread del mercado.</p>
+      <p><strong>Titulares lesionados.</strong> Con el reporte final de la semana, cada titular fuera (sin contar al QB) le quita unos 0.64 puntos a su equipo. Bajó el error del margen en 10 de 11 temporadas (2016 a 2026). No cambia el total ni se usa en las señales tempranas.</p>
       <p><strong>Contexto.</strong> Descanso, semana bye, partido de jueves, domo, viento, frío, partido divisional y playoffs.</p>
       <p><strong>Puntos por equipo.</strong> Una regresión combina todo en los puntos esperados de cada equipo. De ahí salen el spread (diferencia) y el total (suma).</p>
       <p><strong>Probabilidades.</strong> Distribución discreta: normal × multiplicadores empíricos por valor. Un margen de 3 sale ~2.6 veces más seguido de lo que dice la normal, y uno de 7 ~1.8 veces. Por eso hay probabilidad de push en líneas enteras.</p>
@@ -1641,7 +1647,7 @@ function cardHTML(g) {
       <div class="bar"><i style="width:${(100 * (1 - R.pw)).toFixed(1)}%;background:${color(a)}"></i><i style="width:${(100 * R.pw).toFixed(1)}%;background:${color(h)}"></i></div>
       <div class="lab"><span>${a} ${pct(1 - R.pw, 0)}</span><span>Justo: ${nick(fav)} ${odd(fairOdds(pf))}</span><span>${h} ${pct(R.pw, 0)}</span></div>
     </div>
-    ${started(g) ? `<p class="juegonota">Este partido ya empezó. Los momios son los últimos de antes del inicio y ya no se puede apostar antes del juego.</p>` : ""}${predHTML(g, R)}${climaHTML(g, R)}${polyHTML(g, R)}
+    ${started(g) ? `<p class="juegonota">Este partido ya empezó. Los momios son los últimos de antes del inicio y ya no se puede apostar antes del juego.</p>` : ""}${predHTML(g, R)}${bajasHTML(g)}${climaHTML(g, R)}${polyHTML(g, R)}
     </div>${datosHTML(g, R)}<div class="gmk">
     <div class="tblwrap"><table class="mk">
       <thead><tr><th>Mercado</th><th>Línea</th><th>Lado A · momio · prob · EV</th><th>Lado B · momio · prob · EV</th></tr></thead>
@@ -2149,6 +2155,14 @@ const CLIMA_TXT = {
   fuerte: ["Under por viento y lluvia", "Viento de 10+ mph con lluvia: el Under pegó 67.5% (77 partidos, 2012-2025)"],
   nieve: ["Nieve", "Con nieve los partidos tienden al Over (Under 45.5%, pocos partidos): no apostar Under por clima"],
 };
+// Titulares fuera (reporte final): cuántos puntos le quitan a cada equipo en la proyección propia
+function bajasHTML(g) {
+  const B = g.bajas; if (!B) return "";
+  const eq = [["visita", g.visita], ["local", g.local]].map(([k, t]) => { const b = B[k];
+    return `<div class="bjr"><div class="bjt">${badge(t)} <b>${nick(t)}</b><span class="mono">${b ? "−" + b.pts.toFixed(1) + " pts" : "sin titulares fuera"}</span></div>${b ? `<p>${b.quien.map(([n, p, e]) => `${n} <small>${p}${e === "Doubtful" ? ", improbable" : ""}</small>`).join(" · ")}</p>` : ""}</div>`; }).join("");
+  const a = Math.abs(g.aj || 0);
+  return `<div class="bajas"><h4>Titulares fuera <span>${a < 0.05 ? "se compensan entre los dos equipos" : `le da ${a.toFixed(1)} pts a ${nick(g.aj > 0 ? g.local : g.visita)} en la proyección`}</span></h4><div class="bjg">${eq}</div></div>`;
+}
 function climaHTML(g, R) {
   const c = g.clima; if (!c) return "";
   if (c.techo) return `<div class="clima"><span class="clchip">🏟️ Techado: el clima no influye</span></div>`;
@@ -3673,7 +3687,7 @@ if (location.hash === "#verificar") {
     return { id: g.id, inicio: kickoff(g) ? kickoff(g).getTime() : 0, ml: { pick: H ? g.local : g.visita, p: Math.max(r.pw, 1 - r.pw) },
       sp: ok(r.pc) ? { pick: r.pc >= pa ? g.local : g.visita, linea: r.pc >= pa ? -L.spread_line : L.spread_line, p: Math.max(r.pc, pa) } : null,
       tot: ok(r.po) ? { pick: r.po >= pu ? "Over" : "Under", linea: L.total_line, p: Math.max(r.po, pu) } : null,
-      m: r.m, t: r.tot, sl: L.spread_line, tl: L.total_line }; });
+      m: r.m - (g.aj || 0), t: r.tot, sl: L.spread_line, tl: L.total_line }; });
   document.body.innerHTML = '<pre id="verif">' + btoa(JSON.stringify({ casa: S.casa, picks: out })) + "</pre>";
 }
 </script>

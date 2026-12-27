@@ -158,3 +158,8 @@ Apuesta solo lo que puedas perder. Ningún modelo garantiza ganancias.
 - Señal: la proyección difiere 2+ puntos (`DIF_SENAL`) de la línea en una versión publicada a más tardar el martes anterior al partido, con los dos equipos sin partidos pendientes. Se guarda una vez en `registro.json` (`senal`) y no se modifica.
 - La regla anterior (EV >= 3%) se retiró; sus resultados hasta la semana 16 se conservan en `valor`.
 - Lunes: `solo_lineas=true` en la Action baja solo ganador, spread y total (3 créditos).
+
+## Titulares lesionados (26-dic-2026)
+- `nflmodel/lesiones.py`: cada titular Out (o Doubtful, x0.8) del reporte de la semana resta 0.64 puntos por su % de jugadas; se reparte entre los dos equipos y el total no cambia. `aj` y `bajas` van en cada partido.
+- `data/uso_titulares.csv`: últimas 6 apariciones de cada jugador; la Action lo actualiza.
+- Las señales tempranas usan la proyección sin este ajuste.

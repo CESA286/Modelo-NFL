@@ -60,6 +60,9 @@ ex, pr = build_extras("../raw_pbp", "../raw_players", "data/players.csv", [YR])
 merge("data/jugadores_extra.csv", ex)
 merge("data/equipo_proe.csv", pr)
 
+from nflmodel.lesiones import guarda_uso
+guarda_uso([f"../raw_players/snap_counts_{YR}.csv"])
+
 # 3) features
 g = load_games("data/games.csv")
 L = build_features(g, pd.read_csv("data/team_epa.csv"), pd.read_csv("data/qb_games.csv"))

@@ -487,6 +487,9 @@ def main():
                 "pts_local": round(float(h.pred), 2), "pts_visita": round(float(v.pred), 2),
                 "lineas": {c: clean(gm[c]) for c in LINE_COLS[1:]},
             })
+    # titulares lesionados del reporte final: ajustan la proyección propia (no las señales tempranas)
+    from nflmodel.lesiones import ajusta
+    print(f"Lesiones: {ajusta(partidos)} partidos con titulares fuera")
     # clima (Open-Meteo, gratis): solo se muestra y marca "Under por viento"; no cambia probabilidades
     cl = {}
     try:

@@ -167,10 +167,11 @@ class Pagina:
         out["valor"] = []      # la regla anterior (EV >= 3%) se retiró el 26-dic-2026
         # señal: la proyección propia difiere 2+ puntos de la línea (se congela en registro.py si es temprana)
         out["senal"] = []
-        if ok(sl) and abs(m - sl) >= DIF_SENAL:
-            s = m > sl
+        m0 = m - (g.get("aj") or 0)      # sin el ajuste por lesiones: la señal es temprana y ese reporte aún no existe
+        if ok(sl) and abs(m0 - sl) >= DIF_SENAL:
+            s = m0 > sl
             out["senal"].append({"mercado": "spread", "pick": h if s else a, "linea": float(-sl if s else sl),
-                                 "momio": float(L["home_spread_odds" if s else "away_spread_odds"]), "dif": round(abs(m - sl), 2)})
+                                 "momio": float(L["home_spread_odds" if s else "away_spread_odds"]), "dif": round(abs(m0 - sl), 2)})
         if ok(tl) and abs(tot - tl) >= DIF_SENAL:
             s = tot > tl
             out["senal"].append({"mercado": "total", "pick": "Over" if s else "Under", "linea": float(tl),
