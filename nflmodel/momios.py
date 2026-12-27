@@ -88,16 +88,28 @@ def parse(events: list, games: pd.DataFrame, ts: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def empezo(e: dict) -> bool:
+    """True si el partido ya empezó: la API manda momios EN VIVO, que no sirven para comparar con el modelo."""
+    return pd.Timestamp(e["commence_time"]) <= pd.Timestamp.now("UTC")
+
+
 def update(games: pd.DataFrame, ts: str) -> dict | None:
     """Descarga, guarda actuales + historial. Devuelve info de créditos (o None sin clave)."""
     key = api_key()
     if not key:
         return None
     ev, info = fetch(key)
-    df = parse(ev, games, ts)
+    vivos = [e for e in ev if empezo(e)]
+    df = parse([e for e in ev if not empezo(e)], games, ts)
     if df.empty:
         return info
-    df.to_csv(ACTUAL, index=False)
+    act = df
+    if vivos and os.path.exists(ACTUAL):   # los que ya empezaron conservan sus últimos momios de antes del inicio
+        gv = parse(vivos, games, ts)
+        old = pd.read_csv(ACTUAL)
+        old = old[old.game_id.isin(set(gv.game_id) if len(gv) else set())]
+        act = pd.concat([df, old], ignore_index=True)
+    act.to_csv(ACTUAL, index=False)
     if os.path.exists(HIST):
         df = pd.concat([pd.read_csv(HIST), df], ignore_index=True)
     df.to_csv(HIST, index=False)
@@ -137,7 +149,7 @@ def update_team_totals(games: pd.DataFrame, game_ids, book: str = "fanduel") -> 
     for e in evs:
         h, a = tm.get(e["home_team"]), tm.get(e["away_team"])
         gid = next((g for g in want if g in gm.index and gm.loc[g, "home_team"] == h and gm.loc[g, "away_team"] == a), None)
-        if gid is None:
+        if gid is None or empezo(e):
             continue
         url = f"{base}/events/{e['id']}/odds?apiKey={key}&bookmakers={book}&markets=team_totals&oddsFormat=american"
         try:

@@ -496,6 +496,16 @@ def main():
         print(f"Clima: {sum(1 for p in partidos if p.get('clima'))} partidos con pronóstico · {n} alertas")
     except Exception as ex:
         print("No se pudo obtener el clima:", ex)
+    # Polymarket (gratis): probabilidad de ganar y su movimiento; solo informativo
+    try:
+        from nflmodel import polymarket
+        pm = polymarket.para_pagina(games, [p["id"] for p in partidos])
+        for p in partidos:
+            if pm.get(p["id"]):
+                p["poly"] = pm[p["id"]]
+        print(f"Polymarket: {len(pm)} de {len(partidos)} partidos")
+    except Exception as ex:
+        print("No se pudo obtener Polymarket:", ex)
     # momios por casa (The Odds API), si hay clave en config/odds_api.json
     from nflmodel import momios
     casas_info = None

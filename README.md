@@ -142,3 +142,8 @@ descargar_datos.py    reconstruye todo el histórico de EPA desde cero (~370 MB)
 ```
 
 Apuesta solo lo que puedas perder. Ningún modelo garantiza ganancias.
+
+## Polymarket y partidos empezados (26-dic-2026)
+- `nflmodel/polymarket.py`: probabilidad de ganar y precio de los últimos 7 días (público, sin clave). Solo informativo.
+- `momios.py` ignora los partidos que ya empezaron: la API manda momios en vivo. Se conservan los últimos de antes del inicio.
+- La página marca "En juego" / "Ya jugado" y saca esos partidos de las apuestas con valor.

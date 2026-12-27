@@ -883,6 +883,32 @@ tr.les td { background: var(--warn-bg); }
 .clalert.nieve{border-color:#9aa4b2;background:rgba(154,164,178,.14)}
 .clalert span{opacity:.85;font-size:12px}
 .clbox{margin:6px 0 14px}.clrow{display:block;padding:6px 10px;margin:4px 0;border-radius:8px;background:rgba(47,128,237,.08);text-decoration:none;color:inherit;font-size:14px}
+/* celular: va después de las reglas base de .tape para que sí se aplique */
+@media (max-width: 560px) {
+  .tape td.l, .tape td.r { width: 31%; white-space: normal; }
+  .tape td.c { width: 38%; white-space: normal; line-height: 1.3; padding-left: 6px; padding-right: 6px; }
+  .tape td.c .cmp { min-width: 0; }
+  .tape td .srk { white-space: nowrap; }
+  details.help { margin-top: 4px; }
+}
+.vivo{display:inline-block;font:700 12px var(--font-body);padding:2px 7px;border-radius:999px;background:var(--bad-bg,var(--card2));color:var(--bad);vertical-align:middle}
+.vivo.fin{background:var(--card2);color:var(--muted)}
+.juegonota{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--card2);font-size:13px;color:var(--ink)}
+.pmbox{margin:12px 0 2px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.pmbox h4{margin:0 0 10px;font:700 17px var(--font-display);letter-spacing:.02em}
+.pmbox h4 .sub{font:400 12px var(--font-body);letter-spacing:0;margin-left:4px;color:var(--muted)}
+.pmrow{display:grid;grid-template-columns:84px minmax(0,1fr) 52px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+.pmrow .n{color:var(--muted)}.pmrow b{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.pmrow .tr{height:9px;border-radius:5px;background:var(--line);overflow:hidden}.pmrow .tr i{display:block;height:100%;border-radius:0 5px 5px 0}
+.pmrow i.m{background:var(--accent)}.pmrow i.p{background:#2f80ed}.pmrow i.c{background:var(--muted)}
+.pmley{display:flex;gap:16px;margin:14px 0 0;font-size:12px;color:var(--muted)}.pmley span{display:inline-flex;align-items:center;gap:6px}
+.pmley i{width:18px;height:0;border-top:2px solid #2f80ed}.pmley i.lm{border-top:2px dashed var(--accent)}
+.pmsvg{display:block;width:100%;max-width:520px;margin:4px 0 0;touch-action:pan-y;cursor:crosshair}
+.pmsvg text{font:11px var(--font-body);fill:var(--muted)}.pmsvg .gl{stroke:var(--line);stroke-width:1}
+.pmsvg .mod{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:6 4}
+.pmsvg .pl{fill:none;stroke:#2f80ed;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.pmsvg .dt{fill:#2f80ed;stroke:var(--card);stroke-width:2}
+.pmtip{margin:2px 0 0;font-size:12px;color:var(--muted);min-height:18px}
+.pmnote{margin-top:8px;font-size:13px;color:var(--ink)}.pmnote.av{padding:8px 10px;border-radius:10px;background:var(--accent-bg)}
 </style>
 <script>
 window.TEMA = (() => {
@@ -1506,7 +1532,7 @@ const fdate = g => {
   return new Date(g.fecha + "T12:00:00Z").toLocaleDateString("es-MX", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 };
 function chip(b) {
-  if (!b) return `<span class="chip">—</span>`;
+  if (!b || started(b.g)) return `<span class="chip">—</span>`;
   const cls = b.ev >= S.minEv ? "hot" : b.ev > 0 ? "pos" : "neg";
   const done = LOG.bets.some(x => x.src === b.g.id + "|" + b.key);
   return `<span class="chip ${cls}" title="Valor esperado por unidad">${b.ev >= 0 ? "+" : "−"}${Math.abs(100 * b.ev).toFixed(1)}%</span>` +
@@ -1566,7 +1592,7 @@ function compareHTML(g) {
     const b = res[bk][k], c = C[bk]; if (!b || !bookHas(g.id, bk, k)) return `<td class="na" title="Esta casa no ofrece este mercado">—</td>`;
     const line = k === "sph" ? hcap(-c.spread_line) + " " : k === "spa" ? hcap(c.spread_line) + " " : k === "ov" || k === "un" ? c.total_line + " " : "";
     const isB = best[k] === bk;
-    return `<td class="${isB ? "best" + (b.ev >= S.minEv ? " val" : "") : ""}">${line}${odd(b.odds)}<span class="e">EV ${sgn(100 * b.ev)}%</span></td>`;
+    return `<td class="${isB ? "best" + (b.ev >= S.minEv && !started(g) ? " val" : "") : ""}">${line}${odd(b.odds)}<span class="e">EV ${sgn(100 * b.ev)}%</span></td>`;
   };
   const rows = books.map(bk => `<tr class="${bk === S.casa ? "sel" : ""}"><td>${N[bk] || bk}</td>${cols.map(([k]) => cell(bk, k)).join("")}</tr>`).join("");
   // precio justo de Pinnacle (sin comisión)
@@ -1578,7 +1604,7 @@ function compareHTML(g) {
       <td>${ok(P.total_line) ? P.total_line + " " : ""}${f2(P.over_odds, P.under_odds)}</td><td>${ok(P.total_line) ? P.total_line + " " : ""}${f2(P.under_odds, P.over_odds)}</td>
       <td>${f2(P.home_moneyline, P.away_moneyline)}</td><td>${f2(P.away_moneyline, P.home_moneyline)}</td></tr>`;
   }
-  const nval = Object.entries(best).filter(([k, bk]) => res[bk][k] && res[bk][k].ev >= S.minEv).length;
+  const nval = Object.entries(best).filter(([k, bk]) => res[bk][k] && res[bk][k].ev >= S.minEv && !started(g)).length;
   const resumen = nval ? `<b class="si">${nval} mercado${nval === 1 ? "" : "s"} con valor</b> en alguna casa` : `${books.length} casas · ninguna con valor`;
   return `<details class="cmpb fold" data-sec="cmp|${g.id}"${OPENSEC.has("cmp|" + g.id) ? " open" : ""}><summary><h4>Comparador de casas</h4><span class="fs">${resumen}</span></summary><p class="sub" style="margin:0 0 4px;font-size:12px">EV según el modelo, anclado en el precio justo de ${refOf(g).fuente} (su línea corregida por la comisión). Verde claro = mejor opción de cada columna; verde fuerte = además tiene valor (EV ≥ ${pct(S.minEv, 0)}).</p>
     <div class="tblwrap" style="border-top:0"><table class="cmpt"><thead><tr><th>Casa</th>${cols.map(c => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${rows}${fair}</tbody></table></div></details>`;
@@ -1610,7 +1636,8 @@ function lineMoveHTML(g) {
 }
 function predHTML(g, R) {
   const L = R.L, h = g.local, a = g.visita, b = R.bets;
-  const tag = bet => !bet || !ok(bet.ev) ? `<span class="tag">Sin momio</span>`
+  const est = estadoTxt(g);
+  const tag = bet => est ? `<span class="tag">${est}</span>` : !bet || !ok(bet.ev) ? `<span class="tag">Sin momio</span>`
     : bet.ev >= S.minEv ? `<span class="tag val">Con valor · EV ${sgn(100 * bet.ev)}%</span>`
     : `<span class="tag">Sin valor · EV ${sgn(100 * bet.ev)}%</span>`;
   const cell = (k, v, p, bet, tc) => `<div class="pk" style="--tc:${tc}"><span class="k">${k}</span><span class="v">${v}</span><span class="p">${p}</span>${tag(bet)}</div>`;
@@ -1646,7 +1673,7 @@ function cardHTML(g) {
   return `
   <article class="game" id="card-${id}">
     <div class="stripe"><i style="background:${color(a)}"></i><i style="background:${color(h)}"></i></div>
-    <div class="ghead"><h3>${badge(a)} ${nick(a)} @ ${badge(h)} ${nick(h)}${g.div ? ` <span class="divtag" title="Rivales de la misma división: se enfrentan dos veces por temporada">Divisional</span>` : ""}</h3><span class="when">${fdate(g)}${g.estadio ? " · " + g.estadio : ""}${g.neutral ? " · campo neutral" : ""}</span></div>
+    <div class="ghead"><h3>${badge(a)} ${nick(a)} @ ${badge(h)} ${nick(h)}${g.div ? ` <span class="divtag" title="Rivales de la misma división: se enfrentan dos veces por temporada">Divisional</span>` : ""}</h3><span class="when">${fdate(g)}${g.estadio ? " · " + g.estadio : ""}${g.neutral ? " · campo neutral" : ""}${started(g) ? ` <span class="vivo${estadoTxt(g) === "En juego" ? "" : " fin"}">${estadoTxt(g)}</span>` : ""}</span></div>
     <div class="gbody"><div class="main">
     <div class="score">
       <div class="t"><span class="ab">${badge(a, true)}</span><span class="qb">${g.qb_visita || ""}</span></div>
@@ -1657,7 +1684,7 @@ function cardHTML(g) {
       <div class="bar"><i style="width:${(100 * (1 - R.pw)).toFixed(1)}%;background:${color(a)}"></i><i style="width:${(100 * R.pw).toFixed(1)}%;background:${color(h)}"></i></div>
       <div class="lab"><span>${a} ${pct(1 - R.pw, 0)}</span><span>Justo: ${nick(fav)} ${odd(fairOdds(pf))}</span><span>${h} ${pct(R.pw, 0)}</span></div>
     </div>
-    ${predHTML(g, R)}${climaHTML(g, R)}
+    ${started(g) ? `<p class="juegonota">Este partido ya empezó. Los momios son los últimos de antes del inicio y ya no cuentan como apuestas con valor.</p>` : ""}${predHTML(g, R)}${climaHTML(g, R)}${polyHTML(g, R)}
     </div>${datosHTML(g, R)}<div class="gmk">
     <div class="tblwrap"><table class="mk">
       <thead><tr><th>Mercado</th><th>Línea</th><th>Lado A · momio · prob · EV</th><th>Lado B · momio · prob · EV</th></tr></thead>
@@ -1867,8 +1894,83 @@ function datosHTML(g, R) {
   </div>`;
 }
 
+// ---------- partido ya empezado: sus líneas quedan congeladas y no cuentan como apuestas ----------
+function started(g) { const k = kickoff(g); return !!k && Date.now() >= k.getTime(); }
+const EN_JUEGO = 4 * 3600e3;   // después de 4 horas se da por terminado
+function estadoTxt(g) { return !started(g) ? "" : Date.now() - kickoff(g).getTime() < EN_JUEGO ? "En juego" : "Ya jugado"; }
+let EMPEZADOS = null;
+setInterval(() => {   // al llegar la hora de inicio, la página se actualiza sola
+  const n = weekGames().filter(started).length;
+  if (EMPEZADOS !== null && n !== EMPEZADOS) renderGames();
+  EMPEZADOS = n;
+}, 30000);
+
+// ---------- Polymarket: probabilidad de ganar contra el modelo y la casa (solo informativo) ----------
+function polyTs(s) { const d = new Date(s * 1000); return d.toLocaleDateString("es-MX", { day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" }); }
+function polyHTML(g, R) {
+  const P = g.poly; if (!P || !ok(P.p)) return "";
+  const homeW = R.pw >= 0.5, t = homeW ? g.local : g.visita, L = R.L;
+  const lado = p => 100 * (homeW ? p : 1 - p), pm = lado(P.p), mo = lado(R.pw);
+  const hayCasa = ok(L.home_moneyline) && ok(L.away_moneyline), ca = hayCasa ? lado(novig(L.home_moneyline, L.away_moneyline)) : null;
+  const casaN = S.casa !== "consenso" && CASAS[g.id] && CASAS[g.id][S.casa] ? ((DATA.casas_nombres || {})[S.casa] || S.casa) : "Casas";
+  const fila = (n, v, c, tip) => `<div class="pmrow"${tip ? ` title="${tip}"` : ""}><span class="n">${n}</span><span class="tr"><i class="${c}" style="width:${v.toFixed(1)}%"></i></span><b>${v.toFixed(1)}%</b></div>`;
+  const H = (P.h || []).map(([s, v]) => [s, homeW ? v : 100 - v]);
+  let graf = "", salto = "";
+  if (H.length > 2) {
+    const W = 330, HH = 150, x0 = 36, x1 = 318, y0 = 12, y1 = 122, vs = H.map(z => z[1]).concat(mo);
+    const lo = Math.max(0, Math.floor((Math.min(...vs) - 2) / 5) * 5), hi = Math.min(100, Math.ceil((Math.max(...vs) + 2) / 5) * 5);
+    const a = H[0][0], b = H[H.length - 1][0], X = s => x0 + (s - a) / (b - a || 1) * (x1 - x0), Y = v => y1 - (v - lo) / (hi - lo || 1) * (y1 - y0);
+    const paso = hi - lo > 20 ? 10 : 5; let gr = "";
+    for (let v = Math.ceil(lo / paso) * paso; v <= hi; v += paso) gr += `<line class="gl" x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${x0 - 6}" y="${Y(v) + 4}" text-anchor="end">${v}%</text>`;
+    const last = H[H.length - 1];
+    graf = `<div class="pmley"><span><i class="lp"></i>Polymarket</span><span><i class="lm"></i>Modelo hoy</span></div>
+      <svg class="pmsvg" viewBox="0 0 ${W} ${HH}" role="img" data-pm="${g.id}" data-inv="${homeW ? 0 : 1}" data-a="${a}" data-b="${b}" data-lo="${lo}" data-hi="${hi}" aria-label="Polymarket para ${nick(t)}: de ${H[0][1].toFixed(1)}% a ${last[1].toFixed(1)}%; mínimo ${Math.min(...H.map(z => z[1])).toFixed(1)}%, máximo ${Math.max(...H.map(z => z[1])).toFixed(1)}%. Modelo: ${mo.toFixed(1)}%.">${gr}
+      <line class="mod" x1="${x0}" x2="${x1}" y1="${Y(mo)}" y2="${Y(mo)}"/>
+      <path class="pl" d="${H.map((z, i) => (i ? "H" + X(z[0]).toFixed(1) + "V" : "M" + X(z[0]).toFixed(1) + ",") + Y(z[1]).toFixed(1)).join("")}"/>
+      <circle class="dt" cx="${X(last[0])}" cy="${Y(last[1])}" r="4.5"/>
+      <text x="${x0}" y="${HH - 8}">${new Date(a * 1000).toLocaleDateString("es-MX", { day: "numeric", month: "short" })}</text><text x="${x1}" y="${HH - 8}" text-anchor="end">${started(g) ? "inicio" : "ahora"}</text></svg>
+      <p class="pmtip" aria-live="polite">Toca la gráfica para ver cada momento.</p>`;
+    const ref = H.filter(z => z[0] <= last[0] - 86400).pop();   // salto en las últimas 24 horas
+    if (ref && Math.abs(last[1] - ref[1]) >= 5) salto = `<div class="pmnote av"><b>Se movió ${Math.abs(last[1] - ref[1]).toFixed(1)} puntos ${last[1] > ref[1] ? "a favor" : "en contra"} de ${nick(t)} en 24 horas.</b> Revisa si hubo una lesión o noticia.</div>`;
+  }
+  const d = mo - pm, ad = Math.abs(d);
+  const nota = ad < 3 ? `<div class="pmnote">El modelo y Polymarket casi coinciden (${ad.toFixed(1)} puntos de diferencia).</div>`
+    : `<div class="pmnote">El modelo le da ${ad.toFixed(1)} puntos ${d > 0 ? "más" : "menos"} a ${nick(t)} que Polymarket. No es señal de apuesta: en 23 partidos así de esta temporada, el modelo no tuvo ventaja.</div>`;
+  const dinero = P.vol < 5000 ? ` · <span title="Con poco dinero el precio es menos confiable">poco dinero apostado</span>` : "";
+  return `<div class="pmbox" id="pm-${g.id}"><h4>¿Quién gana? ${nick(t)} <span class="sub">${started(g) ? "antes del inicio" : polyTs(P.ts)}${dinero}</span></h4>
+    ${fila("Modelo", mo, "m")}${fila("Polymarket", pm, "p")}${ok(ca) ? fila(casaN, ca, "c", "Quitando la comisión de la casa") : ""}${graf}${salto}${nota}</div>`;
+}
+function pmTouch(e) {
+  const s = e.target.closest && e.target.closest(".pmsvg"); if (!s) return;
+  const g = DATA.partidos.find(x => x.id === s.dataset.pm); if (!g || !g.poly) return;
+  const r = s.getBoundingClientRect(), a = +s.dataset.a, b = +s.dataset.b, inv = s.dataset.inv === "1";
+  const seg = a + ((e.clientX - r.left) / r.width * 330 - 36) / 282 * (b - a);
+  const z = g.poly.h.reduce((p, q) => Math.abs(q[0] - seg) < Math.abs(p[0] - seg) ? q : p), v = inv ? 100 - z[1] : z[1];
+  const c = s.querySelector(".dt");
+  c.setAttribute("cx", 36 + (z[0] - a) / (b - a || 1) * 282); c.setAttribute("cy", 122 - (v - +s.dataset.lo) / (+s.dataset.hi - +s.dataset.lo || 1) * 110);
+  s.parentElement.querySelector(".pmtip").textContent = `${polyTs(z[0])}: ${v.toFixed(1)}%`;
+}
+document.addEventListener("pointermove", pmTouch);
+document.addEventListener("pointerdown", pmTouch);
+// En la página de GitHub el precio se consulta en vivo al abrir el partido (en Claude se ve la foto de la última actualización)
+const PMLIVE = {};   // el precio se mantiene hasta el siguiente cambio: por eso la línea va en escalones
+async function polyVivo(g) {
+  if (!g || !g.poly || started(g) || !/github\.io$/.test(location.hostname) || Date.now() - (PMLIVE[g.id] || 0) < 120000) return;
+  PMLIVE[g.id] = Date.now();
+  try {
+    const ev = await (await fetch("https://gamma-api.polymarket.com/events?slug=" + encodeURIComponent(g.poly.slug))).json();
+    const m = ev[0].markets.find(x => x.slug === g.poly.slug), p = +JSON.parse(m.outcomePrices)[1];
+    if (!(p > 0 && p < 1) || started(g)) return;
+    const s = Math.round(Date.now() / 1000), H = g.poly.h, u = H[H.length - 1];
+    g.poly.p = p; g.poly.ts = s; g.poly.vol = Math.round(+m.volume || g.poly.vol);
+    if (u && s - u[0] < 1800 && H.length > 1) u.splice(0, 2, s, Math.round(1000 * p) / 10); else H.push([s, Math.round(1000 * p) / 10]);
+    const el = document.getElementById("pm-" + g.id); if (el) el.outerHTML = polyHTML(g, compute(g));
+  } catch (e) {}
+}
+
 // Apuestas candidatas de un partido: tus líneas + el mejor precio entre casas + props que escribiste.
 function gameBets(g) {
+  if (started(g)) return [];   // ya empezó: no hay nada que apostar antes del partido
   const mine = compute(g).list, best = bestAcrossBooks(g);
   const ttOk = S.lines[g.id] && (S.lines[g.id].tt_edit || S.lines[g.id].tt_book);
   const merged = mine.filter(b => ttOk || !["tho", "thu", "tao", "tau"].includes(b.key))
@@ -1892,10 +1994,10 @@ function centerChip(el) {
 }
 function renderPicker() {
   const games = weekGames();
-  if (S.game !== "all" && !games.find(g => g.id === S.game)) S.game = games.length ? games[0].id : "all";
+  if (S.game !== "all" && !games.find(g => g.id === S.game)) S.game = games.length ? (games.find(g => !started(g)) || games[0]).id : "all";
   const arrows = (side) => `<button type="button" class="nav-arrow ${side}" data-step="${side === "l" ? -1 : 1}" aria-label="${side === "l" ? "Partido anterior" : "Partido siguiente"}">${side === "l" ? "‹" : "›"}</button>`;
   document.getElementById("gpick").innerHTML = arrows("l") + games.map(g =>
-    `<button type="button" data-game="${g.id}" aria-pressed="${g.id === S.game}">${g.visita} @ ${g.local}${g.div ? '<span class="divtag" title="Partido divisional">DIV</span>' : ""}${gameHasValue(g) ? '<span class="dotv" title="Tiene apuestas con valor"></span>' : ""}<span class="gt">${shortTime(g)}</span></button>`).join("") +
+    `<button type="button" data-game="${g.id}" aria-pressed="${g.id === S.game}">${g.visita} @ ${g.local}${g.div ? '<span class="divtag" title="Partido divisional">DIV</span>' : ""}${gameHasValue(g) ? '<span class="dotv" title="Tiene apuestas con valor"></span>' : ""}<span class="gt">${estadoTxt(g) || shortTime(g)}</span></button>`).join("") +
     `<button type="button" data-game="all" aria-pressed="${S.game === "all"}">Todos<span class="gt">${games.length} partidos</span></button>` + arrows("r");
   const cur = document.querySelector('#gpick [aria-pressed="true"]');
   centerChip(cur);
@@ -1906,6 +2008,7 @@ function renderGames() {
   document.getElementById("games").innerHTML = (S.game === "all" ? games : games.filter(g => g.id === S.game)).map(cardHTML).join("");
   renderProps();
   renderValues();
+  polyVivo(games.find(g => g.id === S.game));
 }
 function selectGame(id, scroll) {
   S.game = id;
@@ -2002,7 +2105,7 @@ function climaHTML(g, R) {
   return `<div class="clima">${chips}${al}</div>`;
 }
 function climaResumenHTML() {
-  const gs = weekGames().filter(g => g.clima && g.clima.alerta && g.clima.alerta !== "nieve");
+  const gs = weekGames().filter(g => g.clima && g.clima.alerta && g.clima.alerta !== "nieve" && !started(g));
   if (!gs.length) return "";
   const it = gs.map(g => { const L = linesOf(g); return `<a href="#partidos" data-goto="${g.id}" class="clrow"><b>${nick(g.visita)} @ ${nick(g.local)}</b> · Under${ok(L.total_line) ? " " + L.total_line : ""} · 💨 ${Math.round(g.clima.viento)} mph${g.clima.alerta === "fuerte" ? " + 🌧️" : ""}</a>`; }).join("");
   return `<div class="clbox"><h3 class="vgroup">🌬️ Alertas de clima <span class="sub">viento de 10+ mph: Under 56.6% en 2012-2025 · no cambia las probabilidades del modelo</span></h3>${it}</div>`;
@@ -2011,6 +2114,7 @@ function climaResumenHTML() {
 function underdogHTML() {
   let best = null;
   for (const g of weekGames()) {
+    if (started(g)) continue;
     const R = compute(g), L = R.L;
     for (const side of ["h", "a"]) {
       const o = side === "h" ? L.home_moneyline : L.away_moneyline, of = side === "h" ? L.away_moneyline : L.home_moneyline;
