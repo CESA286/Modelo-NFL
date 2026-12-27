@@ -419,6 +419,9 @@ def main():
     a = ap.parse_args()
 
     games = load_games("data/games.csv")
+    from nflmodel.data import avisa_qb
+    for t in avisa_qb(games):
+        print("REVISAR QB ·", t)
     long = get_long()
     train = long[(long.season >= 2007) & long.points.notna()]
     m = NFLModel(mode="modelo").fit(train, games[LINE_COLS])

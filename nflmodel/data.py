@@ -71,6 +71,26 @@ def auto_qb_lesiones(g: pd.DataFrame, lesiones: str = "data/lesiones.csv",
     return g
 
 
+def avisa_qb(g: pd.DataFrame, qbg: str = "data/qb_games.csv") -> list:
+    """Equipos cuyo QB previsto para su próximo partido no es el que más jugó en el último: revisar a mano.
+    (nflverse tarda en cambiar al titular cuando alguien regresa de lesión; pasó con Miami en la semana 16)."""
+    if not os.path.exists(qbg):
+        return []
+    q = pd.read_csv(qbg).sort_values("db").groupby(["game_id", "team"]).tail(1).set_index(["game_id", "team"]).qb_id
+    yr, out = int(g[g.home_score.notna()].season.max()), []
+    x = g[g.season == yr].sort_values("gameday")
+    for t in sorted(set(x.home_team)):
+        y = x[(x.home_team == t) | (x.away_team == t)]
+        ult, sig = y[y.home_score.notna()].tail(1), y[y.home_score.isna()].head(1)
+        if ult.empty or sig.empty:
+            continue
+        s, u = sig.iloc[0], q.get((ult.iloc[0].game_id, t))
+        lado = "home" if s.home_team == t else "away"
+        if isinstance(u, str) and isinstance(s[f"{lado}_qb_id"], str) and u != s[f"{lado}_qb_id"]:
+            out.append(f"{t}: previsto {s[lado + '_qb_name']}, el último partido lo jugó otro QB ({u})")
+    return out
+
+
 def apply_qb_override(g: pd.DataFrame, path: str = "config/qb_override.json") -> pd.DataFrame:
     """Fuerza titulares (cambios de ultima hora que nflverse aun no refleja). Solo partidos sin jugar."""
     import json
