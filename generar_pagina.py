@@ -580,6 +580,10 @@ def main():
     from nflmodel.pagina import picks_de_pagina
     from nflmodel.registro import update as reg_update
     data["registro"] = reg_update(games, long, picks_de_pagina(data), int(weeks.iloc[0].season), LINE_COLS)
+    from nflmodel.registro_props import para_pagina as reg_props
+    from nflmodel.props import load_trimmed
+    data["registro_props"] = reg_props(games, load_trimmed("data/jugadores.csv"), pd.read_csv("data/jugadores_extra.csv")) if os.path.exists("data/jugadores.csv") else []
+    print("Registro de props:", {r["id"]: sum("real" in p for p in r["props"]) for r in data["registro_props"]})
     tpl = open(os.path.join(os.path.dirname(__file__) or ".", "web", "plantilla.html"), encoding="utf-8").read()
     html = tpl.replace("/*__DATOS__*/null", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     os.makedirs(os.path.dirname(a.salida), exist_ok=True)

@@ -936,6 +936,11 @@ tr.les td { background: var(--warn-bg); }
 .pmnote{margin-top:12px;font-size:13px;color:var(--muted)}.pmnote.av{padding:10px 12px;border-radius:10px;background:var(--accent-bg);color:var(--ink)}
 .pmact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}.pmact .btn{min-height:44px}.pmact span{font-size:13px;color:var(--muted)}
 .pmnote a{color:var(--accent-tx)}
+.rph{margin:34px 0 6px;font:700 20px var(--font-display)}
+.rpt{list-style:none;margin:16px 0;padding:0}.rpt li{display:grid;grid-template-columns:1fr auto 92px;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.rpt li span:last-child{text-align:right;color:var(--muted)}
+.rpg{border:1px solid var(--line);border-radius:12px;margin-top:10px;padding:0 14px}.rpg summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px;min-height:52px;cursor:pointer;font-weight:600}.rpg summary span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.rpx{width:100%;border-collapse:collapse;font-size:14px}.rpx th{padding:8px 6px;text-align:left;font-size:12px;font-weight:600;color:var(--muted)}.rpx td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}.rpx td:first-child,.rpx th:first-child{padding-left:0}.rpx td:last-child{padding-right:0;text-align:right}.rpx td>span:not(.ok):not(.ko):not(.pu){display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .adf{font-size:14px;font-weight:600;color:var(--muted)}
 .adg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 32px}
 .adm{padding:16px 0 14px;border-bottom:1px solid var(--line)}
@@ -1071,6 +1076,7 @@ window.TEMA = (() => {
     <div class="tiles" id="regtiles"></div>
     <p class="note" id="regaprox" style="margin:10px 0 14px"></p>
     <div class="logwrap"><table class="log reg" id="regtab"></table></div>
+    <div id="regprops"></div>
   </div>
 </section>
 
@@ -2531,7 +2537,30 @@ function clvLine(mk, x, live) {
   else mv = `${x.linea} → ${x.cierre_linea}`;
   return `<div class="cl">línea ${mv} cierre · ${chip}</div>`;
 }
+const RPN = { passing_yards: "yds de pase", passing_tds: "TD de pase", rushing_yards: "yds por tierra", receiving_yards: "yds de recepción", receptions: "recepciones", anytd: "anota TD" };
+function renderRegProps() {
+  const el = document.getElementById("regprops"); if (!el) return;
+  const abiertos = new Set([...el.querySelectorAll("details[open]")].map(d => d.dataset.g));
+  const R = (DATA.registro_props || []).filter(r => REGW === "all" || r.sem === REGW).slice().sort((a, b) => a.id < b.id ? 1 : -1);
+  if (!R.length) { el.innerHTML = `<h3 class="rph">Registro de props</h3><p class="note">No hay props con líneas guardadas en este periodo. Se guardan desde la semana 16, en los partidos de los que pides momios.</p>`; return; }
+  const u = x => `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(2)} u`, tile = (k, v, c) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="c">${c}</div></div>`;
+  const sum = L => { const q = L.filter(p => p.stat !== "anytd" && "ok" in p); return { n: q.length, w: q.filter(p => p.ok === true).length, l: q.filter(p => p.ok === false).length, u: q.reduce((a, p) => a + p.gan, 0), q }; };
+  const T = R.flatMap(r => r.props), A = sum(T), td = T.filter(p => p.stat === "anytd" && "real" in p), yd = A.q.filter(p => p.stat.includes("yards")), err = k => yd.reduce((a, p) => a + Math.abs(p[k] - p.real), 0) / yd.length;
+  const tipos = Object.keys(RPN).map(s => [s, sum(A.q.filter(p => p.stat === s))]).filter(x => x[1].n);
+  const fila = p => {
+    const t = p.stat === "anytd", m = "real" in p ? (t ? (p.real > 0 ? `<span class="ok" title="Anotó">✓</span>` : `<span class="ko" title="No anotó">✗</span>`) : p.ok === true ? `<span class="ok" title="Acertó">✓</span>` : p.ok === false ? `<span class="ko" title="Falló">✗</span>` : `<span class="pu" title="Push">=</span>`) : `<span class="pu">·</span>`;
+    return `<tr><td><b>${p.jug}</b><span>${RPN[p.stat]}</span></td><td>${t ? "Sí" : `${p.lado} ${p.linea}`}<span>${odd(p.momio)}</span></td><td class="mono">${t ? pct(p.p, 0) : p.proy}</td><td class="mono">${"real" in p ? (t ? (p.real > 0 ? "Anotó" : "No") : p.real) : p.no ? "No jugó" : "Por confirmar"}</td><td>${m}</td></tr>`;
+  };
+  el.innerHTML = `<h3 class="rph">Registro de props</h3>
+    <p class="note">Última proyección antes de cada partido contra la línea de FanDuel guardada. De cada línea se cuenta el lado con mejor valor según el modelo, a 1 unidad. "Modelo" es el promedio proyectado; el pick sale de la probabilidad, por eso puede ser Under con un promedio un poco arriba de la línea. Están en prueba: no eran apuestas recomendadas.</p>
+    <div class="tiles">${tile("Props contra la línea", A.w + A.l ? pct(A.w / (A.w + A.l)) : "—", `${A.w}-${A.l} · ${u(A.u)}`)}${yd.length ? tile("Error en yardas", err("proy").toFixed(1), `la línea de la casa: ${err("linea").toFixed(1)}`) : ""}${td.length ? tile("Anotadores de TD", String(td.filter(p => p.real > 0).length), `el modelo esperaba ${td.reduce((a, p) => a + p.p, 0).toFixed(1)} de ${td.length} jugadores`) : ""}</div>
+    ${tipos.length ? `<ul class="rpt">${tipos.map(([s, o]) => `<li><span>${RPN[s]}</span><b class="mono">${o.w}-${o.l}</b><span class="mono">${u(o.u)}</span></li>`).join("")}</ul>` : ""}
+    ${R.map(r => { const o = sum(r.props), f = r.props.filter(p => !("real" in p) && !p.no).length, ord = Object.keys(RPN); return `<details class="rpg" data-g="${r.id}"${abiertos.has(r.id) ? " open" : ""}><summary><span class="mono">${r.visita} ${r.pv} – ${r.pl} ${r.local}</span><span>${o.n ? `${o.w}-${o.l} · ${u(o.u)}` : "Esperando estadísticas"}</span></summary>
+      <table class="rpx"><thead><tr><th>Jugador</th><th>Pick</th><th>Modelo</th><th>Real</th><th><span class="vh">Acierto</span></th></tr></thead><tbody>${r.props.slice().sort((a, b) => ord.indexOf(a.stat) - ord.indexOf(b.stat) || b.proy - a.proy).map(fila).join("")}</tbody></table>
+      <p class="note">Líneas guardadas: ${polyTs(Date.parse(r.ts) / 1000)}${f ? ` ${f} sin estadísticas todavía: no cuentan hasta saber si jugaron.` : ""}</p></details>`; }).join("")}`;
+}
 function renderRegistro() {
+  renderRegProps();
   const R = DATA.registro; const sec = document.getElementById("registro");
   if (!R || !R.length) { sec.remove(); return; }
   const weeks = [...new Set(R.map(r => r.sem))].sort((a, b) => a - b);
