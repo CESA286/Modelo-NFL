@@ -594,6 +594,10 @@ def main():
     from nflmodel import underdogs
     underdogs.actualiza(games, data)
     data["registro_underdogs"] = underdogs.registro(games)
+    # aviso de cada partido: patrones de dinero y boletos + señales del underdog
+    apuestas.avisos_pagina(games, partidos)
+    data["registro_avisos"] = [{**x, "prueba": False} for x in json.load(open("data/avisos_antes.json"))] + \
+        [x for x in apuestas.registro_avisos(games, json.load(open(underdogs.PATH))) if x["prueba"]]
     data["underdogs"] = {"senales": underdogs.SENALES, "evitar": underdogs.EVITAR, "antes": underdogs.ANTES}
     from nflmodel.registro_props import para_pagina as reg_props
     from nflmodel.props import load_trimmed

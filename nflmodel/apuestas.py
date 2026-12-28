@@ -63,6 +63,72 @@ def _califica(p, r, g) -> dict:
     return {**p, "ok": None if res == 0 else bool(res > 0), "gan": 0 if res == 0 else round(100 / -o if o < 0 else o / 100, 4) if res > 0 else -1}
 
 
+# Aviso de cada partido: junta los patrones de dinero y las señales por underdog. Un lado por mercado, o "mixto" si
+# apuntan a lados distintos. Reglas fijas desde el 28-dic-2026; prueba desde la semana 17. Ser underdog público se dice
+# como dato y no decide: con el dinero también de su lado cubrió 13-13.
+
+
+def aviso(g, r=None, dog=None) -> list:
+    """r: fila de apuestas_dinero.csv o None; dog: señales de underdogs.py o None. Un dict por mercado con algo que decir."""
+    V = {"sp": [], "tot": [], "ml": []}
+    for p in (patrones(r, g) if r is not None else []):
+        V[p["k"]].append((p["lado"], p["id"]))
+    if dog and len(dog["s"]) >= 2:
+        V["sp"].append((dog["dog"], "dog2"))
+    if dog and dog["evitar"]:
+        V["sp"].append((dog["fav"], "evitar"))
+    out, a = [], g.away_team
+    for k, v in V.items():
+        if not v:
+            continue
+        lados = {x[0] for x in v}
+        x = {"k": k, "lado": v[0][0] if len(lados) == 1 else None, "por": [{"id": i, "lado": l} for l, i in v]}
+        if k == "sp":
+            visita = float(r.sp) if r is not None else dog["linea"] * (1 if dog["dog"] == a else -1)
+            x["visita"] = visita
+            x["linea"] = None if x["lado"] is None else visita if x["lado"] == a else -visita
+        elif k == "tot":
+            x["linea"] = float(r.tot)
+        else:
+            x["linea"] = None
+        out.append(x)
+    return out
+
+
+def _filas(ruta):
+    return pd.read_csv(ruta).sort_values("ts") if os.path.exists(ruta) else None
+
+
+def avisos_pagina(games: pd.DataFrame, partidos: list, ruta: str = RUTA) -> None:
+    """Pone p["aviso"] en cada partido con lo último visto antes del inicio."""
+    from .registro import _inicio
+    G, T = games.set_index("game_id", drop=False), _filas(ruta)
+    for p in partidos:
+        g = G.loc[p["id"]]
+        x = T[(T.game_id == p["id"]) & (pd.to_datetime(T.ts, utc=True) < _inicio(g))] if T is not None else None
+        p["aviso"] = aviso(g, x.iloc[-1] if x is not None and len(x) else None, p.get("dog"))
+
+
+def registro_avisos(games: pd.DataFrame, dogs: dict, ruta: str = RUTA) -> list:
+    """Avisos de un solo lado en partidos terminados: si ese lado ganó. dogs: {game_id: señales guardadas}."""
+    from .registro import _inicio
+    G, T, out = games.set_index("game_id", drop=False), _filas(ruta), []
+    for gid in sorted(set(dogs) | set(T.game_id if T is not None else [])):
+        if gid not in G.index or pd.isna(G.loc[gid].home_score):
+            continue
+        g = G.loc[gid]
+        x = T[(T.game_id == gid) & (pd.to_datetime(T.ts, utc=True) < _inicio(g))] if T is not None else []
+        r, d = x.iloc[-1] if len(x) else None, dogs.get(gid)
+        for v in aviso(g, r, d):
+            if v["lado"]:
+                q = _califica(v, r, g)
+                if v["k"] == "sp" and r is None and q["gan"] > 0 and d["dog"] == v["lado"]:
+                    q["gan"] = round(100 / -d["momio"] if d["momio"] < 0 else d["momio"] / 100, 4)
+                out.append({"id": gid, "sem": int(g.week), "k": v["k"], "lado": v["lado"], "por": [y["id"] for y in v["por"]], "ok": q["ok"], "gan": q["gan"],
+                            "prueba": (int(g.season), int(g.week)) >= PRUEBA_DESDE})
+    return out
+
+
 def _prob(o):
     return 100 / (100 + o) if o > 0 else -o / (100 - o)
 

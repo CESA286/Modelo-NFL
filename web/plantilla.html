@@ -987,9 +987,12 @@ section .wrap .mvh{font-size:30px;text-transform:uppercase;letter-spacing:.02em}
 .udl{list-style:none;margin:8px 0 0;padding:0;max-width:860px}.udl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .udn{font:700 28px/1 var(--font-display);font-variant-numeric:tabular-nums}.udn small{display:block;margin-top:3px;font:400 12px var(--font-body);color:var(--muted)}
 .udl .d{font-weight:600;font-size:16px}.udl .d span{font-weight:400;font-size:14px;color:var(--muted)}
-.udl ul,.udbox ul{margin:5px 0 0;padding-left:18px;font-size:14px;color:var(--text2)}.udl ul ul{padding:0}.udl p{margin:5px 0 0;font-size:14px}.udl .uno{margin-top:2px;color:var(--text2)}.udw{color:var(--warn)}
-.udl ul,.udbox ul{list-style:disc}.udl ul li{display:list-item;padding:1px 0;border:0}
-.udbox .udr{display:flex;align-items:center;gap:14px;margin-top:10px}.udbox .udr b{font-size:16px}
+.udl ul{margin:5px 0 0;padding-left:18px;font-size:14px;color:var(--text2)}.udl ul ul{padding:0}.udl p{margin:5px 0 0;font-size:14px}.udl .uno{margin-top:2px;color:var(--text2)}.udw{color:var(--warn)}
+.udl ul{list-style:disc}.udl ul li{display:list-item;padding:1px 0;border:0}
+.avr{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}.avr h5{margin:0;font:700 16px/1.4 var(--font-display);color:var(--muted)}
+.avt{display:block;font-size:16px}.avr ul{margin:7px 0 0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--text2)}.avr li{margin:3px 0;max-width:75ch}.avr li em{font-style:normal;color:var(--muted);white-space:nowrap}.avr li.nt{color:var(--muted)}
+.avc{display:flex;align-items:center;gap:7px;margin:3px 0 0;font-size:14px;font-weight:600;color:var(--good)}.avc.no{color:var(--warn)}.avc svg{flex:none}.avn{font-size:14px;font-weight:600;color:var(--warn)}
+@media (max-width:560px){.avr{grid-template-columns:minmax(0,1fr)}}
 .rgd thead th:first-child{padding-left:0}#anpanels{display:block;max-width:980px}#anpanels .tblwrap{margin-bottom:12px}#anpanels .sub{padding-bottom:14px}#anpanels summary span:last-child{color:inherit}
 @media (max-width:520px){section .wrap .mvh{font-size:26px}.mvnav{gap:6px}.mvnav button{padding:0 10px}.mvl button{grid-template-columns:minmax(0,1fr) 74px 68px 8px;gap:2px 8px}.mvl .n{font-size:14px}#tiles{grid-template-columns:1fr 1fr}#tiles .tile{padding:12px}#tiles .tile .v{font-size:28px}.rgw>summary,.rgh{grid-template-columns:minmax(0,1fr) repeat(3,56px) 12px}.rgw>summary .n{font-size:13px}.udl li{grid-template-columns:48px minmax(0,1fr);gap:10px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -1749,7 +1752,7 @@ function cardHTML(g) {
       <div class="bar"><i style="width:${(100 * (1 - R.pw)).toFixed(1)}%;background:${color(a)}"></i><i style="width:${(100 * R.pw).toFixed(1)}%;background:${color(h)}"></i></div>
       <div class="lab"><span>${a} ${pct(1 - R.pw, 0)}</span><span>Justo: ${nick(fav)} ${odd(fairOdds(pf))}</span><span>${h} ${pct(R.pw, 0)}</span></div>
     </div>
-    ${started(g) ? `<p class="juegonota">Este partido ya empezó. Los momios son los últimos de antes del inicio y ya no se puede apostar antes del juego.</p>` : ""}${predHTML(g, R)}${bajasHTML(g)}${climaHTML(g, R)}${cuandoHTML(g, R)}${dogHTML(g)}${polyHTML(g, R)}${repartoHTML(g)}
+    ${started(g) ? `<p class="juegonota">Este partido ya empezó. Los momios son los últimos de antes del inicio y ya no se puede apostar antes del juego.</p>` : ""}${predHTML(g, R)}${avisoHTML(g, R)}${bajasHTML(g)}${climaHTML(g, R)}${cuandoHTML(g, R)}${polyHTML(g, R)}${repartoHTML(g)}
     </div>${datosHTML(g, R)}<div class="gmk">
     <div class="tblwrap"><table class="mk">
       <thead><tr><th>Mercado</th><th>Línea</th><th>Lado A · momio · prob · EV</th><th>Lado B · momio · prob · EV</th></tr></thead>
@@ -2016,7 +2019,7 @@ function renderRegDinero() {
     <h3 class="mvs">Si hubieras seguido…</h3><table class="rgd"><thead><tr><th><span class="vh">Lado</span></th>${K.map(k => `<th>${NM[k]}</th>`).join("")}</tr></thead><tbody>
       ${fila("Mayoría del dinero", m => m.din)}${fila("Mayoría de las apuestas", m => m.ap)}${fila("Más dinero que apuestas (15+ puntos)", m => m.dif)}
       <tr class="cmp"><th scope="row">Para comparar</th><td><span class="mono">${rec(de("ml", m => m.fav))}</span> favoritos<span class="mono">${un(de("ml", m => m.fav)).replace(/<[^>]+>/g, "")}</span></td><td>—</td><td><span class="mono">${rec(de("tot", m => ({ ok: m.under })))}</span> unders</td></tr></tbody></table>
-    <ul class="rpt dos"><li><span>Visitante con más dinero y línea sin moverse (spread)</span><b class="mono">${rec(q)}</b></li><li><span>La línea se movió hacia el dinero</span><b class="mono">${sg.filter(m => m.sigue).length} de ${sg.length}</b></li></ul>${patHTML}
+    <ul class="rpt dos"><li><span>Visitante con más dinero y línea sin moverse (spread)</span><b class="mono">${rec(q)}</b></li><li><span>La línea se movió hacia el dinero</span><b class="mono">${sg.filter(m => m.sigue).length} de ${sg.length}</b></li></ul>${avisosReg()}${patHTML}
     <h3 class="mvs">Partido por partido</h3>
     <details class="rpg"${abiertos ? " open" : ""}><summary><span>Ver partido por partido</span><span>${R.length}</span></summary>${R.map(r => `<div class="rgp"><b class="mono">${r.visita} ${r.pv} – ${r.pl} ${r.local}</b><table class="rpx"><thead><tr><th><span class="vh">Mercado</span></th><th>Dinero</th><th>Apuestas</th></tr></thead><tbody>${r.m.map(m => `<tr><td>${NM[m.k]}${m.linea === null ? "" : `<span>${m.k === "sp" ? `${r.visita} ${hcap(m.linea)}` : m.linea}</span>`}</td><td>${lado(m.din, m)}</td><td>${lado(m.ap, m)}</td></tr>`).join("")}</tbody></table></div>`).join("")}</details>`;
 }
@@ -2035,7 +2038,6 @@ function repartoHTML(g) {
   const gr = M.filter(m => Math.abs(m[4] - m[3]) >= 15).map(m => { const v = m[4] > m[3]; return `<li><b>${m[8] === "en el total" ? (v ? "Over" : "Under") : v ? V : H} ${m[8]}:</b> ${v ? m[4] : 100 - m[4]}% del dinero con ${v ? m[3] : 100 - m[3]}% de las apuestas.</li>`; });
   return `<div class="pmbox adbox"><div class="pmhd"><h4>Apuestas y dinero</h4><span class="adf">${D.fuente}</span></div>
     <div class="adg">${M.map(m => `<div class="adm"><div class="adh"><h5>${m[0]}</h5><span>Apertura y actual: ${m[7]}</span></div><div class="adl"><span><i style="background:${m[5]}"></i>${m[1]}</span><span>${m[2]}<i style="background:${m[6]}"></i></span></div>${barra("Apuestas", m[3], m[5], m[6], m[1], m[2])}${barra("Dinero", m[4], m[5], m[6], m[1], m[2])}</div>`).join("")}</div>
-    ${(D.pat || []).length ? `<div class="pmnote"><b>Cumple patrones en vigilancia</b> (en prueba, no es recomendación)<ul>${D.pat.map(p => `<li><b>${p.k === "tot" ? `${p.lado} ${p.linea}` : p.k === "sp" ? `${nick(p.lado)} ${hcap(p.linea)}` : `${nick(p.lado)} a ganar`}:</b> ${(DATA.patrones || {})[p.id] || p.id}</li>`).join("")}</ul></div>` : ""}
     ${gr.length ? `<div class="pmnote av"><b>Dónde van las apuestas más grandes</b><ul>${gr.join("")}</ul></div>` : ""}
     <p class="pmnote">Datos de ${D.fuente} recibidos el ${polyTs(Date.parse(D.ts) / 1000).replace(/\.$/, "")}. Son los clientes de una sola casa. Es referencia: no cambia el modelo.</p></div>`;
 }
@@ -2303,6 +2305,7 @@ function senalesHTML() {
         <span class="ev">${x.dif.toFixed(1)}<small>pts de diferencia</small></span></div>
       <div class="pick">${sp ? nick(x.pick) + " " + hcap(x.linea) : x.pick + " " + x.linea} <span class="mono">${odd(x.momio)}</span> <span class="src">${(DATA.casas_nombres || {})[x.casa] || x.casa}</span></div>
       <p class="sub" style="margin:4px 0 0">Salió ${tsLabel(x.ts)} · ${est}${r.nota && !("ok" in x) ? ` <b>Ojo:</b> ${r.nota}.` : ""}</p>
+      ${(() => { const v = (g.aviso || []).find(y => y.k === (sp ? "sp" : "tot")); if (ya || !v) return ""; if (!v.lado) return `<p class="avc no">${AVI}Tendencias en los dos lados</p>`; return v.lado === x.pick ? `<p class="avc">Las tendencias coinciden</p>` : `<p class="avc no">${AVI}Tendencia en contra: favorece ${sp ? "a" : "al"} ${sp ? nick(v.lado) : v.lado}</p>`; })()}
       ${ya ? "" : `<div class="vfoot"><button class="btn${done ? " done" : ""}" type="button" data-add="${g.id}|${key}" title="Se registra con la línea y el momio actuales de la página">${done ? "✓ Registrada" : "+ Registrar"}</button></div>`}</div>`;
   };
   return head + `<div class="value-list" style="margin-bottom:14px">${xs.map(card).join("")}</div>`;
@@ -2638,23 +2641,66 @@ function renderResumen() {
     <h3 class="mvs">Lo que elige el modelo</h3><p>Récord y unidades ganadas o perdidas.</p>
     <ul class="mvl">${fila("Ganador", ml, "casi siempre elige al favorito", "partidos")}${fila("Spread", sp, "se necesita 52.4%", "partidos")}${fila("Total", tot, "se necesita 52.4%", "partidos")}${fila("Props con valor", pr, "EV de 3% o más, en prueba", "props")}</ul>
     <h3 class="mvs">En prueba desde la semana 17</h3><p>Reglas fijas. Aquí se verá si funcionan antes de apostarles.</p>
-    <ul class="mvl">${fila("Señales del modelo", sen, "difiere 2+ puntos de la línea", "partidos")}${fila("Patrones de dinero", pat, "cuatro reglas con datos de BetMGM", "dinero")}${fila("Underdogs con 2+ señales", ud, "contra el spread", "underdogs")}</ul>
+    <ul class="mvl">${fila("Señales del modelo", sen, "difiere 2+ puntos de la línea", "partidos")}${fila("Avisos de tendencias", (DATA.registro_avisos || []).filter(a => a.prueba && a.k === "sp"), "spread: dinero, boletos y underdogs", "dinero")}${fila("Patrones de dinero", pat, "cuatro reglas con datos de BetMGM", "dinero")}${fila("Underdogs con 2+ señales", ud, "contra el spread", "underdogs")}</ul>
     <h3 class="mvs">Otras medidas</h3>
     <ul class="mvl">${fila("Regla anterior", ant, "EV de 3% o más, se dejó de usar en la semana 16", "historico")}${cv.length ? `<li><button type="button" data-mv="partidos"><span><b>Contra la línea de cierre</b><small>${cv.filter(x => x > 0.0005).length} con mejor número que el cierre, ${cv.filter(x => x < -0.0005).length} peores, ${cv.filter(x => Math.abs(x) <= 0.0005).length} iguales</small></span><span class="n"></span><span class="n">${sgn(100 * cv.reduce((a, x) => a + x, 0) / cv.length)} pts</span>${FL}</button></li>` : ""}</ul>`;
 }
+// récord de los avisos y de lo que eligió el modelo con la tendencia a favor o en contra (siempre toda la temporada)
+function avisosReg() {
+  const A = DATA.registro_avisos || []; if (!A.length) return "";
+  const NM = { sp: "Spread", tot: "Total", ml: "Ganador" }, cel = (L, c = "") => `<td class="mono${c}">${L.length ? recTx(L) + (L.some(x => "gan" in x) ? `<span>${uTx(L.reduce((a, x) => a + x.gan, 0))}</span>` : "") : "0-0"}</td>`;
+  const mod = (k, igual) => A.filter(a => a.k === k).map(a => { const r = REGID[a.id], x = r && r.exacto && r[k]; return x && "ok" in x && (x.pick === a.lado) === igual ? { ok: x.ok } : null; }).filter(Boolean);
+  return `<h3 class="mvs">Aviso de cada partido</h3><p>Récord del lado que favorecen las tendencias, juntando dinero, boletos y underdogs. Lo que cuenta es la prueba: las reglas se eligieron viendo las semanas 1 a 16.</p>
+    <table class="rgd rgpat"><thead><tr><th>Mercado</th><th>Prueba (sem 17+)</th><th>Antes (sem 1-16)</th></tr></thead><tbody>${Object.keys(NM).map(k => `<tr><th scope="row">${NM[k]}</th>${cel(A.filter(a => a.k === k && a.prueba))}${cel(A.filter(a => a.k === k && !a.prueba), " viejo")}</tr>`).join("")}</tbody></table>
+    <h3 class="mvs">El modelo con la tendencia a favor o en contra</h3><p>Aciertos del modelo en los partidos de los que se conserva lo que mostró la página.</p>
+    <table class="rgd rgpat"><thead><tr><th>Mercado</th><th>A favor</th><th>En contra</th></tr></thead><tbody>${Object.keys(NM).map(k => `<tr><th scope="row">${NM[k]}</th>${cel(mod(k, true))}${cel(mod(k, false))}</tr>`).join("")}</tbody></table>`;
+}
 // ---------- señales por underdog ----------
+const AVI = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.8l6.6 11.7H1.4zM8 6.4v3.4M8 11.6v.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const dogTx = (g, d) => `${nick(d.dog)} +${d.linea}`;
 function dogEstado(g) {
   const C = g.cuando || {}; if (C.pre) return "Falta el partido anterior de uno de los equipos: el conteo puede cambiar.";
   return (C.qb || []).length ? `QB por confirmar: ${C.qb.map(nick).join(" y ")}. Sin saber quién juega, no cuenta la señal del modelo.` : "";
 }
-function dogHTML(g) {
-  const d = g.dog, N = DATA.underdogs; if (!d || !N) return ""; const s = d.s, e = dogEstado(g);
-  return `<div class="pmbox udbox"><div class="pmhd"><h4>Señales del underdog</h4></div>
-    <div class="udr"><span class="udn">${s.length}<small>de 5</small></span><b>${dogTx(g, d)}</b></div>
-    ${s.length ? `<ul>${s.map(x => `<li>${N.senales[x]}</li>`).join("")}</ul>` : `<p class="pmnote">No cumple ninguna de las cinco señales.</p>`}
-    ${d.evitar ? `<p class="pmnote udw"><b>Cuidado:</b> es local con igual o mejor récord que el favorito. Esos cubrieron solo ${pct(N.antes.evitar[0] / (N.antes.evitar[0] + N.antes.evitar[1]), 0)}.</p>` : ""}${e ? `<p class="pmnote udw">${e}</p>` : ""}
-    <p class="pmnote">Es para el spread, no para que gane. Con 2 o más señales cubrieron ${pct(N.antes.n2[0] / (N.antes.n2[0] + N.antes.n2[1]))} desde 2006. En prueba, no es recomendación.</p></div>`;
+// ---------- aviso de tendencias: boletos, dinero y underdog, comparado con lo que elige el modelo ----------
+const avLado = (g, k, l, v) => k === "tot" ? `${l} ${v}` : k === "sp" ? `${nick(l)} ${hcap(l === g.visita ? v : -v)}` : `${nick(l)} a ganar`;
+function modeloLado(g, R, k) {
+  if (k === "ml") return R.pw >= 0.5 ? g.local : g.visita;
+  if (k === "sp") return ok(R.pc) ? (R.pc >= 1 - R.pc - R.pcp ? g.local : g.visita) : null;
+  return ok(R.po) ? (R.po >= 1 - R.po - R.pop ? "Over" : "Under") : null;
+}
+const avRec = id => { const q = (DATA.registro_dinero || []).flatMap(r => (r.pat || []).filter(p => p.id === id)); return `<em>${recTx(q)} esta temporada</em>`; };
+function avRazon(g, k, x) {
+  const D = g.reparto || {}, N = DATA.underdogs, d = g.dog, V = g.visita, H = g.local, de = (b, t) => t === V || t === "Over" ? b : 100 - b;
+  if (x.id === "sp_opuestos") { const o = x.lado === V ? H : V; return `${de(D.sp_d, x.lado)}% del dinero va con ${nick(x.lado)}, pero ${de(D.sp_b, o)}% de los boletos va con ${nick(o)}. ${avRec(x.id)}`; }
+  if (x.id === "sp15_temprano") return `${nick(x.lado)} tiene ${Math.abs(D.sp_d - D.sp_b)} puntos más de dinero que de boletos, en domingo temprano. ${avRec(x.id)}`;
+  if (x.id === "tot_juntos") return `Boletos (${de(D.ov_b, x.lado)}%) y dinero (${de(D.ov_d, x.lado)}%) van juntos con el ${x.lado}. ${avRec(x.id)}`;
+  if (x.id === "ml_nodiv") return `${de(D.ml_d, x.lado)}% del dinero va con ${nick(x.lado)} y no es divisional. ${avRec(x.id)}`;
+  if (x.id === "dog2") { const n = N.antes.n2; return `${nick(x.lado)} cumple ${d.s.length} de 5 señales de underdog: ${d.s.map(s => N.senales[s].toLowerCase()).join("; ")}. <em>${pct(n[0] / (n[0] + n[1]))} desde 2006</em>`; }
+  const n = N.antes.evitar; return `${nick(d.dog)} es underdog local con igual o mejor récord: esos suelen no cubrir. <em>${pct(n[0] / (n[0] + n[1]))} cubrió desde 2006</em>`;
+}
+function avisoHTML(g, R) {
+  const A = g.aviso, D = g.reparto, d = g.dog, N = DATA.underdogs; if (!A || !N) return "";
+  const NM = { sp: "Spread", tot: "Total", ml: "Ganador" }, e = d ? dogEstado(g) : ""; let contra = 0;
+  const fila = k => {
+    const x = A.find(y => y.k === k), mod = modeloLado(g, R, k), v = k === "sp" ? x && x.visita : x && x.linea, notas = [];
+    if (k === "sp" && d) {
+      const pb = D && ok(D.sp_b) && D.sp ? (D.sp > 0 ? D.sp_b : 100 - D.sp_b) : null;
+      if (pb > 50) notas.push(`${nick(D.sp > 0 ? g.visita : g.local)} es underdog público: tiene ${pb}% de los boletos.`);
+      if (d.s.length === 1) notas.push(`${dogTx(g, d)} cumple 1 de 5 señales de underdog (${N.senales[d.s[0]].toLowerCase()}). Hacen falta 2.`);
+    }
+    if (!x && !notas.length) return "";
+    const lin = k === "sp" && R.L && ok(R.L.spread_line) ? ` ${hcap(mod === g.visita ? R.L.spread_line : -R.L.spread_line)}` : "", mt = !mod ? "" : k === "tot" ? `el ${mod}` : nick(mod) + lin;
+    let tit = "Sin tendencia clara", est = "";
+    if (x && x.lado) { tit = `Favorece ${k === "tot" ? "al" : "a"} ${avLado(g, k, x.lado, v)}`; const c = mod && mod !== x.lado; if (c) contra++; est = !mod ? "" : c ? `<span class="avc no">${AVI}En contra del modelo, que elige ${mt}</span>` : `<span class="avc">Coincide con el modelo</span>`; }
+    else if (x) { tit = "Tendencias en los dos lados"; est = mod ? `<span class="avc no">${AVI}El modelo elige ${mt}: tiene una en contra</span>` : ""; }
+    const li = (x ? x.por.map(p => `<li>${!x.lado ? `<b>Para ${nick(p.lado)}:</b> ` : ""}${avRazon(g, k, p)}</li>`) : []).concat(notas.map(n => `<li class="nt">${n}</li>`));
+    return `<div class="avr"><h5>${NM[k]}</h5><div><b class="avt">${tit}</b>${est}<ul>${li.join("")}</ul></div></div>`;
+  };
+  const F = ["sp", "tot", "ml"].map(fila).join("");
+  return `<div class="pmbox avbox"><div class="pmhd"><h4>Tendencias antes de apostar</h4>${contra ? `<span class="avn">${contra} en contra del modelo</span>` : ""}</div>
+    ${F || `<p class="pmnote">Ninguna tendencia para este partido${D ? "" : " por ahora"}.</p>`}${e ? `<p class="pmnote udw">${e}</p>` : ""}
+    <p class="pmnote">${D ? "" : "<b>Faltan los boletos y el dinero de BetMGM</b>: por ahora solo cuentan las señales del underdog. "}Están en prueba y no cambian la proyección.</p></div>`;
 }
 function renderDogs() {
   const el = document.getElementById("regdogs"), N = DATA.underdogs; if (!N) { el.innerHTML = ""; return; }
