@@ -1,6 +1,6 @@
 """Reparto de apuestas y de dinero por partido (BetMGM). Solo informativo: el modelo no lo usa.
 
-Se captura a mano en data/apuestas_dinero.csv (semanas 8 a 15 de 2026: imágenes que dio el usuario el 28-dic, con hora aproximada; una fila por partido y consulta; no borrar las viejas:
+Se captura a mano en data/apuestas_dinero.csv (semanas 1 a 15 de 2026: imágenes que dio el usuario el 28-dic, con hora aproximada; una fila por partido y consulta; no borrar las viejas:
 sirven para medir después si el reparto ayuda). Porcentajes del visitante en spread (sp_) y ganador
 (ml_), y del over en el total (ov_): _b = % de apuestas, _d = % del dinero. El spread es el del visitante.
 """

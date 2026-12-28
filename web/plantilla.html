@@ -1951,7 +1951,7 @@ function renderRegDinero() {
   const el = document.getElementById("regdinero"); if (!el) return;
   const T0 = DATA.registro_dinero || [], R = T0.filter(r => REGW === "all" || r.sem === REGW).slice().sort((a, b) => a.id < b.id ? 1 : -1);
   if (!T0.length) { el.innerHTML = ""; return; }
-  if (!R.length) { el.innerHTML = `<h3 class="rph">Registro de dinero y apuestas</h3><p class="note">No hay repartos de BetMGM guardados en este periodo. Hay datos desde la semana 8.</p>`; return; }
+  if (!R.length) { el.innerHTML = `<h3 class="rph">Registro de dinero y apuestas</h3><p class="note">No hay repartos de BetMGM guardados en este periodo.</p>`; return; }
   const de = (k, f) => R.map(r => r.m.find(m => m.k === k)).filter(Boolean).map(f).filter(x => x !== undefined && x !== null);
   const rec = L => { const w = L.filter(x => x.ok === true).length, l = L.filter(x => x.ok === false).length, p = L.length - w - l; return L.length ? `${w}-${l}${p ? "-" + p : ""}` : "—"; };
   const K = ["ml", "sp", "tot"], NM = { ml: "Ganador", sp: "Spread", tot: "Total" };
