@@ -949,6 +949,7 @@ tr.les td { background: var(--warn-bg); }
 .rgd td.mono,.rgd td .mono{white-space:nowrap}.rpt.dos li{grid-template-columns:1fr auto}.rpt.dos li span:last-child{text-align:left}
 .rgl{display:flex;align-items:center;gap:8px}.rgl em{font:400 14px var(--font-mono);color:var(--muted)}.rgp .rpx td:last-child{text-align:left}.rgp .rpx td:first-child{width:36%}
 .rgd td>span{display:block;font-size:12px;color:var(--muted);margin-top:2px}.rgd .cmp td>.mono:first-child{display:inline;font-size:14px}
+.rgpat .viejo{color:var(--muted)}.rgpat th[scope=row]{width:52%}
 .rgp{padding:14px 0 4px;border-top:1px solid var(--line)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .adf{font-size:14px;font-weight:600;color:var(--muted)}
@@ -1960,7 +1961,13 @@ function renderRegDinero() {
   const q = de("sp", m => "quieta" in m ? { ok: m.quieta } : null), sg = K.flatMap(k => de(k, m => "sigue" in m ? m : null)), marca = x => !x ? "" : x.ok === true ? `<span class="ok" title="Ganó">✓</span>` : x.ok === false ? `<span class="ko" title="Perdió">✗</span>` : `<span class="pu" title="Push">=</span>`;
   const lado = (x, m) => !x ? "50/50" : `<div class="rgl"><b>${x.lado}</b><em>${x.pct}%</em>${marca(x)}</div>`;
   const abiertos = !!el.querySelector("details[open]");
-  el.innerHTML = `<h3 class="rph">Registro de dinero y apuestas</h3>
+  // patrones en vigilancia: siempre toda la temporada, separados antes y después de fijar las reglas
+  const pat = (id, pr) => T0.filter(r => !!r.prueba === pr).flatMap(r => (r.pat || []).filter(p => p.id === id)), un2 = L => { const u = L.reduce((a, x) => a + x.gan, 0); return L.length ? `<span>${u >= 0 ? "+" : "−"}${Math.abs(u).toFixed(1)} u</span>` : ""; };
+  const PAT = Object.entries(DATA.patrones || {}).map(([id, n]) => { const a = pat(id, false), b = pat(id, true); return `<tr><th scope="row">${n}</th><td class="mono">${b.length ? rec(b) + un2(b) : "0-0"}</td><td class="mono viejo">${rec(a)}${un2(a)}</td></tr>`; }).join("");
+  const patHTML = PAT ? `<h3 class="rph">Patrones en vigilancia</h3>
+    <p class="note">Reglas fijas desde el 28 de diciembre. Lo que cuenta es la prueba, desde la semana 17. El récord anterior sirvió para encontrarlas entre unas 50 combinaciones, así que se ve mejor de lo que es.</p>
+    <table class="rgd rgpat"><thead><tr><th>Patrón</th><th>Prueba (sem 17+)</th><th>Antes (sem 1-16)</th></tr></thead><tbody>${PAT}</tbody></table>` : "";
+  el.innerHTML = patHTML + `<h3 class="rph">Registro de dinero y apuestas</h3>
     <p class="note">Qué pasó con el lado que tenía la mayoría en BetMGM, según la imagen guardada antes de cada partido. ${R.length} partido${R.length === 1 ? "" : "s"}: ${R.length < 50 ? "muy pocos para sacar conclusiones." : "en spread y total se necesita 52.4% para ganar a −110; en ganador cuentan las unidades, porque casi siempre es el favorito."}</p>
     <table class="rgd"><thead><tr><th><span class="vh">Lado</span></th>${K.map(k => `<th>${NM[k]}</th>`).join("")}</tr></thead><tbody>
       ${fila("Mayoría del dinero", m => m.din)}${fila("Mayoría de las apuestas", m => m.ap)}${fila("Más dinero que apuestas (15+ puntos)", m => m.dif)}
@@ -1983,6 +1990,7 @@ function repartoHTML(g) {
   const gr = M.filter(m => Math.abs(m[4] - m[3]) >= 15).map(m => { const v = m[4] > m[3]; return `<li><b>${m[8] === "en el total" ? (v ? "Over" : "Under") : v ? V : H} ${m[8]}:</b> ${v ? m[4] : 100 - m[4]}% del dinero con ${v ? m[3] : 100 - m[3]}% de las apuestas.</li>`; });
   return `<div class="pmbox adbox"><div class="pmhd"><h4>Apuestas y dinero</h4><span class="adf">${D.fuente}</span></div>
     <div class="adg">${M.map(m => `<div class="adm"><div class="adh"><h5>${m[0]}</h5><span>Apertura y actual: ${m[7]}</span></div><div class="adl"><span><i style="background:${m[5]}"></i>${m[1]}</span><span>${m[2]}<i style="background:${m[6]}"></i></span></div>${barra("Apuestas", m[3], m[5], m[6], m[1], m[2])}${barra("Dinero", m[4], m[5], m[6], m[1], m[2])}</div>`).join("")}</div>
+    ${(D.pat || []).length ? `<div class="pmnote"><b>Cumple patrones en vigilancia</b> (en prueba, no es recomendación)<ul>${D.pat.map(p => `<li><b>${p.k === "tot" ? `${p.lado} ${p.linea}` : p.k === "sp" ? `${nick(p.lado)} ${hcap(p.linea)}` : `${nick(p.lado)} a ganar`}:</b> ${(DATA.patrones || {})[p.id] || p.id}</li>`).join("")}</ul></div>` : ""}
     ${gr.length ? `<div class="pmnote av"><b>Dónde van las apuestas más grandes</b><ul>${gr.join("")}</ul></div>` : ""}
     <p class="pmnote">Datos de ${D.fuente} recibidos el ${polyTs(Date.parse(D.ts) / 1000).replace(/\.$/, "")}. Son los clientes de una sola casa. Es referencia: no cambia el modelo.</p></div>`;
 }

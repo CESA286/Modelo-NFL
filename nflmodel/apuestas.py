@@ -11,7 +11,7 @@ import pandas as pd
 RUTA = "data/apuestas_dinero.csv"
 
 
-def para_pagina(ids, ruta=RUTA):
+def para_pagina(ids, ruta=RUTA, games=None):
     if not os.path.exists(ruta):
         return {}
     T = pd.read_csv(ruta)
@@ -20,7 +20,47 @@ def para_pagina(ids, ruta=RUTA):
     if len(malo):
         raise ValueError(f"Porcentajes fuera de 0-100: {list(malo.game_id)}")
     T = T[T.game_id.isin(set(ids))].sort_values("ts").drop_duplicates("game_id", keep="last")
-    return {r["game_id"]: {k: (None if pd.isna(v) else v) for k, v in r.items() if k != "game_id"} for r in T.to_dict("records")}
+    out = {r["game_id"]: {k: (None if pd.isna(v) else v) for k, v in r.items() if k != "game_id"} for r in T.to_dict("records")}
+    if games is not None:
+        G = games.set_index("game_id")
+        for r in T.itertuples():
+            out[r.game_id]["pat"] = patrones(r, G.loc[r.game_id])
+    return out
+
+
+# Patrones en vigilancia. Se encontraron en las semanas 1 a 16 de 2026 revisando unas 50 combinaciones, así que ese
+# récord está inflado: la prueba es lo que hagan desde la semana 17. NO cambiar las reglas (28-dic-2026).
+PATRONES = {"ml_nodiv": "Ganador: más dinero, partido no divisional",
+            "tot_juntos": "Total: dinero y apuestas del mismo lado",
+            "sp15_temprano": "Spread: 15+ puntos más dinero que apuestas, domingo temprano",
+            "sp_opuestos": "Spread: dinero de un lado y apuestas del otro"}
+PRUEBA_DESDE = (2026, 17)
+
+
+def patrones(r, g) -> list:
+    """Lados que cumplen cada patrón. r: fila de apuestas_dinero.csv; g: partido."""
+    a, h, out = g.away_team, g.home_team, []
+    lado = lambda p, x, y: x if p > 50 else y
+    if g.div_game != 1 and r.ml_d != 50:
+        out.append({"id": "ml_nodiv", "k": "ml", "lado": lado(r.ml_d, a, h)})
+    if (r.ov_d - 50) * (r.ov_b - 50) > 0:
+        out.append({"id": "tot_juntos", "k": "tot", "lado": lado(r.ov_d, "Over", "Under")})
+    hora = int(str(g.gametime)[:2]) if pd.notna(g.gametime) else 13
+    if abs(r.sp_d - r.sp_b) >= 15 and pd.Timestamp(g.gameday).dayofweek == 6 and hora < 15:      # hora del Este
+        out.append({"id": "sp15_temprano", "k": "sp", "lado": a if r.sp_d > r.sp_b else h})
+    if (r.sp_d - 50) * (r.sp_b - 50) < 0:
+        out.append({"id": "sp_opuestos", "k": "sp", "lado": lado(r.sp_d, a, h)})
+    for x in out:
+        x["linea"] = None if x["k"] == "ml" else float(r.tot) if x["k"] == "tot" else float(r.sp if x["lado"] == a else -r.sp)
+    return out
+
+
+def _califica(p, r, g) -> dict:
+    m, t = g.away_score - g.home_score, g.away_score + g.home_score
+    v = p["lado"] == g.away_team
+    res = (m if v else -m) if p["k"] == "ml" else (m if v else -m) + p["linea"] if p["k"] == "sp" else (t - p["linea"]) * (1 if p["lado"] == "Over" else -1)
+    o = (r.mlv if v else r.mll) if p["k"] == "ml" else -110
+    return {**p, "ok": None if res == 0 else bool(res > 0), "gan": 0 if res == 0 else round(100 / -o if o < 0 else o / 100, 4) if res > 0 else -1}
 
 
 def _prob(o):
@@ -68,5 +108,6 @@ def registro(games: pd.DataFrame, ruta: str = RUTA) -> list:
             if mov and d != 50:
                 q["sigue"] = bool((mov > 0) == (d > 50))
             M.append(q)
-        out.append({"id": gid, "sem": int(g.week), "local": h, "visita": a, "pl": int(g.home_score), "pv": int(g.away_score), "ts": r.ts, "m": M})
+        out.append({"id": gid, "sem": int(g.week), "local": h, "visita": a, "pl": int(g.home_score), "pv": int(g.away_score), "ts": r.ts, "m": M,
+                    "prueba": (int(g.season), int(g.week)) >= PRUEBA_DESDE, "pat": [_califica(p, r, g) for p in patrones(r, g)]})
     return out

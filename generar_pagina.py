@@ -523,7 +523,7 @@ def main():
                        "pre": bool(es_preliminar(pend, g) or not datos_completos(long, g))}
     # reparto de apuestas y dinero (capturado a mano); solo informativo
     from nflmodel import apuestas
-    ad = apuestas.para_pagina([p["id"] for p in partidos])
+    ad = apuestas.para_pagina([p["id"] for p in partidos], games=games)
     for p in partidos:
         if ad.get(p["id"]):
             p["reparto"] = ad[p["id"]]
@@ -589,6 +589,7 @@ def main():
     from nflmodel.registro import update as reg_update
     data["registro"] = reg_update(games, long, picks_de_pagina(data), int(weeks.iloc[0].season), LINE_COLS)
     data["registro_dinero"] = apuestas.registro(games)
+    data["patrones"] = apuestas.PATRONES
     from nflmodel.registro_props import para_pagina as reg_props
     from nflmodel.props import load_trimmed
     data["registro_props"] = reg_props(games, load_trimmed("data/jugadores.csv"), pd.read_csv("data/jugadores_extra.csv")) if os.path.exists("data/jugadores.csv") else []
