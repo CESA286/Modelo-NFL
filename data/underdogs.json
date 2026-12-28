@@ -1,0 +1,182 @@
+{
+"2026_16_NYG_DET": {
+"dog": "NYG",
+"fav": "DET",
+"linea": 5.5,
+"s": [],
+"evitar": false,
+"momio": 100.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_BAL_CIN": {
+"dog": "BAL",
+"fav": "CIN",
+"linea": 7.0,
+"s": [
+"div"
+],
+"evitar": false,
+"momio": -105.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_BUF_MIA": {
+"dog": "MIA",
+"fav": "BUF",
+"linea": 16.5,
+"s": [
+"modelo"
+],
+"evitar": false,
+"momio": -105.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_DEN_NE": {
+"dog": "NE",
+"fav": "DEN",
+"linea": 3.5,
+"s": [
+"paliza",
+"total"
+],
+"evitar": false,
+"momio": -110.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_DET_CHI": {
+"dog": "DET",
+"fav": "CHI",
+"linea": 3.5,
+"s": [
+"div"
+],
+"evitar": false,
+"momio": -110.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_HOU_GB": {
+"dog": "HOU",
+"fav": "GB",
+"linea": 4.5,
+"s": [
+"frio",
+"modelo"
+],
+"evitar": false,
+"momio": -110.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_IND_CLE": {
+"dog": "IND",
+"fav": "CLE",
+"linea": 5.5,
+"s": [
+"paliza"
+],
+"evitar": false,
+"momio": 100.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_KC_LAC": {
+"dog": "LAC",
+"fav": "KC",
+"linea": 7.5,
+"s": [],
+"evitar": false,
+"momio": 100.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_LA_TB": {
+"dog": "TB",
+"fav": "LA",
+"linea": 3.5,
+"s": [
+"total"
+],
+"evitar": false,
+"momio": 100.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_LV_ARI": {
+"dog": "ARI",
+"fav": "LV",
+"linea": 5.5,
+"s": [
+"paliza"
+],
+"evitar": false,
+"momio": -110.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_MIN_NYJ": {
+"dog": "NYJ",
+"fav": "MIN",
+"linea": 5.5,
+"s": [
+"total"
+],
+"evitar": false,
+"momio": -115.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_NO_ATL": {
+"dog": "ATL",
+"fav": "NO",
+"linea": 2.5,
+"s": [
+"modelo",
+"paliza"
+],
+"evitar": false,
+"momio": 100.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_NYG_DAL": {
+"dog": "NYG",
+"fav": "DAL",
+"linea": 2.5,
+"s": [
+"div"
+],
+"evitar": false,
+"momio": -116.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_PHI_SF": {
+"dog": "PHI",
+"fav": "SF",
+"linea": 17.5,
+"s": [],
+"evitar": false,
+"momio": -115.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_PIT_TEN": {
+"dog": "TEN",
+"fav": "PIT",
+"linea": 1.5,
+"s": [
+"total"
+],
+"evitar": false,
+"momio": -112.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_SEA_CAR": {
+"dog": "CAR",
+"fav": "SEA",
+"linea": 3.5,
+"s": [],
+"evitar": false,
+"momio": -105.0,
+"ts": "2026-12-28T08:47Z"
+},
+"2026_17_WAS_JAX": {
+"dog": "WAS",
+"fav": "JAX",
+"linea": 7.5,
+"s": [],
+"evitar": false,
+"momio": -115.0,
+"ts": "2026-12-28T08:47Z"
+}
+}
