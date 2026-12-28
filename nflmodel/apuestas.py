@@ -1,6 +1,6 @@
 """Reparto de apuestas y de dinero por partido (BetMGM). Solo informativo: el modelo no lo usa.
 
-Se captura a mano en data/apuestas_dinero.csv (una fila por partido y consulta; no borrar las viejas:
+Se captura a mano en data/apuestas_dinero.csv (semanas 8 a 15 de 2026: imágenes que dio el usuario el 28-dic, con hora aproximada; una fila por partido y consulta; no borrar las viejas:
 sirven para medir después si el reparto ayuda). Porcentajes del visitante en spread (sp_) y ganador
 (ml_), y del over en el total (ov_): _b = % de apuestas, _d = % del dinero. El spread es el del visitante.
 """
@@ -57,6 +57,10 @@ def registro(games: pd.DataFrame, ruta: str = RUTA) -> list:
                 q["dif"] = {"lado": lados[0] if d > b else lados[1], "ok": None if res == 0 else bool((d > b) == (res > 0))}
             if k == "ml":
                 q["fav"] = {"lado": a if r.mlv < r.mll else h, "ok": None if m == 0 else bool((r.mlv < r.mll) == (m > 0))}
+                gana = lambda o: round(100 / -o if o < 0 else o / 100, 4)
+                for x_ in ("din", "ap", "dif", "fav"):      # unidades al momio de la imagen
+                    if q.get(x_):
+                        q[x_]["gan"] = 0 if m == 0 else gana(r.mlv if q[x_]["lado"] == a else r.mll) if q[x_]["ok"] else -1
             if k == "sp" and d > 50 and r.sp == r.sp_ap:
                 q["quieta"] = ok(d)
             if k == "tot":

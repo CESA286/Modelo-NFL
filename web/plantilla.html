@@ -948,6 +948,7 @@ tr.les td { background: var(--warn-bg); }
 .rgd{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}.rgd th,.rgd td{padding:11px 4px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.rgd thead th{font-size:12px;font-weight:600;color:var(--muted)}.rgd th[scope=row]{padding-left:0;font-weight:600}.rgd .cmp,.rgd .cmp th{color:var(--muted);font-weight:400}
 .rgd td.mono,.rgd td .mono{white-space:nowrap}.rpt.dos li{grid-template-columns:1fr auto}.rpt.dos li span:last-child{text-align:left}
 .rgl{display:flex;align-items:center;gap:8px}.rgl em{font:400 14px var(--font-mono);color:var(--muted)}.rgp .rpx td:last-child{text-align:left}.rgp .rpx td:first-child{width:36%}
+.rgd td>span{display:block;font-size:12px;color:var(--muted);margin-top:2px}.rgd .cmp td>.mono:first-child{display:inline;font-size:14px}
 .rgp{padding:14px 0 4px;border-top:1px solid var(--line)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .adf{font-size:14px;font-weight:600;color:var(--muted)}
@@ -1950,19 +1951,20 @@ function renderRegDinero() {
   const el = document.getElementById("regdinero"); if (!el) return;
   const T0 = DATA.registro_dinero || [], R = T0.filter(r => REGW === "all" || r.sem === REGW).slice().sort((a, b) => a.id < b.id ? 1 : -1);
   if (!T0.length) { el.innerHTML = ""; return; }
-  if (!R.length) { el.innerHTML = `<h3 class="rph">Registro de dinero y apuestas</h3><p class="note">No hay repartos de BetMGM guardados en este periodo. Se guardan desde la semana 16.</p>`; return; }
+  if (!R.length) { el.innerHTML = `<h3 class="rph">Registro de dinero y apuestas</h3><p class="note">No hay repartos de BetMGM guardados en este periodo. Hay datos desde la semana 8.</p>`; return; }
   const de = (k, f) => R.map(r => r.m.find(m => m.k === k)).filter(Boolean).map(f).filter(x => x !== undefined && x !== null);
   const rec = L => { const w = L.filter(x => x.ok === true).length, l = L.filter(x => x.ok === false).length, p = L.length - w - l; return L.length ? `${w}-${l}${p ? "-" + p : ""}` : "—"; };
   const K = ["ml", "sp", "tot"], NM = { ml: "Ganador", sp: "Spread", tot: "Total" };
-  const fila = (t, f, c = "") => `<tr${c}><th scope="row">${t}</th>${K.map(k => `<td class="mono">${rec(de(k, f))}</td>`).join("")}</tr>`;
+  const fila = (t, f, c = "") => `<tr${c}><th scope="row">${t}</th>${K.map(k => `<td class="mono">${rec(de(k, f))}${k === "ml" ? un(de(k, f)) : ""}</td>`).join("")}</tr>`;
+  const un = L => { const u = L.reduce((a, x) => a + (x.gan || 0), 0); return L.length ? `<span>${u >= 0 ? "+" : "−"}${Math.abs(u).toFixed(1)} u</span>` : ""; };
   const q = de("sp", m => "quieta" in m ? { ok: m.quieta } : null), sg = K.flatMap(k => de(k, m => "sigue" in m ? m : null)), marca = x => !x ? "" : x.ok === true ? `<span class="ok" title="Ganó">✓</span>` : x.ok === false ? `<span class="ko" title="Perdió">✗</span>` : `<span class="pu" title="Push">=</span>`;
   const lado = (x, m) => !x ? "50/50" : `<div class="rgl"><b>${x.lado}</b><em>${x.pct}%</em>${marca(x)}</div>`;
   const abiertos = !!el.querySelector("details[open]");
   el.innerHTML = `<h3 class="rph">Registro de dinero y apuestas</h3>
-    <p class="note">Qué pasó con el lado que tenía la mayoría en BetMGM, según la imagen guardada antes de cada partido. ${R.length} partido${R.length === 1 ? "" : "s"}: ${R.length < 50 ? "muy pocos para sacar conclusiones." : "se necesita 52.4% para ganar a −110."}</p>
+    <p class="note">Qué pasó con el lado que tenía la mayoría en BetMGM, según la imagen guardada antes de cada partido. ${R.length} partido${R.length === 1 ? "" : "s"}: ${R.length < 50 ? "muy pocos para sacar conclusiones." : "en spread y total se necesita 52.4% para ganar a −110; en ganador cuentan las unidades, porque casi siempre es el favorito."}</p>
     <table class="rgd"><thead><tr><th><span class="vh">Lado</span></th>${K.map(k => `<th>${NM[k]}</th>`).join("")}</tr></thead><tbody>
       ${fila("Mayoría del dinero", m => m.din)}${fila("Mayoría de las apuestas", m => m.ap)}${fila("Más dinero que apuestas (15+ puntos)", m => m.dif)}
-      <tr class="cmp"><th scope="row">Para comparar</th><td><span class="mono">${rec(de("ml", m => m.fav))}</span> favoritos</td><td>—</td><td><span class="mono">${rec(de("tot", m => ({ ok: m.under })))}</span> unders</td></tr></tbody></table>
+      <tr class="cmp"><th scope="row">Para comparar</th><td><span class="mono">${rec(de("ml", m => m.fav))}</span> favoritos<span class="mono">${un(de("ml", m => m.fav)).replace(/<[^>]+>/g, "")}</span></td><td>—</td><td><span class="mono">${rec(de("tot", m => ({ ok: m.under })))}</span> unders</td></tr></tbody></table>
     <ul class="rpt dos"><li><span>Visitante con más dinero y línea sin moverse (spread)</span><b class="mono">${rec(q)}</b></li><li><span>La línea se movió hacia el dinero</span><b class="mono">${sg.filter(m => m.sigue).length} de ${sg.length}</b></li></ul>
     <details class="rpg"${abiertos ? " open" : ""}><summary><span>Ver partido por partido</span><span>${R.length}</span></summary>${R.map(r => `<div class="rgp"><b class="mono">${r.visita} ${r.pv} – ${r.pl} ${r.local}</b><table class="rpx"><thead><tr><th><span class="vh">Mercado</span></th><th>Dinero</th><th>Apuestas</th></tr></thead><tbody>${r.m.map(m => `<tr><td>${NM[m.k]}${m.linea === null ? "" : `<span>${m.k === "sp" ? `${r.visita} ${hcap(m.linea)}` : m.linea}</span>`}</td><td>${lado(m.din, m)}</td><td>${lado(m.ap, m)}</td></tr>`).join("")}</tbody></table></div>`).join("")}</details>`;
 }
