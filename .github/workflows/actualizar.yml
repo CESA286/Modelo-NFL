@@ -14,6 +14,10 @@ on:
         description: "Lunes: bajar solo ganador, spread y total (3 créditos), sin totales por equipo"
         type: boolean
         default: false
+      props:
+        description: "Props de un partido pendiente, p. ej. NYG_DET (6 créditos). Vacío = ninguna"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -53,6 +57,14 @@ jobs:
         run: |
           mkdir -p ../raw_pbp ../raw_players
           python actualizar_sandbox.py "$TEMPORADA"
+
+      - name: Bajar props del partido indicado (6 créditos)
+        if: ${{ inputs.props != '' }}
+        env:
+          PARTIDO: ${{ inputs.props }}
+        run: |
+          [[ "$PARTIDO" =~ ^[A-Z]{2,3}_[A-Z]{2,3}$ ]] || { echo "Partido no válido"; exit 1; }
+          python bajar_props.py "$PARTIDO"
 
       - name: Generar la página
         run: python generar_pagina.py ${{ inputs.sin_momios && '--sin-momios' || '' }} ${{ inputs.solo_lineas && '--solo-lineas' || '' }}
