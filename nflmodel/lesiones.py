@@ -7,6 +7,7 @@ mejora en 10 de 11 temporadas. No cambia el total ni se usa en las señales temp
 """
 from __future__ import annotations
 
+import json
 import os
 
 import pandas as pd
@@ -35,11 +36,23 @@ def guarda_uso(archivos: list, players_csv: str = "data/players.csv", path: str 
     return S
 
 
+def bajas_manuales(season: int, week: int, path: str = "config/bajas_manual.json", players: str = "data/players.csv") -> pd.DataFrame:
+    """Jugadores de config/bajas_manual.json como 'Out', con su equipo y posición."""
+    c = ["season", "week", "gsis_id", "full_name", "report_status", "team", "position"]
+    L = json.load(open(path)).get(f"{season}_{week}", []) if os.path.exists(path) else []
+    if not L:
+        return pd.DataFrame(columns=c)
+    P = pd.read_csv(players, low_memory=False).drop_duplicates("gsis_id").set_index("gsis_id")
+    return pd.DataFrame([[season, week, i, n, "Out", P.latest_team.get(i), P.position.get(i)] for i, n in L], columns=c)
+
+
 def titulares_fuera(season: int, week: int, lesiones: str = "data/lesiones.csv", path: str = PATH) -> dict:
     """{equipo: {"n": titulares fuera (ponderados), "pts": puntos que resta, "quien": [[nombre, posición, estado], ...]}}"""
     if not (os.path.exists(lesiones) and os.path.exists(path)):
         return {}
     I = pd.read_csv(lesiones, low_memory=False)
+    M = bajas_manuales(season, week)      # inactivos de última hora: mandan sobre el reporte del viernes
+    I = pd.concat([I[~((I.season == season) & (I.week == week) & I.gsis_id.isin(M.gsis_id))], M], ignore_index=True)
     I = I[(I.season == season) & (I.week == week) & I.report_status.isin(["Out", "Doubtful"]) & (I.position != "QB")]
     I = I.assign(team=norm_team(I.team)).drop_duplicates(["team", "gsis_id"])
     U, t = pd.read_csv(path), season * 30 + week
