@@ -91,6 +91,10 @@ def avisa_qb(g: pd.DataFrame, qbg: str = "data/qb_games.csv") -> list:
     return out
 
 
+def qb_por_confirmar(g: pd.DataFrame) -> set:
+    return {x.split(":")[0] for x in avisa_qb(g)}
+
+
 def apply_qb_override(g: pd.DataFrame, path: str = "config/qb_override.json") -> pd.DataFrame:
     """Fuerza titulares (cambios de ultima hora que nflverse aun no refleja). Solo partidos sin jugar."""
     import json

@@ -942,6 +942,13 @@ tr.les td { background: var(--warn-bg); }
 .rpx{width:100%;border-collapse:collapse;font-size:14px}.rpx th{padding:8px 6px;text-align:left;font-size:12px;font-weight:600;color:var(--muted)}.rpx td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}.rpx td:first-child,.rpx th:first-child{padding-left:0}.rpx td:last-child{padding-right:0;text-align:right}.rpx td>span:not(.ok):not(.ko):not(.pu){display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .rpx td:nth-child(2){white-space:nowrap}
 .rpg h4{margin:18px 0 2px;font:700 16px var(--font-display)}.rpg h4 span{display:inline-block;margin-left:6px;font:400 13px var(--font-body,inherit);color:var(--muted)}.rpx.rptd td:last-child{text-align:left}
+.cur{padding:14px 0}.cur h5{margin:0 0 4px;font:700 16px var(--font-display)}.cur p{margin:0;font-size:14px;color:var(--muted)}.cur ul{list-style:none;margin:6px 0 12px;padding:0;font-size:15px}.cur li{margin:4px 0}
+.cub{display:flex;gap:3px;height:12px}.cub i{display:block;border-radius:3px;background:var(--line)}.cub i:first-child{background:var(--accent);border-radius:6px 3px 3px 6px}.cub i:nth-child(2){background:var(--muted);opacity:.35}.cub i:last-child{background:var(--muted);border-radius:3px 6px 6px 3px}
+.cul{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-top:6px;font-size:13px;color:var(--muted)}.cul b{color:var(--ink,inherit)}
+.rgd{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}.rgd th,.rgd td{padding:11px 4px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.rgd thead th{font-size:12px;font-weight:600;color:var(--muted)}.rgd th[scope=row]{padding-left:0;font-weight:600}.rgd .cmp,.rgd .cmp th{color:var(--muted);font-weight:400}
+.rgd td.mono,.rgd td .mono{white-space:nowrap}.rpt.dos li{grid-template-columns:1fr auto}.rpt.dos li span:last-child{text-align:left}
+.rgl{display:flex;align-items:center;gap:8px}.rgl em{font:400 14px var(--font-mono);color:var(--muted)}.rgp .rpx td:last-child{text-align:left}.rgp .rpx td:first-child{width:36%}
+.rgp{padding:14px 0 4px;border-top:1px solid var(--line)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .adf{font-size:14px;font-weight:600;color:var(--muted)}
 .adg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 32px}
@@ -1079,6 +1086,7 @@ window.TEMA = (() => {
     <p class="note" id="regaprox" style="margin:10px 0 14px"></p>
     <div class="logwrap"><table class="log reg" id="regtab"></table></div>
     <div id="regprops"></div>
+    <div id="regdinero"></div>
   </div>
 </section>
 
@@ -1695,7 +1703,7 @@ function cardHTML(g) {
       <div class="bar"><i style="width:${(100 * (1 - R.pw)).toFixed(1)}%;background:${color(a)}"></i><i style="width:${(100 * R.pw).toFixed(1)}%;background:${color(h)}"></i></div>
       <div class="lab"><span>${a} ${pct(1 - R.pw, 0)}</span><span>Justo: ${nick(fav)} ${odd(fairOdds(pf))}</span><span>${h} ${pct(R.pw, 0)}</span></div>
     </div>
-    ${started(g) ? `<p class="juegonota">Este partido ya empezó. Los momios son los últimos de antes del inicio y ya no se puede apostar antes del juego.</p>` : ""}${predHTML(g, R)}${bajasHTML(g)}${climaHTML(g, R)}${polyHTML(g, R)}${repartoHTML(g)}
+    ${started(g) ? `<p class="juegonota">Este partido ya empezó. Los momios son los últimos de antes del inicio y ya no se puede apostar antes del juego.</p>` : ""}${predHTML(g, R)}${bajasHTML(g)}${climaHTML(g, R)}${cuandoHTML(g, R)}${polyHTML(g, R)}${repartoHTML(g)}
     </div>${datosHTML(g, R)}<div class="gmk">
     <div class="tblwrap"><table class="mk">
       <thead><tr><th>Mercado</th><th>Línea</th><th>Lado A · momio · prob · EV</th><th>Lado B · momio · prob · EV</th></tr></thead>
@@ -1914,6 +1922,50 @@ setInterval(() => {   // al llegar la hora de inicio, la página se actualiza so
   if (EMPEZADOS !== null && n !== EMPEZADOS) renderGames();
   EMPEZADOS = n;
 }, 30000);
+
+// ---------- ¿Cuándo apostar? La línea tiende a moverse hacia la proyección del modelo ----------
+// Prueba 28-dic-2026: de la apertura al cierre, 2012-2026 sin 2022, solo partidos sin cambio de QB. [hacia el modelo, igual, al otro lado, casos]
+const CUANDO = { sp: [[2, 57, 16, 27, 518], [3, 66, 15, 19, 438]], tot: [[2, 61, 13, 26, 534], [3, 73, 12, 15, 654]] };
+function cuandoHTML(g, R) {
+  const C = g.cuando; if (!C || started(g) || Date.now() >= Date.parse(C.hasta)) return "";
+  const L = R.L, caja = x => `<div class="pmbox cubox"><div class="pmhd"><h4>¿Cuándo apostar?</h4></div>${x}</div>`;
+  if (C.pre) return caja(`<p class="pmnote">Todavía no: a uno de los equipos le falta jugar o cargar su partido anterior, y eso cambia la proyección.</p>`);
+  if (C.qb.length) return caja(`<p class="pmnote av"><b>QB por confirmar: ${C.qb.map(nick).join(" y ")}.</b> Sin saber quién juega, la proyección no sirve para anticipar la línea.</p>`);
+  const fila = (t, k, d, linea, pro, contra) => {
+    const c = CUANDO[k].filter(x => Math.abs(d) >= x[0]).pop();
+    if (!c) return `<div class="cur"><h5>${t}</h5><p>Sin tendencia clara: el modelo está a ${Math.abs(d).toFixed(1)} de la línea.</p></div>`;
+    return `<div class="cur"><h5>${t}</h5><ul><li><b>Si te gusta ${pro}:</b> conviene pronto</li><li><b>Si te gusta ${contra}:</b> conviene esperar</li></ul>
+      <div class="cub" role="img" aria-label="De 100 casos parecidos, la línea se movió hacia ese lado en ${c[1]}, quedó igual en ${c[2]} y se movió al otro lado en ${c[3]}"><i style="width:${c[1]}%"></i><i style="width:${c[2]}%"></i><i style="width:${c[3]}%"></i></div>
+      <div class="cul"><span><b>${c[1]}%</b> hacia ${pro.replace(/ [−+\-\d.PK]+$/, "")}</span><span><b>${c[2]}%</b> igual</span><span><b>${c[3]}%</b> al revés</span></div></div>`;
+  };
+  const out = [], n = [nick(g.local), nick(g.visita)];
+  if (ok(L.spread_line)) { const d = R.m - (g.aj || 0) - L.spread_line, a = `${n[0]} ${hcap(-L.spread_line)}`, b = `${n[1]} ${hcap(L.spread_line)}`; out.push(d > 0 ? fila("Spread", "sp", d, L.spread_line, a, b) : fila("Spread", "sp", d, L.spread_line, b, a)); }
+  if (ok(L.total_line)) { const d = R.tot - L.total_line, a = `Over ${L.total_line}`, b = `Under ${L.total_line}`; out.push(d > 0 ? fila("Total", "tot", d, L.total_line, a, b) : fila("Total", "tot", d, L.total_line, b, a)); }
+  if (!out.length) return "";
+  return caja(`<div class="adg">${out.join("")}</div><p class="pmnote">Porcentajes de casos pasados con una diferencia parecida, medidos desde la línea de apertura. Ayuda a conseguir mejor número, no dice quién va a ganar. Sirve hasta el martes.</p>`);
+}
+
+// ---------- Registro de dinero y apuestas (BetMGM) ----------
+function renderRegDinero() {
+  const el = document.getElementById("regdinero"); if (!el) return;
+  const T0 = DATA.registro_dinero || [], R = T0.filter(r => REGW === "all" || r.sem === REGW).slice().sort((a, b) => a.id < b.id ? 1 : -1);
+  if (!T0.length) { el.innerHTML = ""; return; }
+  if (!R.length) { el.innerHTML = `<h3 class="rph">Registro de dinero y apuestas</h3><p class="note">No hay repartos de BetMGM guardados en este periodo. Se guardan desde la semana 16.</p>`; return; }
+  const de = (k, f) => R.map(r => r.m.find(m => m.k === k)).filter(Boolean).map(f).filter(x => x !== undefined && x !== null);
+  const rec = L => { const w = L.filter(x => x.ok === true).length, l = L.filter(x => x.ok === false).length, p = L.length - w - l; return L.length ? `${w}-${l}${p ? "-" + p : ""}` : "—"; };
+  const K = ["ml", "sp", "tot"], NM = { ml: "Ganador", sp: "Spread", tot: "Total" };
+  const fila = (t, f, c = "") => `<tr${c}><th scope="row">${t}</th>${K.map(k => `<td class="mono">${rec(de(k, f))}</td>`).join("")}</tr>`;
+  const q = de("sp", m => "quieta" in m ? { ok: m.quieta } : null), sg = K.flatMap(k => de(k, m => "sigue" in m ? m : null)), marca = x => !x ? "" : x.ok === true ? `<span class="ok" title="Ganó">✓</span>` : x.ok === false ? `<span class="ko" title="Perdió">✗</span>` : `<span class="pu" title="Push">=</span>`;
+  const lado = (x, m) => !x ? "50/50" : `<div class="rgl"><b>${x.lado}</b><em>${x.pct}%</em>${marca(x)}</div>`;
+  const abiertos = !!el.querySelector("details[open]");
+  el.innerHTML = `<h3 class="rph">Registro de dinero y apuestas</h3>
+    <p class="note">Qué pasó con el lado que tenía la mayoría en BetMGM, según la imagen guardada antes de cada partido. ${R.length} partido${R.length === 1 ? "" : "s"}: ${R.length < 50 ? "muy pocos para sacar conclusiones." : "se necesita 52.4% para ganar a −110."}</p>
+    <table class="rgd"><thead><tr><th><span class="vh">Lado</span></th>${K.map(k => `<th>${NM[k]}</th>`).join("")}</tr></thead><tbody>
+      ${fila("Mayoría del dinero", m => m.din)}${fila("Mayoría de las apuestas", m => m.ap)}${fila("Más dinero que apuestas (15+ puntos)", m => m.dif)}
+      <tr class="cmp"><th scope="row">Para comparar</th><td><span class="mono">${rec(de("ml", m => m.fav))}</span> favoritos</td><td>—</td><td><span class="mono">${rec(de("tot", m => ({ ok: m.under })))}</span> unders</td></tr></tbody></table>
+    <ul class="rpt dos"><li><span>Visitante con más dinero y línea sin moverse (spread)</span><b class="mono">${rec(q)}</b></li><li><span>La línea se movió hacia el dinero</span><b class="mono">${sg.filter(m => m.sigue).length} de ${sg.length}</b></li></ul>
+    <details class="rpg"${abiertos ? " open" : ""}><summary><span>Ver partido por partido</span><span>${R.length}</span></summary>${R.map(r => `<div class="rgp"><b class="mono">${r.visita} ${r.pv} – ${r.pl} ${r.local}</b><table class="rpx"><thead><tr><th><span class="vh">Mercado</span></th><th>Dinero</th><th>Apuestas</th></tr></thead><tbody>${r.m.map(m => `<tr><td>${NM[m.k]}${m.linea === null ? "" : `<span>${m.k === "sp" ? `${r.visita} ${hcap(m.linea)}` : m.linea}</span>`}</td><td>${lado(m.din, m)}</td><td>${lado(m.ap, m)}</td></tr>`).join("")}</tbody></table></div>`).join("")}</details>`;
+}
 
 // ---------- Apuestas y dinero por lado (BetMGM; solo informativo) ----------
 function repartoHTML(g) {
@@ -2570,7 +2622,7 @@ function renderRegProps() {
       <p class="note">Líneas guardadas: ${polyTs(Date.parse(r.ts) / 1000)}${f ? ` ${f} sin estadísticas todavía: no cuentan hasta saber si jugaron.` : ""}</p></details>`; }).join("")}`;
 }
 function renderRegistro() {
-  renderRegProps();
+  renderRegProps(); renderRegDinero();
   const R = DATA.registro; const sec = document.getElementById("registro");
   if (!R || !R.length) { sec.remove(); return; }
   const weeks = [...new Set(R.map(r => r.sem))].sort((a, b) => a - b);

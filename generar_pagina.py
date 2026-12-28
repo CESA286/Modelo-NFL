@@ -513,6 +513,14 @@ def main():
         print(f"Polymarket: {len(pm)} de {len(partidos)} partidos")
     except Exception as ex:
         print("No se pudo obtener Polymarket:", ex)
+    # ¿cuándo apostar? hasta el martes anterior al juego; no aplica si falta un partido antes o el QB está por confirmar
+    from nflmodel.data import qb_por_confirmar
+    from nflmodel.registro import datos_completos, es_preliminar, fin_temprana
+    duda, pend = qb_por_confirmar(games), games[games.home_score.isna()]
+    for p in partidos:
+        g = games[games.game_id == p["id"]].iloc[0]
+        p["cuando"] = {"hasta": fin_temprana(g).strftime("%Y-%m-%dT%H:%M:%SZ"), "qb": sorted({p["local"], p["visita"]} & duda),
+                       "pre": bool(es_preliminar(pend, g) or not datos_completos(long, g))}
     # reparto de apuestas y dinero (capturado a mano); solo informativo
     from nflmodel import apuestas
     ad = apuestas.para_pagina([p["id"] for p in partidos])
@@ -580,6 +588,7 @@ def main():
     from nflmodel.pagina import picks_de_pagina
     from nflmodel.registro import update as reg_update
     data["registro"] = reg_update(games, long, picks_de_pagina(data), int(weeks.iloc[0].season), LINE_COLS)
+    data["registro_dinero"] = apuestas.registro(games)
     from nflmodel.registro_props import para_pagina as reg_props
     from nflmodel.props import load_trimmed
     data["registro_props"] = reg_props(games, load_trimmed("data/jugadores.csv"), pd.read_csv("data/jugadores_extra.csv")) if os.path.exists("data/jugadores.csv") else []

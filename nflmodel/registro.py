@@ -147,9 +147,13 @@ def _inicio(g) -> pd.Timestamp:
 
 def es_temprana(g, ts: pd.Timestamp) -> bool:
     """True hasta el final del martes (hora del Este) anterior al partido."""
+    return ts < fin_temprana(g)
+
+
+def fin_temprana(g) -> pd.Timestamp:
     d = pd.Timestamp(g.gameday).tz_localize(None).normalize()
     martes = d - pd.Timedelta(days=((d.weekday() - 1) % 7) or 7)
-    return ts.tz_convert("America/New_York").tz_localize(None) < martes + pd.Timedelta(days=1)
+    return (martes + pd.Timedelta(days=1)).tz_localize("America/New_York").tz_convert("UTC")
 
 
 def _resumen(rec: dict) -> dict:
