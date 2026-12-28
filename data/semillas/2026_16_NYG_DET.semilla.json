@@ -1,0 +1,224 @@
+{
+"id": "fanduel_2026-12-28T17:59:01Z_2026_16_NYG_DET_36",
+"game_id": "2026_16_NYG_DET",
+"ts": "2026-12-28T17:59:01Z",
+"props": {
+"2026_16_NYG_DET|00-0041042|receptions": {
+"L": 2.5,
+"oo": -144,
+"ou": 108.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039139|anytd": {
+"L": null,
+"oo": -370,
+"ou": null,
+"edit": true
+},
+"2026_16_NYG_DET|00-0033106|passing_tds": {
+"L": 2.5,
+"oo": 158,
+"ou": -210.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0033106|passing_yards": {
+"L": 257.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039923|passing_yards": {
+"L": 223.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0037240|receiving_yards": {
+"L": 63.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039065|receiving_yards": {
+"L": 41.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0036963|receiving_yards": {
+"L": 67.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0037838|receiving_yards": {
+"L": 52.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0041042|receiving_yards": {
+"L": 38.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039337|receiving_yards": {
+"L": 74.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039923|passing_tds": {
+"L": 1.5,
+"oo": 150,
+"ou": -198.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039139|receiving_yards": {
+"L": 35.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039337|receptions": {
+"L": 5.5,
+"oo": -192,
+"ou": 142.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0037240|receptions": {
+"L": 4.5,
+"oo": 124,
+"ou": -166.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0036963|receptions": {
+"L": 6.5,
+"oo": 116,
+"ou": -154.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0040715|receptions": {
+"L": 1.5,
+"oo": 112,
+"ou": -148.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039384|rushing_yards": {
+"L": 22.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039923|rushing_yards": {
+"L": 13.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0040715|rushing_yards": {
+"L": 44.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039139|rushing_yards": {
+"L": 103.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039065|receptions": {
+"L": 4.5,
+"oo": 108,
+"ou": -144.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039139|receptions": {
+"L": 4.5,
+"oo": 106,
+"ou": -140.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0040715|receiving_yards": {
+"L": 7.5,
+"oo": -113,
+"ou": -113.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0037838|receptions": {
+"L": 4.5,
+"oo": -148,
+"ou": 112.0,
+"edit": true
+},
+"2026_16_NYG_DET|00-0036963|anytd": {
+"L": null,
+"oo": -115,
+"ou": null,
+"edit": true
+},
+"2026_16_NYG_DET|00-0040715|anytd": {
+"L": null,
+"oo": 135,
+"ou": null,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039065|anytd": {
+"L": null,
+"oo": 140,
+"ou": null,
+"edit": true
+},
+"2026_16_NYG_DET|00-0037240|anytd": {
+"L": null,
+"oo": 140,
+"ou": null,
+"edit": true
+},
+"2026_16_NYG_DET|00-0037838|anytd": {
+"L": null,
+"oo": 155,
+"ou": null,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039337|anytd": {
+"L": null,
+"oo": 160,
+"ou": null,
+"edit": true
+},
+"2026_16_NYG_DET|00-0040669|anytd": {
+"L": null,
+"oo": 350,
+"ou": null,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039384|anytd": {
+"L": null,
+"oo": 380,
+"ou": null,
+"edit": true
+},
+"2026_16_NYG_DET|00-0041042|anytd": {
+"L": null,
+"oo": 400,
+"ou": null,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039847|anytd": {
+"L": null,
+"oo": 1700,
+"ou": null,
+"edit": true
+},
+"2026_16_NYG_DET|00-0039364|anytd": {
+"L": null,
+"oo": 750,
+"ou": null,
+"edit": true
+}
+},
+"faltan": []
+}
