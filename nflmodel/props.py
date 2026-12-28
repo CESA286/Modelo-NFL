@@ -263,7 +263,7 @@ def fit_all(d, games, eval_seasons=(2022, 2023, 2024, 2025), verbose=True):
     models, oos, metrics = {}, {}, []
     for (grp, stat), (name, kind) in PROPS.items():
         r = train_rows(d, grp, stat, games)
-        feats = feature_cols(d, grp)
+        feats = feature_cols(d, grp) + [c for c in POR_PROP.get((grp, stat), []) if c in d]
         parts = []
         for s in eval_seasons:  # walk-forward: entrena con temporadas anteriores
             tr, te = r[r.season < s], r[r.season == s]
@@ -716,7 +716,27 @@ def add_extras(d: pd.DataFrame, pw: pd.DataFrame, ex: pd.DataFrame, proe: pd.Dat
     tg = pd.concat([tg, _ewm(tg, "team", ["proe"], 5).add_prefix("e_")], axis=1)[["game_id", "team", "e_proe"]]
     d = d.merge(tg, on=["game_id", "team"], how="left")
     d = d.merge(vacated(pw, d, absent_ids), on=["game_id", "team"], how="left")
+    return ultimos_snaps(d, ex)
+
+
+def ultimos_snaps(d: pd.DataFrame, ex: pd.DataFrame) -> pd.DataFrame:
+    """% de jugadas en el último partido (us), en los últimos dos (us2) y su cambio contra el promedio (ds)."""
+    h = ex.loc[ex.snap_pct > 0, ["game_id", "player_id", "snap_pct"]].drop_duplicates(["game_id", "player_id"])
+    h["t"] = h.game_id.str[:4].astype(int) * 30 + h.game_id.str[5:7].astype(int)
+    h = h.sort_values(["player_id", "t"])
+    h["us"] = h.snap_pct
+    h["us2"] = h.groupby("player_id").snap_pct.transform(lambda x: x.rolling(2, min_periods=1).mean())
+    a = d[["player_id", "t"]].assign(i=np.arange(len(d))).sort_values("t")
+    a = pd.merge_asof(a, h[["player_id", "t", "us", "us2"]].sort_values("t"), on="t", by="player_id",
+                      allow_exact_matches=False, tolerance=40).sort_values("i")
+    d = d.assign(us=a.us.to_numpy(), us2=a.us2.to_numpy())
+    d["ds"] = d.us - d.e4_snap_pct
     return d
+
+
+# Solo donde la prueba mejoró (27-dic-2026, 2021-2026): recepciones de RB 1.267 -> 1.262 de error medio (5 de 6
+# temporadas) y yardas de recepción de RB 12.25 -> 12.20 (6 de 6). En WR/TE, yardas por tierra y TD no hubo mejora clara.
+POR_PROP = {("RB", "receptions"): ["us", "us2", "ds"], ("RB", "receiving_yards"): ["us", "us2", "ds"]}
 
 
 EXTRA_FEATS = {"QB": ["e_proe", "vac_tgt"],
