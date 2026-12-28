@@ -590,6 +590,11 @@ def main():
     data["registro"] = reg_update(games, long, picks_de_pagina(data), int(weeks.iloc[0].season), LINE_COLS)
     data["registro_dinero"] = apuestas.registro(games)
     data["patrones"] = apuestas.PATRONES
+    # señales por underdog (gratis: usa resultados y las líneas ya guardadas)
+    from nflmodel import underdogs
+    underdogs.actualiza(games, data)
+    data["registro_underdogs"] = underdogs.registro(games)
+    data["underdogs"] = {"senales": underdogs.SENALES, "evitar": underdogs.EVITAR, "antes": underdogs.ANTES}
     from nflmodel.registro_props import para_pagina as reg_props
     from nflmodel.props import load_trimmed
     data["registro_props"] = reg_props(games, load_trimmed("data/jugadores.csv"), pd.read_csv("data/jugadores_extra.csv")) if os.path.exists("data/jugadores.csv") else []
