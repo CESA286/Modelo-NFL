@@ -11,24 +11,24 @@
 "2026_17_BAL_CIN": {
 "dog": "BAL",
 "fav": "CIN",
-"linea": 7.5,
+"linea": 8.5,
 "s": [
 "div"
 ],
 "evitar": false,
-"momio": -110.0,
-"ts": "2026-12-28T18:01Z"
+"momio": -115.0,
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_BUF_MIA": {
 "dog": "MIA",
 "fav": "BUF",
-"linea": 16.5,
+"linea": 17.5,
 "s": [
 "modelo"
 ],
 "evitar": false,
-"momio": -110.0,
-"ts": "2026-12-28T18:01Z"
+"momio": -120.0,
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_DEN_NE": {
 "dog": "NE",
@@ -40,7 +40,7 @@
 ],
 "evitar": false,
 "momio": -105.0,
-"ts": "2026-12-28T18:01Z"
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_DET_CHI": {
 "dog": "DET",
@@ -51,7 +51,7 @@
 ],
 "evitar": false,
 "momio": -115.0,
-"ts": "2026-12-28T18:01Z"
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_HOU_GB": {
 "dog": "HOU",
@@ -62,7 +62,7 @@
 ],
 "evitar": false,
 "momio": -110.0,
-"ts": "2026-12-28T18:01Z"
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_IND_CLE": {
 "dog": "IND",
@@ -73,17 +73,17 @@
 "total"
 ],
 "evitar": false,
-"momio": -105.0,
-"ts": "2026-12-28T18:01Z"
+"momio": -104.0,
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_KC_LAC": {
 "dog": "LAC",
 "fav": "KC",
-"linea": 7.0,
+"linea": 7.5,
 "s": [],
 "evitar": false,
-"momio": -108.0,
-"ts": "2026-12-28T18:01Z"
+"momio": -115.0,
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_LA_TB": {
 "dog": "TB",
@@ -93,8 +93,8 @@
 "total"
 ],
 "evitar": false,
-"momio": -108.0,
-"ts": "2026-12-28T18:01Z"
+"momio": -105.0,
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_LV_ARI": {
 "dog": "ARI",
@@ -105,7 +105,7 @@
 ],
 "evitar": false,
 "momio": 100.0,
-"ts": "2026-12-28T18:01Z"
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_MIN_NYJ": {
 "dog": "NYJ",
@@ -116,7 +116,7 @@
 ],
 "evitar": false,
 "momio": -110.0,
-"ts": "2026-12-28T18:01Z"
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_NO_ATL": {
 "dog": "ATL",
@@ -127,28 +127,30 @@
 "paliza"
 ],
 "evitar": false,
-"momio": -112.0,
-"ts": "2026-12-28T18:01Z"
+"momio": -114.0,
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_NYG_DAL": {
 "dog": "NYG",
 "fav": "DAL",
-"linea": 2.5,
+"linea": 3.5,
 "s": [
 "div"
 ],
 "evitar": false,
-"momio": -104.0,
-"ts": "2026-12-28T18:01Z"
+"momio": -115.0,
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_PHI_SF": {
 "dog": "PHI",
 "fav": "SF",
 "linea": 17.5,
-"s": [],
+"s": [
+"total"
+],
 "evitar": false,
 "momio": -120.0,
-"ts": "2026-12-28T18:01Z"
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_PIT_TEN": {
 "dog": "TEN",
@@ -158,8 +160,8 @@
 "total"
 ],
 "evitar": false,
-"momio": -112.0,
-"ts": "2026-12-28T18:01Z"
+"momio": -110.0,
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_SEA_CAR": {
 "dog": "CAR",
@@ -168,15 +170,15 @@
 "s": [],
 "evitar": false,
 "momio": -120.0,
-"ts": "2026-12-28T18:01Z"
+"ts": "2026-12-29T17:56Z"
 },
 "2026_17_WAS_JAX": {
 "dog": "WAS",
 "fav": "JAX",
-"linea": 7.0,
+"linea": 6.5,
 "s": [],
 "evitar": false,
-"momio": -105.0,
-"ts": "2026-12-28T18:01Z"
+"momio": -110.0,
+"ts": "2026-12-29T17:56Z"
 }
 }
