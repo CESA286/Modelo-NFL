@@ -479,3 +479,5 @@ game_id,team,opp,jugadas,yardas,ter_int,ter_conv,primeros,sacks,perdidas,zr_seri
 2026_16_TEN_LV,TEN,LV,61,269.0,14,6,16,4,2,1,1
 2026_16_WAS_MIN,MIN,WAS,64,335.0,11,3,21,2,2,3,1
 2026_16_WAS_MIN,WAS,MIN,54,338.0,11,4,19,4,0,3,2
+2026_17_BAL_CIN,BAL,CIN,63,485.0,9,3,24,4,1,4,3
+2026_17_BAL_CIN,CIN,BAL,73,429.0,17,10,25,2,0,4,4
